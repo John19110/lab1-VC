@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C-Style Strings</title>
+  <link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+</head>
+<body class="notes-app">
+
+<h1>C-Style Strings</h1>
+<p class="lead">
+  In C (and the C-compatible core of C++), a “string” is not a separate type — it is a
+  <code>char</code> array whose meaningful data ends at the first null character
+  <code>'\0'</code> (ASCII 0). This lesson covers representation, standard library helpers, sharp
+  edges, and safe manual patterns.
+</p>
+
+<h2>Strings as <code>char</code> arrays + null terminator</h2>
+
+<div class="callout definition">
+  <strong class="kind">Definition</strong>
+  A <strong>C-style string</strong> is a sequence of non-null <code>char</code> values followed by
+  a terminating <code>'\0'</code>. Library functions assume that terminator exists; without it,
+  behavior is undefined (often reading until a crash).
+</div>
+
+<pre><code>char msg[6] = { 'H', 'e', 'l', 'l', 'o', '\0' };
+// Occupied length (text) = 5; array size = 6
+
+char shortcut[] = "Hello";  // compiler appends '\0' → 6 bytes</code></pre>
+
+<p>
+  The byte <code>'\0'</code> is not “part of the word” for humans — it is a sentinel marking the
+  end. Printable length (like “5 letters in Hello”) excludes the terminator; array size includes
+  it.
+</p>
+
+<div class="mem-diagram">
+  <p class="caption"><code>char s[] = "Hi";</code> — three bytes in the array object</p>
+  <div class="mem-row">
+    <div class="mem-box stack">
+      <div class="label">s[0]</div>
+      <div class="addr">0xA100</div>
+      <div class="val">'H' (72)</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">s[1]</div>
+      <div class="addr">0xA101</div>
+      <div class="val">'i' (105)</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">s[2]</div>
+      <div class="addr">0xA102</div>
+      <div class="val">'\0' (0)</div>
+    </div>
+  </div>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="c"
+  data-hint="Count literal characters plus the hidden terminator the compiler stores."
+  data-explanation="Five letters plus '\\0' → 6 char elements. sizeof(s) is 6 when s is char s[] = &quot;Hello&quot;;">
+  <p class="quiz-q">What is <code>sizeof(s)</code> for <code>char s[] = "Hello";</code>?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-str-1" value="a" /> 5</label>
+    <label class="option"><input type="radio" name="quiz-str-1" value="b" /> 4</label>
+    <label class="option"><input type="radio" name="quiz-str-1" value="c" /> 6</label>
+    <label class="option"><input type="radio" name="quiz-str-1" value="d" /> Depends on strlen at runtime</label>
+  </div>
+</div>
+
+<h2>Memory representation: literals vs buffers</h2>
+
+<h3>String literal vs mutable array</h3>
+
+<pre><code>// C++: type of "text" is const char[N] — assigning to char* is deprecated/error
+const char *p = "Hello";     // pointer → read-only literal storage (implementation-defined)
+char buf[7] = "Hello";       // copy into writable stack array; buf can be modified
+
+buf[0] = 'J';                // OK → "Jello"
+// p[0] = 'J';               // Undefined behavior — literal storage is not guaranteed mutable</code></pre>
+
+<table>
+  <thead>
+    <tr><th>Form</th><th>Storage</th><th>Mutable?</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>char *p = "…";</code> (C legacy)</td>
+      <td>Static/read-only segment often</td>
+      <td>Must treat as read-only in C++</td>
+      <td>C++: use <code>const char*</code></td>
+    </tr>
+    <tr>
+      <td><code>char buf[N] = "…";</code></td>
+      <td>Stack array</td>
+      <td>Yes (if not <code>const</code>)</td>
+      <td>Copy includes <code>'\0'</code></td>
+    </tr>
+    <tr>
+      <td><code>char buf[N];</code> then manual fill</td>
+      <td>Stack</td>
+      <td>Yes</td>
+      <td>You must write <code>'\0'</code> yourself</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout warning">
+  <strong class="kind">C++ standard</strong>
+  String literals are <code>const char[]</code>. A plain <code>char*</code> pointing at them
+  is a type lie — modern compilers may reject it. Prefer <code>const char*</code> for literals.
+</div>
+
+<div class="tracer">
+  <div class="tracer-step">
+    <p><strong>Step 1 — Literal "Hello"</strong></p>
+    <p>Compiler stores <code>'H''e''l''l''o''\0'</code> in static storage. <code>p</code> holds
+      the address of <code>'H'</code>.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 2 — Array <code>char buf[7] = "Hello"</code></strong></p>
+    <p>Compiler <em>copies</em> six bytes into <code>buf</code>. Extra slot(s) may be zero-padded
+      (<code>buf[6]</code> unused but part of size 7).</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 3 — Why size 7 for 5 letters?</strong></p>
+    <p><code>char buf[7] = "Hello"</code> allocates 7 cells; initialization fills first six
+      (5 chars + <code>\0</code>). The seventh is zero-initialized if not in the brace list.</p>
+  </div>
+</div>
+
+<div class="quiz" data-type="tf" data-answer="false"
+  data-explanation="char buf[7] = &quot;Hello&quot; copies characters into a writable array. char *p = &quot;Hello&quot; (or const char*) points at string literal storage that must not be written through in C++.">
+  <p class="quiz-q">True or false: <code>char buf[7] = "Hello";</code> and <code>char *p = "Hello";</code> behave the same when you modify index 0.</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-str-2" value="true" /> True</label>
+    <label class="option"><input type="radio" name="quiz-str-2" value="false" /> False</label>
+  </div>
+</div>
+
+<h2>Standard library functions</h2>
+
+<p>Include <code>&lt;cstring&gt;</code> in C++ (or <code>&lt;string.h&gt;</code> in C). All below
+  assume valid C-strings unless noted.</p>
+
+<h3><code>strlen</code> — length without terminator</h3>
+
+<pre><code>size_t strlen(const char *s);
+// strlen("Hello") → 5 (stops at '\0', does not count it)</code></pre>
+
+<div class="callout danger">
+  <strong class="kind">Pitfall</strong>
+  If <code>s</code> is not null-terminated, <code>strlen</code> keeps walking memory — classic
+  security bug. Time complexity O(n) in the text length.
+</div>
+
+<h3><code>strcpy</code> / <code>strncpy</code> — copy</h3>
+
+<pre><code>char dest[20];
+strcpy(dest, "Hello");        // copies bytes including '\0' (must fit!)
+
+char dest2[20];
+strncpy(dest2, "Hello", 19);  // copies at most 19 chars
+dest2[19] = '\0';             // strncpy may NOT null-terminate if source longer than n</code></pre>
+
+<ul>
+  <li><strong><code>strcpy</code>:</strong> Fast, dangerous if <code>dest</code> too small — buffer
+    overflow.</li>
+  <li><strong><code>strncpy</code>:</strong> Bounded copy, but padding and missing
+    <code>'\0'</code> when source ≥ n are notorious. Always ensure termination manually if you use
+    it.</li>
+</ul>
+
+<details class="extra">
+  <summary>C++ safer alternative while staying C-style</summary>
+  <div class="extra-body">
+    <pre><code>// snprintf copies and always null-terminates (if size > 0)
+char dest[20];
+snprintf(dest, sizeof dest, "%s", source);</code></pre>
+  </div>
+</details>
+
+<h3><code>strcat</code> — append</h3>
+
+<pre><code>char buf[32] = "Hello";
+strcat(buf, ", world");   // finds '\0' in buf, appends from there — needs room!</code></pre>
+
+<div class="callout warning">
+  <strong class="kind">Requirement</strong>
+  <code>dest</code> must be large enough for old text + new text + <code>'\0'</code>.
+  <code>strcat</code> does not check bounds.
+</div>
+
+<h3><code>strcmp</code> — lexicographic compare</h3>
+
+<pre><code>int strcmp(const char *a, const char *b);
+// returns 0 if equal
+// &lt; 0 if a comes before b
+// &gt; 0 if a comes after b</code></pre>
+
+<p>Compares unsigned <code>char</code> values until mismatch or terminator. Not locale-aware for
+  human sorting (use locale tools for production i18n).</p>
+
+<h3><code>strchr</code> / <code>strstr</code> — search</h3>
+
+<pre><code>const char *ch = strchr("Hello", 'l');   // → pointer to first 'l' in "Hello"
+const char *sub = strstr("Hello", "ll");   // → pointer into "Hello" at "ll"
+// NULL if not found</code></pre>
+
+<div class="mem-diagram">
+  <p class="caption"><code>strchr("abc", 'b')</code> returns address of middle cell</p>
+  <div class="mem-row">
+    <div class="mem-box"><div class="label">addr A</div><div class="val">'a'</div></div>
+    <div class="mem-arrow">→</div>
+    <div class="mem-box stack"><div class="label">return</div><div class="val">'b'</div></div>
+    <div class="mem-arrow">→</div>
+    <div class="mem-box"><div class="label">…</div><div class="val">'c', \0</div></div>
+  </div>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="b"
+  data-hint="When the limit equals or is less than the source length, strncpy does not promise a terminator."
+  data-explanation="If you strncpy 10 chars from a longer string into a 10-byte buffer without room for '\\0', the result may lack a terminator unless you set it yourself.">
+  <p class="quiz-q">When is <code>strncpy(dest, src, n)</code> most dangerous regarding null termination?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-str-3" value="a" /> When n is larger than strlen(src)</label>
+    <label class="option"><input type="radio" name="quiz-str-3" value="b" /> When n equals the buffer size and strlen(src) &gt;= n</label>
+    <label class="option"><input type="radio" name="quiz-str-3" value="c" /> When src is empty</label>
+    <label class="option"><input type="radio" name="quiz-str-3" value="d" /> Never — strncpy always null-terminates</label>
+  </div>
+</div>
+
+<h2>Buffer overflow and missing <code>'\0'</code></h2>
+
+<div class="callout danger">
+  <strong class="kind">Undefined behavior</strong>
+  Writing past the end of an array corrupts other data or code. Reading without
+  <code>'\0'</code> causes functions to run off the end of allocated memory.
+</div>
+
+<pre><code>char tiny[4];
+strcpy(tiny, "Hello");  // needs 6 bytes — overflow
+
+char partial[5];
+partial[0] = 'H';
+partial[1] = 'i';
+// forgot partial[2] = '\0';
+strlen(partial);        // UB — reads uninitialized/garbage</code></pre>
+
+<p>
+  Defenses: know buffer sizes, use bounded copies + manual terminator, validate input lengths, and
+  in C++ prefer <code>std::string</code> or <code>std::string_view</code> for application logic.
+</p>
+
+<h2>Common mistakes (checklist)</h2>
+
+<ul>
+  <li>Using <code>==</code> to compare string contents (compares pointers) — use
+    <code>strcmp</code> or <code>std::strcmp</code>.</li>
+  <li>Returning pointer to local <code>char buf[]</code> from a function.</li>
+  <li>Assuming <code>sizeof(char*)</code> equals string length.</li>
+  <li>Modifying string literals through non-const pointers (C++ UB).</li>
+  <li><code>strcat</code> in a loop without tracking remaining capacity.</li>
+  <li>Off-by-one: declaring <code>char s[5] = "Hello"</code> — five chars + <code>\0</code> need
+    <strong>six</strong> cells ("Hello" has 5 letters but 6 bytes with terminator).</li>
+  <li>Treating <code>char**</code> row pointers the same as <code>char[width]</code> 2D without
+    conversion.</li>
+</ul>
+
+<div class="callout tip">
+  <strong class="kind">Rule of thumb</strong>
+  Before any copy: compute <code>strlen(src) + 1</code> and confirm
+  <code>dest_capacity &gt;=</code> that value.
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="a"
+  data-explanation="strcmp compares character contents; == compares addresses unless you overload for custom types (not for C-strings).">
+  <p class="quiz-q">How do you test whether two C-strings <code>a</code> and <code>b</code> have the same text?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-str-4" value="a" /> <code>strcmp(a, b) == 0</code></label>
+    <label class="option"><input type="radio" name="quiz-str-4" value="b" /> <code>a == b</code></label>
+    <label class="option"><input type="radio" name="quiz-str-4" value="c" /> <code>strlen(a) == strlen(b)</code> only</label>
+    <label class="option"><input type="radio" name="quiz-str-4" value="d" /> Compare only the first character</label>
+  </div>
+</div>
+
+<h2>Manual string operations (exercises)</h2>
+
+<p>Implement these <strong>without</strong> calling <code>strcpy</code>/<code>strlen</code> first —
+  then verify against the library.</p>
+
+<ol>
+  <li><strong>my_strlen</strong> — return length excluding <code>'\0'</code>.</li>
+  <li><strong>my_strcpy</strong> — copy until source terminator; document precondition on
+    <code>dest</code> size.</li>
+  <li><strong>my_strcmp</strong> — return -1, 0, or +1 style (or raw int like
+    <code>strcmp</code>).</li>
+  <li><strong>to_upper</strong> — in-place uppercase of a mutable <code>char[]</code> using
+    <code>ctype.h</code> functions on each character, keep terminator.</li>
+  <li><strong>count_char</strong> — return how many times character <code>ch</code> appears in
+    <code>s</code>.</li>
+</ol>
+
+<pre><code>// Skeleton: my_strlen
+size_t my_strlen(const char *s) {
+    size_t n = 0;
+    while (s[n] != '\0')
+        ++n;
+    return n;
+}</code></pre>
+
+<div class="quiz" data-type="mcq" data-answer="b"
+  data-hint="How many chars in the word, how many bytes including terminator?"
+  data-explanation="&quot;Hello&quot; is 5 characters plus '\\0' → 6 bytes. char s[5] has only indices 0..4 (too small for the initializer). char s[6] and char s[] = &quot;Hello&quot; both work; this question asks for the smallest explicit size that fits.">
+  <p class="quiz-q">What is the <strong>smallest</strong> explicit array size that can hold the initializer <code>"Hello"</code> as a C-string?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-str-5" value="a" /> 4</label>
+    <label class="option"><input type="radio" name="quiz-str-5" value="b" /> 6</label>
+    <label class="option"><input type="radio" name="quiz-str-5" value="c" /> 5</label>
+    <label class="option"><input type="radio" name="quiz-str-5" value="d" /> 7</label>
+  </div>
+</div>
+
+<h2>Worked example: safe bounded copy</h2>
+
+<pre><code>void copy_safe(char *dest, size_t destsz, const char *src) {
+    if (!dest || destsz == 0) return;
+    size_t i = 0;
+    while (i + 1 &lt; destsz &amp;&amp; src[i] != '\0') {
+        dest[i] = src[i];
+        ++i;
+    }
+    dest[i] = '\0';
+}</code></pre>
+
+<div class="tracer">
+  <div class="tracer-step">
+    <p>Start <code>i = 0</code>. While room for char + eventual <code>\0</code>, copy from
+      <code>src</code>.</p>
+  </div>
+  <div class="tracer-step">
+    <p>Stop on source terminator or when one slot remains (for <code>\0</code>).</p>
+  </div>
+  <div class="tracer-step">
+    <p>Always write <code>dest[i] = '\0'</code> — guarantees a C-string even if truncated.</p>
+  </div>
+</div>
+
+<h2>Additional knowledge: <code>std::string</code> (C++)</h2>
+
+<p>
+  After you master C-strings, use <code>std::string</code> for most C++ application code. It owns a
+  buffer, tracks length, grows as needed, and overloads <code>==</code> for content comparison.
+  Interop: <code>s.c_str()</code> yields <code>const char*</code> for C APIs; the pointer is valid
+  until the next mutating call on that string object.
+</p>
+
+<div class="callout success">
+  <strong class="kind">Learning path</strong>
+  C-style strings teach memory and API boundaries. <code>std::string</code> removes day-to-day
+  buffer arithmetic — but cannot replace understanding when calling <code>strlen</code>,
+  file paths, or embedded C libraries.
+</div>
+
+<h2>Quick recap</h2>
+<ul>
+  <li>C strings are <code>char</code> data + mandatory <code>'\0'</code>.</li>
+  <li>Literals vs arrays: pointer to static storage vs writable copy.</li>
+  <li><code>strlen</code>, <code>strcpy</code>/<code>strncpy</code>, <code>strcat</code>,
+    <code>strcmp</code>, <code>strchr</code>, <code>strstr</code> — know bounds and pitfalls.</li>
+  <li>Overflow and missing terminators cause UB and security flaws.</li>
+  <li>Practice manual loops before leaning on abstractions.</li>
+</ul>
+
+  <script src="assets/js/curriculum.js"></script>
+  <script src="assets/js/notes.js"></script>
+</body>
+</html>

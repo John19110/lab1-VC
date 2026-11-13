@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C-Style Arrays</title>
+  <link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+</head>
+<body class="notes-app">
+
+<h1>C-Style Arrays</h1>
+<p class="lead">
+  C-style arrays are contiguous blocks of memory: the foundation for buffers, matrices, and
+  (in C) strings. This lesson covers declaration, layout, multidimensional forms, the pointer–array
+  relationship, and how to pass arrays into functions correctly.
+</p>
+
+<h2>What is a C-style array?</h2>
+
+<div class="callout definition">
+  <strong class="kind">Definition</strong>
+  A <strong>C-style array</strong> is a fixed-size, contiguous sequence of elements of one type,
+  stored in ascending index order. The array name refers to the whole object in declarations, but
+  in most expressions it <em>decays</em> to a pointer to its first element.
+</div>
+
+<p>
+  Arrays solve a practical problem: you often need many variables of the same kind (scores,
+  pixels, coefficients) without inventing <code>score0</code>, <code>score1</code>, …
+  The trade-off is rigidity — size is usually fixed at compile time (or at the point of definition
+  for VLAs in C99, which we mention only briefly).
+</p>
+
+<ul>
+  <li><strong>Why still learn them?</strong> OS APIs, embedded C, file I/O buffers, and
+    <code>char</code> strings are array-based. C++ builds <code>std::array</code> and
+    <code>std::vector</code> on the same memory ideas.</li>
+  <li><strong>What they are not:</strong> They do not store their own length; they do not grow
+    automatically; bounds are not checked at runtime in C/C++.</li>
+</ul>
+
+<div class="callout tip">
+  <strong class="kind">Study habit</strong>
+  Whenever you see <code>int a[5]</code>, sketch five int-sized boxes in a row with addresses
+  before you write a loop. Indexing errors are the #1 beginner bug.
+</div>
+
+<h2>Declaration, initialization, and indexing</h2>
+
+<h3>Declaration syntax</h3>
+
+<pre><code>// type name[constant_expression];
+int scores[10];           // 10 ints, values indeterminate (unless static storage)
+double temps[7];          // week of temperatures
+char buffer[256];         // typical I/O buffer size</code></pre>
+
+<p>
+  The <strong>size</strong> must be known when the array is created (compile-time constant in C++;
+  in C, also constant for stack arrays). The number of elements is <code>N</code>, valid indices are
+  <code>0</code> through <code>N - 1</code>.
+</p>
+
+<h3>Initialization forms</h3>
+
+<pre><code>int a[5] = { 10, 20, 30, 40, 50 };   // all five set
+int b[5] = { 1, 2 };                  // rest are 0: 1, 2, 0, 0, 0
+int c[5] = { 0 };                     // entire array zeroed
+int d[]  = { 3, 1, 4, 1, 5 };         // size deduced: 5 elements
+
+// C++ only — uniform initialization
+int e[]{ 9, 8, 7 };</code></pre>
+
+<div class="callout warning">
+  <strong class="kind">Warning</strong>
+  <code>int arr[5];</code> on the stack leaves elements <strong>uninitialized</strong> (garbage).
+  Reading them is undefined behavior. Prefer <code>= {}</code> or <code>= {0}</code> when you need
+  a clean slate.
+</div>
+
+<h3>Indexing and length</h3>
+
+<pre><code>int data[4] = { 100, 200, 300, 400 };
+data[0] = 99;          // first element
+int x = data[2];       // third element
+int n = sizeof(data) / sizeof(data[0]);  // 4 — only when data IS an array</code></pre>
+
+<p>
+  Subscript <code>a[i]</code> is defined as <code>*(a + i)</code>: pointer arithmetic plus
+  dereference. That identity links arrays and pointers (next sections).
+</p>
+
+<div class="quiz" data-type="mcq" data-answer="b"
+  data-hint="Partial initializer lists zero-fill the remainder in C and C++."
+  data-explanation="Only the first two elements are given explicitly; elements at indices 2, 3, and 4 become 0.">
+  <p class="quiz-q">After <code>int v[5] = { 7, 8 };</code>, what is <code>v[4]</code>?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-arr-1" value="a" /> Undefined / garbage</label>
+    <label class="option"><input type="radio" name="quiz-arr-1" value="b" /> 0</label>
+    <label class="option"><input type="radio" name="quiz-arr-1" value="c" /> 8</label>
+    <label class="option"><input type="radio" name="quiz-arr-1" value="d" /> Compiler error</label>
+  </div>
+</div>
+
+<h2>Memory layout and addresses</h2>
+
+<p>
+  Elements sit back-to-back in memory. If <code>int</code> is 4 bytes and <code>arr</code> starts at
+  address <code>0x7FFC1000</code>, then <code>arr[1]</code> is typically at <code>0x7FFC1004</code>
+  (assuming no exotic padding between elements — true for <code>int</code>).
+</p>
+
+<div class="mem-diagram">
+  <p class="caption">Stack: <code>int arr[4] = { 10, 20, 30, 40 };</code> (4-byte ints, illustrative addresses)</p>
+  <div class="mem-row">
+    <div class="mem-box stack">
+      <div class="label">arr[0]</div>
+      <div class="addr">0x7FFC1000</div>
+      <div class="val">10</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">arr[1]</div>
+      <div class="addr">0x7FFC1004</div>
+      <div class="val">20</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">arr[2]</div>
+      <div class="addr">0x7FFC1008</div>
+      <div class="val">30</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">arr[3]</div>
+      <div class="addr">0x7FFC100C</div>
+      <div class="val">40</div>
+    </div>
+  </div>
+</div>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int arr[4] = { 10, 20, 30, 40 };
+  printf("arr       = %p\n", (void*)arr);
+    printf("&amp;arr[0]   = %p\n", (void*)&amp;arr[0]);
+    printf("arr + 1   = %p  (next int)\n", (void*)(arr + 1));
+    return 0;
+}</code></pre>
+
+<div class="tracer">
+  <div class="tracer-step">
+    <p><strong>Step 1 — Object vs expression</strong></p>
+    <p>In a declaration, <code>arr</code> names the whole array object. In an expression like
+      <code>printf("%p", arr)</code>, <code>arr</code> decays to <code>int*</code> pointing at
+      <code>arr[0]</code>.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 2 — Address of element <code>i</code></strong></p>
+    <p><code>&amp;arr[i]</code> equals <code>arr + i</code> as a pointer value (in bytes, add
+      <code>i * sizeof(int)</code>).</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 3 — <code>sizeof</code> trap preview</strong></p>
+    <p><code>sizeof(arr)</code> is <code>4 * sizeof(int)</code> — total object size. But inside a
+      function parameter written as <code>int arr[]</code>, <code>arr</code> is a pointer, so
+      <code>sizeof(arr)</code> is pointer size (often 8), not the array size. (Covered later.)</p>
+  </div>
+</div>
+
+<h2>Multidimensional arrays (2D focus)</h2>
+
+<p>
+  A 2D array is an array of arrays: rows stored contiguously, row-major order (C and C++).
+  <code>matrix[r][c]</code> means row <code>r</code>, column <code>c</code>.
+</p>
+
+<pre><code>int matrix[3][4] = {
+    { 1,  2,  3,  4 },
+    { 5,  6,  7,  8 },
+    { 9, 10, 11, 12 }
+};
+// matrix[1][2] == 7</code></pre>
+
+<div class="mem-diagram">
+  <p class="caption">Linear memory for <code>int m[3][4]</code> — one continuous block of 12 ints</p>
+  <div class="mem-row">
+    <div class="mem-box"><div class="label">m[0][0]</div><div class="val">1</div></div>
+    <div class="mem-box"><div class="label">m[0][1]</div><div class="val">2</div></div>
+    <div class="mem-box"><div class="label">m[0][2]</div><div class="val">3</div></div>
+    <div class="mem-box"><div class="label">m[0][3]</div><div class="val">4</div></div>
+  </div>
+  <div class="mem-row">
+    <div class="mem-box"><div class="label">m[1][0]</div><div class="val">5</div></div>
+    <div class="mem-box"><div class="label">m[1][1]</div><div class="val">6</div></div>
+    <div class="mem-box"><div class="label">m[1][2]</div><div class="val">7</div></div>
+    <div class="mem-box"><div class="label">m[1][3]</div><div class="val">8</div></div>
+  </div>
+  <div class="mem-row">
+    <div class="mem-box"><div class="label">m[2][0]</div><div class="val">9</div></div>
+    <div class="mem-box"><div class="label">m[2][1]</div><div class="val">10</div></div>
+    <div class="mem-box"><div class="label">m[2][2]</div><div class="val">11</div></div>
+    <div class="mem-box"><div class="label">m[2][3]</div><div class="val">12</div></div>
+  </div>
+</div>
+
+<p>
+  Jumping rows: <code>m[1]</code> is itself an array of 4 <code>int</code>s; in expressions it
+  decays to a pointer to its first element (<code>int*</code>). Formula:
+  <code>m[r][c]</code> ↔ <code>*(*(m + r) + c)</code>.
+</p>
+
+<h2>Pointers and arrays: decay</h2>
+
+<div class="callout definition">
+  <strong class="kind">Array decay</strong>
+  With few exceptions (<code>sizeof</code>, unary <code>&amp;</code>, string literal initialization),
+  an array identifier in an expression converts to a pointer to the first element.
+</div>
+
+<pre><code>int a[5] = { 1, 2, 3, 4, 5 };
+int *p = a;        // same as: int *p = &amp;a[0];
+p[2] = 99;         // a[2] becomes 99
+int (*pa)[5] = &amp;a; // pointer to entire array of 5 ints (rare, but distinct type)</code></pre>
+
+<table>
+  <thead>
+    <tr><th>Expression</th><th>Type (approx.)</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>a</code> in value context</td><td><code>int*</code></td><td>Address of <code>a[0]</code></td></tr>
+    <tr><td><code>&amp;a[0]</code></td><td><code>int*</code></td><td>Same address</td></tr>
+    <tr><td><code>&amp;a</code></td><td><code>int (*)[5]</code></td><td>Address of whole array object</td></tr>
+    <tr><td><code>a[i]</code></td><td><code>int</code></td><td>Same as <code>*(a + i)</code></td></tr>
+  </tbody>
+</table>
+
+<div class="quiz" data-type="tf" data-answer="false"
+  data-hint="They have the same address value for the first element, but different types and semantics with sizeof and pointer arithmetic."
+  data-explanation="int a[5] and int *p pointing at a[0] share the same address for 'a' and p, but sizeof(a) is 20 bytes (if int is 4) while sizeof(p) is 8 on a 64-bit system. &amp;a has type pointer-to-array.">
+  <p class="quiz-q">True or false: An array and a pointer to its first element are always interchangeable in every C/C++ context.</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-arr-2" value="true" /> True</label>
+    <label class="option"><input type="radio" name="quiz-arr-2" value="false" /> False</label>
+  </div>
+</div>
+
+<h2>Passing 1D arrays to functions</h2>
+
+<p>
+  Parameters written with <code>[]</code> are adjusted to pointers. The callee receives the
+  <strong>address</strong> of the first element — not a copy of the whole array. You must pass the
+  length separately.
+</p>
+
+<pre><code>void print_ints(const int *data, int n) {
+    for (int i = 0; i &lt; n; ++i)
+        printf("%d ", data[i]);
+}
+
+// Equivalent declarations (all mean int*):
+void f(int arr[]);
+void f(int arr[10]);   // 10 is ignored!
+void f(int *arr);
+
+int main(void) {
+    int a[5] = { 1, 2, 3, 4, 5 };
+    print_ints(a, 5);  // decay: passes pointer
+}</code></pre>
+
+<div class="callout danger">
+  <strong class="kind">Critical</strong>
+  Never do <code>sizeof(arr) / sizeof(arr[0])</code> inside <code>print_ints</code> — you will
+  divide pointer size by <code>sizeof(int)</code> and get a nonsense length.
+</div>
+
+<h2>Passing 2D arrays: two idioms compared</h2>
+
+<p>
+  A 2D stack array is not the same type as “pointer to pointer.” You have two common, correct
+  patterns for fixed column width:
+</p>
+
+<h3>Method A — Pointer to first row, manual indexing</h3>
+
+<pre><code>// cols must be known — baked into type for Method B; here passed explicitly
+void sum_rows_ptr(int *data, int rows, int cols) {
+    for (int r = 0; r &lt; rows; ++r) {
+        int sum = 0;
+        for (int c = 0; c &lt; cols; ++c)
+            sum += data[r * cols + c];
+    }
+}</code></pre>
+
+<ul>
+  <li><strong>Layout:</strong> Still the same flat row-major block; you treat it as 1D with
+    <code>r * cols + c</code>.</li>
+  <li><strong>Pros:</strong> Works with dynamically allocated 2D buffers too; one simple type
+    (<code>int*</code>).</li>
+  <li><strong>Cons:</strong> Easy to forget <code>cols</code>; no <code>data[r][c]</code> syntax in
+    the function without recomputing.</li>
+</ul>
+
+<h3>Method B — Pointer to array of <code>cols</code> ints (C idiom)</h3>
+
+<pre><code>void print_matrix(int rows, int cols, int (*m)[cols]) {
+    for (int r = 0; r &lt; rows; ++r) {
+        for (int c = 0; c &lt; cols; ++c)
+            printf("%d ", m[r][c]);
+        printf("\n");
+    }
+}
+
+int main(void) {
+    int mat[3][4] = { /* ... */ };
+    print_matrix(3, 4, mat);  // mat decays to int (*)[4]
+}</code></pre>
+
+<p>C++ alternative with templates or <code>std::span</code> (additional knowledge later); in pure C,
+<code>int (*m)[cols]</code> is the readable 2D subscript form.</p>
+
+<table>
+  <thead>
+    <tr><th></th><th><code>int *data</code> + manual index</th><th><code>int (*m)[COLS]</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Syntax inside fn</td><td><code>data[r*cols+c]</code></td><td><code>m[r][c]</code></td></tr>
+    <tr><td>Cols in type?</td><td>No (runtime param)</td><td>Yes (must match caller)</td></tr>
+    <tr><td>Works with jagged heap 2D?</td><td>If you flatten or know layout</td><td>Only contiguous row-major</td></tr>
+    <tr><td>Common mistakes</td><td>Wrong stride, off-by-one</td><td>Using <code>int**</code> for stack 2D</td></tr>
+  </tbody>
+</table>
+
+<div class="callout warning">
+  <strong class="kind">Wrong pattern</strong>
+  <code>void bad(int **m)</code> does <strong>not</strong> accept a stack <code>int[ROWS][COLS]</code>
+  without extra setup. A 2D stack array is one block; <code>int**</code> is an array of row
+  pointers — different layout (see dynamic 2D notes later).
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="c"
+  data-hint="Think about whether you can write m[r][c] directly and whether COLS is part of the type."
+  data-explanation="int (*m)[COLS] is a pointer to each row array; subscript works and COLS is encoded in the type. int** is for jagged/dynamic row pointers, not a single contiguous int[rows][cols] stack block.">
+  <p class="quiz-q">Which parameter type matches a stack array <code>int grid[3][4]</code> for using <code>m[r][c]</code> inside the function?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-arr-3" value="a" /> <code>int **m</code></label>
+    <label class="option"><input type="radio" name="quiz-arr-3" value="b" /> <code>int m[][]</code></label>
+    <label class="option"><input type="radio" name="quiz-arr-3" value="c" /> <code>int (*m)[4]</code></label>
+    <label class="option"><input type="radio" name="quiz-arr-3" value="d" /> <code>int m[3][4]</code> as parameter (always same as caller)</label>
+  </div>
+</div>
+
+<h2>Array of strings (2D <code>char</code> array)</h2>
+
+<p>
+  A classic pattern: rows are fixed-width C strings stored in a 2D <code>char</code> buffer.
+</p>
+
+<pre><code>char names[3][20] = {
+    "Alice",
+    "Bob",
+    "Carlos"
+};
+// names[1] is char* decayed — points to 'B' in row 1
+// names[1][0] == 'B'</code></pre>
+
+<div class="mem-diagram">
+  <p class="caption">Each row is a char[20]; unused bytes may be '\0' padding after the text</p>
+  <div class="mem-row">
+    <div class="mem-box"><div class="label">names[0]</div><div class="val">'A' 'l' 'i' … \0</div></div>
+    <span class="mem-arrow">→</span>
+    <div class="mem-box"><div class="label">names[1]</div><div class="val">'B' 'o' 'b' \0 …</div></div>
+    <span class="mem-arrow">→</span>
+    <div class="mem-box"><div class="label">names[2]</div><div class="val">'C' 'a' … \0</div></div>
+  </div>
+</div>
+
+<p>
+  Limitation: each name is capped at 19 visible chars + terminator in a width-20 row.
+  Longer names truncate unless you choose dynamic allocation (<code>char*</code> per row) — a
+  different layout.
+</p>
+
+<details class="extra">
+  <summary>Alternative: <code>const char *lines[]</code> (array of pointers)</summary>
+  <div class="extra-body">
+    <pre><code>const char *lines[] = { "one", "two", "three" };</code></pre>
+    <p>Here each element is a pointer (often to read-only string literal storage), not a fixed
+      <code>char[20]</code> row. Flexible for length, but different memory diagram — covered more
+      in the strings lesson.</p>
+  </div>
+</details>
+
+<h2>Common mistakes</h2>
+
+<ul>
+  <li><strong>Out-of-bounds access</strong> — writing <code>a[5]</code> on a 5-element array;
+    corrupts adjacent memory; no guaranteed error.</li>
+  <li><strong>Decay confusion</strong> — assigning <code>a</code> to reseat the “array” (illegal:
+    array names are not modifiable lvalues in that way); use a pointer variable instead.</li>
+  <li><strong><code>sizeof</code> on parameters</strong> — computes pointer size, not array length.</li>
+  <li><strong>Returning address of local array</strong> — dangling pointer after function returns.</li>
+  <li><strong><code>int**</code> vs 2D stack array</strong> — layout mismatch when passing to functions.</li>
+  <li><strong>Comparing arrays with <code>==</code></strong> — compares decayed pointers, not contents;
+    use loops or <code>memcmp</code> / <code>std::equal</code> in C++.</li>
+</ul>
+
+<div class="callout danger">
+  <strong class="kind">Exam favorite</strong>
+  <pre><code>int a[5];
+int *p = a;
+// sizeof(a) == 20 (if int is 4)
+// sizeof(p)  == 8 on 64-bit</code></pre>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="a"
+  data-explanation="Inside a function, int arr[] is int*. sizeof(arr) is the size of a pointer (typically 8), not the full array.">
+  <p class="quiz-q">In <code>void f(int arr[])</code>, what does <code>sizeof(arr) / sizeof(arr[0])</code> usually give on a 64-bit system (int is 4 bytes)?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-arr-4" value="a" /> 2 (8 / 4), not the real array length</label>
+    <label class="option"><input type="radio" name="quiz-arr-4" value="b" /> The number of elements passed</label>
+    <label class="option"><input type="radio" name="quiz-arr-4" value="c" /> Always 5</label>
+    <label class="option"><input type="radio" name="quiz-arr-4" value="d" /> Compile-time error</label>
+  </div>
+</div>
+
+<h2>C vs C++: after you know C-style arrays</h2>
+
+<p>
+  Everything above is the C model C++ inherits. Once comfortable, prefer modern C++ for safety and
+  clarity — but only <strong>after</strong> you understand raw memory:
+</p>
+
+<table>
+  <thead>
+    <tr><th>C-style</th><th>C++ addition</th><th>Why consider it</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>int a[N];</code></td>
+      <td><code>std::array&lt;int, N&gt;</code></td>
+      <td>Knows its size (<code>.size()</code>), works with algorithms, still fixed N</td>
+    </tr>
+    <tr>
+      <td>Dynamic length + resize</td>
+      <td><code>std::vector&lt;int&gt;</code></td>
+      <td>Manages capacity; no manual <code>new[]</code>/<code>delete[]</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout success">
+  <strong class="kind">Mental model</strong>
+  <code>std::vector</code> still uses a contiguous buffer like a C array underneath; the
+  abstraction adds size book-keeping and growth policy.
+</div>
+
+<h2>Practice exercises</h2>
+
+<ol>
+  <li>Write <code>void reverse(int *a, int n)</code> reversing in place. Trace pointers for
+    <code>n == 4</code>.</li>
+  <li>Declare <code>int m[2][3]</code>, fill with user input, print as a table using only
+    <code>m[r][c]</code>.</li>
+  <li>Implement <code>row_sums(int rows, int cols, int (*m)[cols], int *out)</code> storing each
+    row’s sum in <code>out[r]</code>.</li>
+  <li>Predict output: does <code>sizeof</code> differ for <code>int a[10]</code> in
+    <code>main</code> vs parameter <code>int a[]</code> in a function? Explain in one paragraph.</li>
+  <li>Store three city names in <code>char cities[3][32]</code>. Why is 32 the capacity, not the
+    length of any one name?</li>
+</ol>
+
+<div class="quiz" data-type="mcq" data-answer="d"
+  data-hint="Row-major flat layout: index 0..11 for 3x4."
+  data-explanation="Element (1,2) is row 1, column 2 — the third element of the second row. In the example 1..12 layout, that is 7.">
+  <p class="quiz-q">For <code>int m[3][4]</code> initialized 1..12 in row-major order, what is <code>m[1][2]</code>?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="quiz-arr-5" value="a" /> 3</label>
+    <label class="option"><input type="radio" name="quiz-arr-5" value="b" /> 6</label>
+    <label class="option"><input type="radio" name="quiz-arr-5" value="c" /> 8</label>
+    <label class="option"><input type="radio" name="quiz-arr-5" value="d" /> 7</label>
+  </div>
+</div>
+
+<h2>Quick recap</h2>
+<ul>
+  <li>Arrays are fixed-size, contiguous; indices start at 0.</li>
+  <li>Names decay to pointers except in special contexts; pass length with 1D arrays.</li>
+  <li>2D stack arrays are row-major; use <code>int (*)[COLS]</code> or flat <code>int*</code> + stride.</li>
+  <li>String tables often use <code>char [rows][width]</code>.</li>
+  <li>Modern C++ containers wrap the same ideas — learn the raw layout first.</li>
+</ul>
+
+  <script src="assets/js/curriculum.js"></script>
+  <script src="assets/js/notes.js"></script>
+</body>
+</html>

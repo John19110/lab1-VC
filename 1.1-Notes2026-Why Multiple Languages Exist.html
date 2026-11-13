@@ -1,0 +1,2103 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>1.1-Notes2026-Why Multiple Languages Exist.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+</head>
+<body class="notes-app">
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<ul>
+<li><a href="#why-multiple-languages-exist">Why Multiple Languages Exist:</a>
+<ul>
+<li><a href="#static-vs-dynamic-and-weak-vs-strong">Static vs dynamic and weak vs strong</a></li>
+<li><a href="#static-vs-dynamic-vs-hybrid-languages">Static vs. Dynamic vs. Hybrid Languages</a>
+<ul>
+<li><a href="#statically-typed-language-like-rust-c-c">Statically Typed Language Like {Rust, C, C++}</a></li>
+<li><a href="#dynamically-typed-language-like-php-python-javascript">Dynamically Typed Language Like {PHP, Python, JavaScript}</a></li>
+<li><a href="#hybrid-languages">Hybrid Languages?</a></li>
+</ul>
+</li>
+<li><a href="#strongly-vs-weaklyloosely-languages">Strongly Vs Weakly(Loosely) Languages</a>
+<ul>
+<li><a href="#strong-language">Strong Language:</a></li>
+<li><a href="#loose-typing-or-weak-typing-language">Loose Typing (or weak typing) Language:</a></li>
+<li><a href="#hybrid-approaches">Hybrid Approaches</a></li>
+</ul>
+</li>
+<li><a href="#types-of-programming-languages-based-on-memory-management-%EF%B8%8F">Types of Programming Languages Based on Memory Management 🖥️💾</a>
+<ul>
+<li><a href="#1%EF%B8%8F%E2%83%A3-low-level-languages-manual-memory-management">1️⃣ Low-Level Languages (Manual Memory Management)</a></li>
+<li><a href="#2%EF%B8%8F%E2%83%A3-high-level-languages-automatic-memory-management">2️⃣ High-Level Languages (Automatic Memory Management)</a></li>
+<li><a href="#3%EF%B8%8F%E2%83%A3-mid-level-languages-hybrid-approach">3️⃣ Mid-Level Languages (Hybrid Approach)</a></li>
+<li><a href="#memory-error-spectrum">Memory Error Spectrum</a></li>
+<li><a href="#comparison-table-memory-management-in-different-languages">Comparison Table: Memory Management in Different Languages</a></li>
+<li><a href="#key-takeaways">Key Takeaways</a></li>
+<li><a href="#memory-leak-problem-in-c">Memory Leak Problem in C++</a>
+<ul>
+<li><a href="#causes-of-memory-leaks-in-c">Causes of Memory Leaks in C++</a></li>
+</ul>
+</li>
+<li><a href="#best-practices-to-avoid-memory-leaks">Best Practices to Avoid Memory Leaks</a></li>
+<li><a href="#general-best-practices-to-avoid-fragmentation">General Best Practices to Avoid Fragmentation</a></li>
+</ul>
+</li>
+<li><a href="#application-domains">Application Domains</a></li>
+<li><a href="#design-trade-offs">Design Trade-offs</a></li>
+<li><a href="#design-goals">Design Goals</a></li>
+<li><a href="#paradigm">Paradigm</a>
+<ul>
+<li><a href="#programming-paradigms-simple-examples-using-examples">Programming Paradigms: Simple Examples using Examples</a>
+<ul>
+<li><a href="#1-linear-programming"><strong>1. Linear Programming</strong></a></li>
+<li><a href="#2-procedural-programming"><strong>2. Procedural Programming</strong></a></li>
+<li><a href="#3-object-oriented-programming-oop"><strong>3. Object-Oriented Programming (OOP)</strong></a></li>
+<li><a href="#4-functional-programming"><strong>4. Functional Programming</strong></a></li>
+<li><a href="#comparison-of-paradigms"><strong>Comparison of Paradigms</strong></a></li>
+<li><a href="#when-to-use-each-paradigm"><strong>When to Use Each Paradigm</strong></a></li>
+<li><a href="#combining-paradigms"><strong>Combining Paradigms</strong></a></li>
+<li><a href="#summary"><strong>Summary</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#html-not-programming-language-vs-template-engine">HTML NoT Programming Language vs Template Engine</a>
+<ul>
+<li><a href="#what-is-a-template-engine">What Is a Template Engine?</a></li>
+<li><a href="#template-rendering-path-backend-to-browser">Template Rendering Path (Backend to Browser)</a></li>
+<li><a href="#html-vs-template-engine-markdown-table">HTML vs Template Engine (Markdown Table)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="why-multiple-languages-exist">Why Multiple Languages Exist:</h3>
+<ul>
+<li>No one-size-fits-all - Different problems need different tools.</li>
+<li>Evolution - New challenges require new solutions</li>
+<li>Specialization - Domain-specific optimizations.</li>
+<li>Human factors - Different thinking styles and preferences.</li>
+</ul>
+<h4 id="static-vs-dynamic-and-weak-vs-strong">Static vs dynamic and weak vs strong</h4>
+<ul>
+<li>
+<p><strong>static/dynamic</strong>axis describes when type checking occurs,</p>
+</li>
+<li>
+<p><strong>strong/weak</strong> axis describes how strictly types are enforced and converted.
+<br></p>
+</li>
+<li>
+<p><strong>Static Typing</strong> (e.g., Java, C++): Types checked at compile-time.</p>
+</li>
+<li>
+<p><strong>Dynamic Typing</strong> (e.g., Python, Ruby): Types checked at runtime.</p>
+</li>
+<li>
+<p><strong>Weak typed(JS):</strong> automatically converts types, sometimes unpredictably.</p>
+</li>
+<li>
+<p><strong>Strong Typed(Python)</strong>:rejects mixing types without explicit conversion.</p>
+</li>
+</ul>
+<br>
+<img src="https://media2.dev.to/dynamic/image/width=1280,height=720,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fmiro.medium.com%2Fmax%2F1400%2F1%2ABddwVWW6hFU0miT9DCbUWQ.png" width="300"/> <img src="https://cdn2.hexlet.io/derivations/image/original/eyJpZCI6IjE3Y2MyZTAxNGY4MzQyNDZlNDk5OGZkMGFiNjRmNGIyLnBuZyIsInN0b3JhZ2UiOiJjYWNoZSJ9?signature=720990b205472793cabb9c956488cb5685559eeef0e31187539ef03f4e5ee5d4" width="300"/>
+<p><img src="https://miro.medium.com/v2/resize:fit:977/1*zYjvfx3rZSSlghuWkTp-3A.png" width="300"/> <img src="https://miro.medium.com/v2/resize:fit:977/1*xkRVdkV0myS3g19Jsi44mw.png" width="300"/></p>
+<h4 id="static-vs-dynamic-vs-hybrid-languages">Static vs. Dynamic vs. Hybrid Languages</h4>
+<ul>
+<li>Choose static typing for reliability, performance, and large projects.</li>
+<li>Choose dynamic typing for quick scripting, flexibility, and prototyping</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>feature</th>
+<th>Static Typing</th>
+<th>Dynamic Typing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type Checking</td>
+<td>At compile-time (before execution).</td>
+<td>At runtime (during execution).</td>
+</tr>
+<tr>
+<td>Type Declarations</td>
+<td>Required or encouraged</td>
+<td>Optional (types inferred or not needed)</td>
+</tr>
+<tr>
+<td>Variable Types</td>
+<td>Explicitly declared (e.g., int x = 5;).</td>
+<td>Inferred at runtime (e.g., x = 5).</td>
+</tr>
+<tr>
+<td>Flexibility</td>
+<td>Less flexible (strict type rules).</td>
+<td>More flexible (variables can change types).</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Faster (optimized at compile-time).</td>
+<td>Slower (runtime type checks).</td>
+</tr>
+<tr>
+<td>Error Detection</td>
+<td>Early (compile-time errors).</td>
+<td>Late (runtime errors).</td>
+</tr>
+<tr>
+<td>Tooling Support</td>
+<td>Better IDE autocomplete &amp; refactoring.</td>
+<td>Limited tooling (harder to analyze).</td>
+</tr>
+<tr>
+<td>Use Cases</td>
+<td>Large-scale apps, performance-critical systems.</td>
+<td>Scripting, rapid prototyping, dynamic web apps.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="statically-typed-language-like-rust-c-c">Statically Typed Language Like {Rust, C, C++}</h5>
+<ul>
+<li>Declare Data Type (Define DataType Before Run).</li>
+<li>Variables Types Are Static, Once You Declare It You Cannot Change.(Can't change type of Variable in Run Time)</li>
+<li>Type Of A Variable Is Known At Compile Time &quot;Do Type Checking At Compile-Time&quot;</li>
+<li>Have Better Performance At Run-Time Due To Not Needing To Check Types Dynamically</li>
+<li>Error Detected Earlier</li>
+<li><strong>Example</strong></li>
+</ul>
+<pre class="hljs"><code><div>C (int x = 10;)
+Java ( String name = &quot;Alice&quot;; )
+Rust (let x: i32 = 5;)
+TypeScript (let age: number = 25;
+</div></code></pre>
+<ul>
+<li><strong>Example</strong><pre class="hljs"><code><div>    <span class="hljs-comment">//C++ </span>
+    <span class="hljs-keyword">int</span> x=<span class="hljs-number">1</span>;
+    x=<span class="hljs-string">"mina"</span>; <span class="hljs-comment">//Compiler Error </span>
+</div></code></pre>
+</li>
+<li><strong>Types</strong>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Primitive Data Types</th>
+<th>Non-Primitive (Reference) Types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example</td>
+<td>int x = 5;</td>
+<td>int* x = new int(5);</td>
+</tr>
+<tr>
+<td>Definition</td>
+<td>Predefined and built into the language.</td>
+<td>Usually defined by the programmer.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Stores the actual value directly in memory.</td>
+<td>Stores a reference (address) to where the data is.</td>
+</tr>
+<tr>
+<td>Memory Location</td>
+<td>Typically stored on the stack.</td>
+<td>Stored on the heap (reference on the stack).</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td>Cannot be used to call methods.</td>
+<td>Can call methods to perform operations.</td>
+</tr>
+<tr>
+<td>Nullability</td>
+<td>Can never be null; always has a value.</td>
+<td>Can be null if no object is assigned.</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Fixed size defined by the type.</td>
+<td>Variable size depending on the object.</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<h5 id="dynamically-typed-language-like-php-python-javascript">Dynamically Typed Language Like {PHP, Python, JavaScript}</h5>
+<ul>
+<li>Not Declare Data Type (Not Define DataType)</li>
+<li>&quot;Type Checking At Execution-Time&quot; (Define DataType RunTime)</li>
+<li>Variables Types Are Dynamic, You Can Always Change It(Can Change DataType for Variable in RunTime)</li>
+<li>Error Can Be Detected After Execution</li>
+<li>Example</li>
+</ul>
+<pre class="hljs"><code><div>Examples
+Python (x = 10 → later x = &quot;hello&quot; )
+JavaScript (let y = 5; y = &quot;five&quot;; )
+Ruby (name = &quot;Bob&quot;)
+PHP ($count = 3; $count = &quot;three&quot;; )
+</div></code></pre>
+<ul>
+<li>Example<pre class="hljs"><code><div>    <span class="hljs-comment">#Python </span>
+    x=<span class="hljs-number">1</span> 
+    print(type(x)) <span class="hljs-comment">#cls&lt;int&gt;</span>
+    x=<span class="hljs-string">"mina"</span> <span class="hljs-comment">#Valid</span>
+    print(type(x)) <span class="hljs-comment">#cls&lt;str&gt;</span>
+</div></code></pre>
+</li>
+</ul>
+<h5 id="hybrid-languages">Hybrid Languages?</h5>
+<ul>
+<li>Some languages combine both:
+<ul>
+<li>TypeScript: A statically typed version of JavaScript.</li>
+<li>Python (with type hints): You can use mypy for static checking.</li>
+<li>Kotlin, Swift: Support both dynamic and static behaviors.</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Statically Typed Languages</th>
+<th>Dynamically Typed Languages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>- Type checking is completed at compile time</td>
+<td>- Type checking is completed during runtime</td>
+</tr>
+<tr>
+<td>- Explicit type declarations are usually required</td>
+<td>- Explicit declarations are not required</td>
+</tr>
+<tr>
+<td>- Errors are detected earlier(during compilation.)</td>
+<td>- Type errors are detected later during execution</td>
+</tr>
+<tr>
+<td>- Variable assignments are static and cannot be changed</td>
+<td>- Variable assignments are dynamic and can be altered</td>
+</tr>
+<tr>
+<td>- Produces more optimized code</td>
+<td>- Produces less optimized code, runtime errors are possible</td>
+</tr>
+</tbody>
+</table>
+<h4 id="strongly-vs-weaklyloosely-languages">Strongly Vs Weakly(Loosely) Languages</h4>
+<h5 id="strong-language">Strong Language:</h5>
+<ul>
+<li>No implicit type coercion → Operations between incompatible types raise errors.</li>
+<li>can't Automatic Casting</li>
+<li>more rigid when it comes to type conversions as they ensure that operations are performed only on compatible data types.</li>
+<li>By catching type-related errors early strongly typed languages minimize runtime errors and make debugging easier.</li>
+<li>Types are strictly checked, and conversions between incompatible types are either not allowed or require explicit actions.
+<ul>
+<li>Example:</li>
+</ul>
+<pre class="hljs"><code><div>  <span class="hljs-comment">#Python </span>
+  print(<span class="hljs-string">"str"</span>+<span class="hljs-number">4</span>) <span class="hljs-comment">#TypeError: must be str, not int</span>
+  
+  x=<span class="hljs-string">"5"</span> + <span class="hljs-number">3</span>  <span class="hljs-comment"># TypeError: can't concatenate 'str' and 'int'</span>
+  
+  <span class="hljs-comment">#You must explicitly convert:</span>
+  x=int(<span class="hljs-string">"5"</span>) + <span class="hljs-number">3</span>  <span class="hljs-comment"># → 8</span>
+
+</div></code></pre>
+<pre class="hljs"><code><div>  <span class="hljs-comment">//Java</span>
+  <span class="hljs-keyword">int</span> num = <span class="hljs-number">5</span>;
+	String text = <span class="hljs-string">"hello"</span>;
+	String result = num + text;  <span class="hljs-comment">// Compile-time error: incompatible types</span>
+</div></code></pre>
+</li>
+</ul>
+<h5 id="loose-typing-or-weak-typing-language">Loose Typing (or weak typing) Language:</h5>
+<ul>
+<li>Implicit type coercion → Automatically converts types (sometimes unpredictably).</li>
+<li>The language allows implicit type conversions.</li>
+<li>You can perform operations with different types without needing explicit casts or conversions.</li>
+<li>Example<pre class="hljs"><code><div><span class="hljs-comment">//JS </span>
+<span class="hljs-comment">//Ex1</span>
+ <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"20"</span>+<span class="hljs-number">20</span>) <span class="hljs-comment">// 2020</span>
+<span class="hljs-comment">//Ex2</span>
+<span class="hljs-keyword">if</span>( <span class="hljs-number">5</span> == <span class="hljs-string">"5"</span> ){
+    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"true"</span>)
+}
+<span class="hljs-keyword">else</span>{
+        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"flase"</span>)
+}
+<span class="hljs-comment">//Ex3</span>
+<span class="hljs-keyword">if</span>( <span class="hljs-number">5</span> === <span class="hljs-string">"5"</span> ){
+    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"true"</span>)
+}
+<span class="hljs-keyword">else</span>{
+    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"flase"</span>)
+}
+<span class="hljs-comment">// == in JS --&gt; Compare Value  , === in js --&gt; Compare Value , DataType</span>
+
+<span class="hljs-string">"5"</span> + <span class="hljs-number">3</span>  <span class="hljs-comment">// → "53" (number → string)</span>
+<span class="hljs-string">"5"</span> - <span class="hljs-number">3</span>  <span class="hljs-comment">// → 2 (string → number)</span>
+[] + {}  <span class="hljs-comment">// → "[object Object]" (WAT?!)</span>
+
+<span class="hljs-keyword">var</span> x=<span class="hljs-string">"my string"</span>
+<span class="hljs-keyword">var</span> y=<span class="hljs-number">5</span>
+<span class="hljs-built_in">console</span>.log(x+y)
+<span class="hljs-comment">//js Output : my string5</span>
+<span class="hljs-keyword">let</span> num = <span class="hljs-number">10</span>;
+<span class="hljs-keyword">let</span> text = <span class="hljs-string">"20"</span>;
+<span class="hljs-keyword">let</span> result = num + text; <span class="hljs-comment">// "1020" (number coerced to string)</span>
+<span class="hljs-comment">// → JavaScript automatically converts types, sometimes unpredictably.</span>
+<span class="hljs-comment">// Static Typing (e.g., Java, C++): Types checked at compile-time.</span>
+<span class="hljs-comment">// Dynamic Typing (e.g., Python, Ruby): Types checked at runtime.</span>
+</div></code></pre>
+</li>
+</ul>
+<h5 id="hybrid-approaches">Hybrid Approaches</h5>
+<p>TypeScript: Adds strong typing to JavaScript.
+Python + Mypy: Optional strong typing.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Strongly Typed</th>
+<th>Weakly (Loosely) Typed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type Enforcement</td>
+<td>Strict type rules (no implicit conversions).</td>
+<td>Allows implicit type conversions.</td>
+</tr>
+<tr>
+<td>Example Behavior</td>
+<td>&quot;5&quot; + 3 → Error (no auto-conversion).</td>
+<td>&quot;5&quot; + 3 → &quot;53&quot; (JS/PHP auto-converts).</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Prevents unintended type mixing.</td>
+<td>Can lead to hidden bugs.</td>
+</tr>
+<tr>
+<td>Flexibility</td>
+<td>Less flexible (explicit conversions needed).</td>
+<td>More flexible (but riskier).</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>Python, Java, Haskell, Rust.</td>
+<td>JavaScript, PHP, C, Perl.</td>
+</tr>
+<tr>
+<td>adv,disadv</td>
+<td>✅ Catches bugs early. <br>✅ Code clarity (explicit intent). <br>❌ More verbose (manual conversions).</td>
+<td>✅ Flexible for quick scripting. <br>❌ Hidden bugs (e.g., &quot;5&quot; + 3 = &quot;53&quot;). <br>❌ Harder to debug.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Typing Category</th>
+<th>Description</th>
+<th>Error Detection</th>
+<th>Flexibility</th>
+<th>Common Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static</td>
+<td>Types known &amp; checked at compile time</td>
+<td>Early (compile-time)</td>
+<td>Lower flexibility</td>
+<td>C, C++, Java</td>
+</tr>
+<tr>
+<td>Dynamic</td>
+<td>Types checked at runtime</td>
+<td>Late (run-time)</td>
+<td>Higher flexibility</td>
+<td>Python, JS, Ruby</td>
+</tr>
+<tr>
+<td>Strong</td>
+<td>Strict: Few implicit conversions; invalid ops rejected</td>
+<td>Type errors flagged</td>
+<td>Lower type coercion</td>
+<td>Python, Java</td>
+</tr>
+<tr>
+<td>Weak</td>
+<td>Permissive: Many implicit conversions/coercions allowed</td>
+<td>Subtle errors possible</td>
+<td>Higher coercion</td>
+<td>C, JavaScript</td>
+</tr>
+</tbody>
+</table>
+<h4 id="types-of-programming-languages-based-on-memory-management-%F0%9F%96%A5%EF%B8%8F%F0%9F%92%BE">Types of Programming Languages Based on Memory Management 🖥️💾</h4>
+<ul>
+<li>low level languages: self managed memory.</li>
+<li>high level languages: language managed memory.</li>
+</ul>
+<h5 id="1%EF%B8%8F%E2%83%A3-low-level-languages-manual-memory-management">1️⃣ Low-Level Languages (Manual Memory Management)</h5>
+<ul>
+<li>Examples: Assembly, C, C++</li>
+<li>Memory Management:
+<ul>
+<li>✔ Direct access to memory using pointers.</li>
+<li>✔ Manual allocation (malloc/new) and deallocation (free/delete).</li>
+<li>✔ Prone to memory leaks and fragmentation.</li>
+</ul>
+</li>
+<li>Use Case: High-performance applications (OS, game engines, embedded systems).</li>
+<li>Programmer controls all memory operations explicitly</li>
+</ul>
+<pre class="hljs"><code><div>    <span class="hljs-comment">//Example (C Language - Manual Memory Management):</span>
+            <span class="hljs-meta">#<span class="hljs-meta-keyword">include</span> <span class="hljs-meta-string">&lt;stdlib.h&gt;</span></span>
+            <span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+              <span class="hljs-comment">// Explicit allocation</span>
+                <span class="hljs-keyword">int</span>* ptr = (<span class="hljs-keyword">int</span>*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-keyword">int</span>));  <span class="hljs-comment">// Allocate memory</span>
+                *ptr = <span class="hljs-number">10</span>;  <span class="hljs-comment">// Use memory</span>
+                <span class="hljs-built_in">free</span>(ptr);  <span class="hljs-comment">// Free memory manually(Explicit deallocation)</span>
+                <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+            }
+    <span class="hljs-comment">//⚠️ Forgetting free(ptr) causes a memory leak!</span>
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pros:</td>
+<td>- Maximum performance (no garbage collection overhead)<br>- Precise control over memory layout<br>- Ideal for systems programming (OS kernels, embedded systems)</td>
+</tr>
+<tr>
+<td>Cons:</td>
+<td>- Memory leaks if free() is forgotten.<br>- Dangling pointers if memory is accessed after freeing.<br>- Buffer overflow risks.</td>
+</tr>
+<tr>
+<td>Tools for Safety:</td>
+<td>- Rust: Ownership model (compile-time checks)<br>- Valgrind: Detects leaks in C/C++</td>
+</tr>
+</tbody>
+</table>
+<h5 id="2%EF%B8%8F%E2%83%A3-high-level-languages-automatic-memory-management">2️⃣ High-Level Languages (Automatic Memory Management)</h5>
+<ul>
+<li>
+<p><strong>Examples:</strong> Python, Java, JavaScript, C#</p>
+</li>
+<li>
+<p><strong>Memory Management:</strong></p>
+<ul>
+<li>✔ Automatic Garbage Collection (GC) removes unused objects.</li>
+<li>✔ No need for manual memory management.</li>
+<li>✔ Easier to use, but may have performance overhead.</li>
+</ul>
+</li>
+<li>
+<p><strong>Use Case:</strong> Web development, enterprise applications, scripting.</p>
+</li>
+<li>
+<p><strong>Automatic memory management via:</strong></p>
+<ul>
+<li>Garbage Collection (GC):
+<ul>
+<li>Tracing (Mark-and-Sweep)</li>
+<li>Reference counting (Python)</li>
+</ul>
+</li>
+<li>Smart Pointers (C++'s unique_ptr, shared_ptr)</li>
+</ul>
+</li>
+</ul>
+<pre class="hljs"><code><div>
+    <span class="hljs-comment">#Example (Python):</span>
+    <span class="hljs-comment"># Memory handled automatically</span>
+    lst = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]  <span class="hljs-comment"># Allocated</span>
+    lst = <span class="hljs-literal">None</span>       <span class="hljs-comment"># Eligible for GC</span>
+    <span class="hljs-comment"># Example (Python - Automatic Memory Management):</span>
+        <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">create_list</span><span class="hljs-params">()</span>:</span>
+            arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>]  <span class="hljs-comment"># No need to manually allocate/free memory</span>
+
+        create_list()  <span class="hljs-comment"># Python's GC handles cleanup automatically</span>
+
+    <span class="hljs-comment"># Python’s garbage collector removes unused objects.</span>
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pros:</td>
+<td>- No manual free() calls needed<br>- Reduced crashes from memory errors<br>- Faster development cycles</td>
+</tr>
+<tr>
+<td>Cons:</td>
+<td>- GC pauses can affect performance<br>- Less control over memory layout.<br>- Higher memory usage (e.g., reference counting overhead).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison Low-High Level</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Low-Level</th>
+<th>High-Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allocation</td>
+<td>Manual (malloc/new)</td>
+<td>Automatic (new/constructors)</td>
+</tr>
+<tr>
+<td>Deallocation</td>
+<td>Manual (free/delete)</td>
+<td>Garbage Collector</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Faster (no GC overhead)</td>
+<td>Slower (GC pauses)</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Error-prone</td>
+<td>Memory-safe</td>
+</tr>
+<tr>
+<td>Use Cases</td>
+<td>OS, game engines, HPC</td>
+<td>Web apps, scripting</td>
+</tr>
+<tr>
+<td>When to Choose?</td>
+<td>Use Low-Level When:<br>- Building memory-constrained systems (embedded devices)<br>- Need predictable performance (real-time systems)<br>- Writing high-performance libraries (NumPy, TensorFlow)</td>
+<td>Use High-Level When:<br>- Rapid application development<br>- Memory safety is critical (web services)<br>- Working with complex object graphs</td>
+</tr>
+</tbody>
+</table>
+<h5 id="3%EF%B8%8F%E2%83%A3-mid-level-languages-hybrid-approach">3️⃣ Mid-Level Languages (Hybrid Approach)</h5>
+<ul>
+<li>
+<p>Examples: Rust, Go, Swift</p>
+</li>
+<li>
+<p>Memory Management:</p>
+<ul>
+<li>✔ Automatic memory management but with fine control.</li>
+<li>✔ Rust uses ownership model instead of GC.</li>
+<li>✔ Go uses garbage collection but allows manual tuning.</li>
+</ul>
+</li>
+<li>
+<p>Use Case: Performance-critical applications, systems programming.</p>
+</li>
+<li>
+<p>Rust:</p>
+<ul>
+<li>Manual memory control + compile-time checks<pre class="hljs"><code><div><span class="hljs-comment">//Example (Rust - Ownership Model):</span>
+<span class="hljs-function"><span class="hljs-keyword">fn</span> <span class="hljs-title">main</span></span>() {
+    <span class="hljs-keyword">let</span> s = <span class="hljs-built_in">String</span>::from(<span class="hljs-string">"Hello"</span>); <span class="hljs-comment">// Memory allocated</span>
+    <span class="hljs-keyword">let</span> s2 = s; <span class="hljs-comment">// Ownership transferred (no memory leaks)</span>
+} <span class="hljs-comment">// Memory automatically freed at the end of scope</span>
+<span class="hljs-comment">//Rust prevents memory leaks without a garbage collector.</span>
+<span class="hljs-comment">// Automatically freed when `s` goes out of scope</span>
+</div></code></pre>
+</li>
+<li>Key Insight: Modern languages (Rust, Swift) aim to bridge this gap with safer memory models.</li>
+</ul>
+</li>
+<li>
+<p>C++ Smart Pointers :</p>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-built_in">std</span>::<span class="hljs-built_in">unique_ptr</span>&lt;<span class="hljs-keyword">int</span>&gt; <span class="hljs-title">ptr</span><span class="hljs-params">(<span class="hljs-keyword">new</span> <span class="hljs-keyword">int</span>(<span class="hljs-number">42</span>))</span></span>;  <span class="hljs-comment">// Auto-deleted</span>
+</div></code></pre>
+</li>
+</ul>
+<h5 id="memory-error-spectrum">Memory Error Spectrum</h5>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+    A[Memory Control] -->|Low-Level| B[Segfaults/Leaks]
+    A -->|High-Level| C[GC Overhead]
+    D[Ideal] -->|Rust| E[Control + Safety]
+</div></code></pre>
+<h5 id="comparison-table-memory-management-in-different-languages">Comparison Table: Memory Management in Different Languages</h5>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Memory Management</th>
+<th>GC Support?</th>
+<th>Manual Memory Control?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td>Manual (malloc/free)</td>
+<td>❌ No</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td>C++</td>
+<td>Manual (new/delete)</td>
+<td>❌ No</td>
+<td>✅ Yes (Smart Pointers)</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>Automatic (GC)</td>
+<td>✅ Yes</td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Automatic (GC)</td>
+<td>✅ Yes</td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>Ownership Model</td>
+<td>❌ No</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td>Go</td>
+<td>Automatic (GC)</td>
+<td>✅ Yes</td>
+<td>✅ Limited</td>
+</tr>
+<tr>
+<td>Swift</td>
+<td>Automatic (ARC)</td>
+<td>✅ Yes</td>
+<td>✅ Limited</td>
+</tr>
+</tbody>
+</table>
+<h5 id="key-takeaways">Key Takeaways</h5>
+<ul>
+<li>✔ Low-level languages (C/C++) require manual memory management but offer high performance.</li>
+<li>✔ High-level languages (Python, Java, JavaScript, C#) handle memory automatically using Garbage Collection.</li>
+<li>✔ Mid-level languages (Rust, Go, Swift) provide memory safety with control, balancing performance and usability.</li>
+</ul>
+<h5 id="memory-leak-problem-in-c">Memory Leak Problem in C++</h5>
+<ul>
+<li>A memory leak in C++ happens when memory is allocated but never freed, causing increased memory usage over time. This can lead to slow performance, crashes, and system instability</li>
+</ul>
+<h6 id="causes-of-memory-leaks-in-c">Causes of Memory Leaks in C++</h6>
+<ol>
+<li>Forgetting to delete Dynamically Allocated Memory</li>
+</ol>
+<pre class="hljs"><code><div>    <span class="hljs-meta">#<span class="hljs-meta-keyword">include</span> <span class="hljs-meta-string">&lt;iostream&gt;</span></span>
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">memoryLeak</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">int</span>* ptr = <span class="hljs-keyword">new</span> <span class="hljs-keyword">int</span>(<span class="hljs-number">10</span>);  <span class="hljs-comment">// Allocating memory on the heap</span>
+        <span class="hljs-comment">// No delete statement -&gt; memory is leaked</span>
+    }
+    <span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+        memoryLeak();
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
+</div></code></pre>
+<pre><code>- Problem: The allocated memory (new int(10)) is never freed.
+- Fix: Always delete the allocated memory.
+</code></pre>
+<pre class="hljs"><code><div>    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">fixedMemoryLeak</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">int</span>* ptr = <span class="hljs-keyword">new</span> <span class="hljs-keyword">int</span>(<span class="hljs-number">10</span>);
+        <span class="hljs-keyword">delete</span> ptr;  <span class="hljs-comment">// Free memory</span>
+    }
+</div></code></pre>
+<h5 id="best-practices-to-avoid-memory-leaks">Best Practices to Avoid Memory Leaks</h5>
+<ul>
+<li>✔ Use Smart Pointers (std::unique_ptr, std::shared_ptr)</li>
+<li>✔ Always delete what you new</li>
+<li>✔ Use delete[] for arrays</li>
+<li>✔ Check for circular references in shared_ptr</li>
+<li>✔ Use tools like Valgrind and Address Sanitizer</li>
+</ul>
+<h5 id="general-best-practices-to-avoid-fragmentation">General Best Practices to Avoid Fragmentation</h5>
+<ul>
+<li>Problem: Free memory exists but is scattered in non-contiguous blocks, preventing large allocations.
+<ul>
+<li>✔ Memory Compaction (Defragmentation)</li>
+<li>✔ Always free memory (free() in C, delete in C++).</li>
+<li>✔ Use smart pointers in C++ (std::unique_ptr, std::shared_ptr).</li>
+<li>✔ Avoid frequent allocations &amp; deallocations (prefer object pooling).</li>
+<li>✔ Use std::vector, std::array instead of raw pointers in C++.</li>
+<li>✔ Enable garbage collection in Python (gc.collect()).</li>
+</ul>
+</li>
+</ul>
+<h4 id="application-domains">Application Domains</h4>
+<ul>
+<li>Web Development (JS, PHP, Ruby)</li>
+<li>System Programming (C, C++, Rust)</li>
+<li>Data Science (Python, R, Julia)</li>
+<li>Mobile (Swift, Kotlin, Dart)</li>
+<li>AI/ML (Python, Julia)</li>
+<li>Games (C++,C#)</li>
+<li>Enterprise: Java, C#</li>
+</ul>
+<h4 id="design-trade-offs">Design Trade-offs</h4>
+<ul>
+<li>Performance vs Ease of Use</li>
+<li>Safety vs Control</li>
+<li>Speed vs Portability</li>
+<li>Concurrency Models</li>
+<li>Memory Management</li>
+</ul>
+<h4 id="design-goals">Design Goals</h4>
+<ul>
+<li>Performance: C, C++</li>
+<li>Productivity: Python, Ruby</li>
+<li>Safety: Rust, Haskell</li>
+<li>Concurrency: Go, Erlang</li>
+</ul>
+<pre class="hljs"><code><div>
+1950s-60s       1970s-80s       1990s          2000s           2010s-Present
+┌─────────────┐ ┌─────────────┐ ┌────────────┐ ┌─────────────┐ ┌─────────────┐
+│ Fortran     │ │ C           │ │ Python     │ │ C#          │ │ Rust        │
+│ COBOL       │ │ C++         │ │ Java       │ │ Scala       │ │ Go          │
+│ Lisp        │ │ Pascal      │ │ JavaScript │ │ Swift       │ │ Kotlin      │
+│ BASIC       │ │ Ada         │ │ Ruby       │ │             │ │ TypeScript  │
+└─────────────┘ └─────────────┘ └────────────┘ └─────────────┘ └─────────────┘
+Scientific      Systems &amp;       Web &amp;         Enterprise &amp;    Safety &amp;
+Business        Structured      Productivity  Mobile         Concurrency
+Computing       Programming     Languages     Development    Focus
+
+
+Programming Languages Diversity
+│
+├── PARADIGMS
+│   ├── Imperative (HOW) → C, Python [step-by-step instructions]
+│   ├── OOP (Objects) → Java, C++ [modeling real-world entities with objects]
+│   ├── Functional (Math) → Haskell, Scala [pure functions, immutability]
+│   ├── Declarative (WHAT) → SQL, HTML [ specify what, not how]
+│   └── Procedural (Steps) → C, Fortran [reusable procedures/functions]
+│
+├── DESIGN GOALS
+│   ├── Performance → C, C++, Rust
+│   ├── Safety → Rust, Haskell
+│   ├── Productivity → Python, JavaScript
+│   ├── Concurrency → Go, Erlang
+│   └── Portability → Java, Python
+│
+├── APPLICATION DOMAINS
+│   ├── Web → JavaScript, Python, Ruby
+│   ├── Systems → C, C++, Rust
+│   ├── Mobile → Swift, Kotlin, Dart
+│   ├── AI/ML → Python, Julia
+│   ├── Data → Python, R, MATLAB
+│   └── Games → C++, C#
+│
+└── EVOLUTION DRIVERS
+    ├── New paradigms
+    ├── Performance needs
+    ├── Safety requirements
+    ├── New technologies
+    └── Developer experience
+</div></code></pre>
+<h4 id="paradigm">Paradigm</h4>
+<img src="https://ucarecdn.com/024d46aa-b898-4713-b3a7-2c095c94b00e/" width="500">
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Imperative Programming</th>
+<th>Declarative Programming</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus</td>
+<td>How tasks are done, step-by-step</td>
+<td>What the outcome should be</td>
+</tr>
+<tr>
+<td>Control Flow</td>
+<td>Explicit</td>
+<td>Implicit</td>
+</tr>
+<tr>
+<td>State Management</td>
+<td>Manual</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Syntax</td>
+<td>Detailed instructions</td>
+<td>High-level expressions</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>C, Java, Python</td>
+<td>SQL, HTML, Prolog</td>
+</tr>
+<tr>
+<td>Use Case</td>
+<td>Performance-critical, system control</td>
+<td>High-level logic, configuration</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>Feature</strong></th>
+<th><strong>Imperative Programming</strong></th>
+<th><strong>Declarative Programming</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Focus</strong></td>
+<td>How to achieve results</td>
+<td>What the results should be</td>
+</tr>
+<tr>
+<td><strong>Control Flow</strong></td>
+<td>Explicitly defined (loops, conditions, sequences)</td>
+<td>Abstracted away; specify outcome, not steps</td>
+</tr>
+<tr>
+<td><strong>State Management</strong></td>
+<td>Mutable state</td>
+<td>Often emphasizes immutability</td>
+</tr>
+<tr>
+<td><strong>Complexity</strong></td>
+<td>Can become complex as program grows</td>
+<td>Simpler and more concise</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>More control → potentially optimized code</td>
+<td>Depends on underlying engine or implementation</td>
+</tr>
+<tr>
+<td><strong>Typical Use Cases</strong></td>
+<td>- System programming (OS, drivers) <br> - Game development <br> - Complex state management</td>
+<td>- SQL database queries <br> - Web development (HTML, CSS) <br> - Configuration (Terraform, Ansible)</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>int[] numbers = {1, 2, 3, 4, 5};<br>int totalSum = 0;<br>for (int number : numbers) {<br>    totalSum += number;<br>}</td>
+<td>//Python<br>numbers = [1, 2, 3, 4, 5]<br>def add(x, y):<br>     return x + y<br>total_sum = reduce(add, numbers) //15<br><br>//Java<br>//Functional Approach :-<br>int totalSum = Arrays.stream(numbers).sum();</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Imperative [Step-by-step instructions] (C, Python, Java)</li>
+<li>Declarative [What, not how] : (SQL, HTML, Prolog)</li>
+<li>Object-Oriented [class &amp; Object ] : (Java, C++, C#)</li>
+<li>Functional [Pure functions] : (Haskell, Scala, Elixir)</li>
+<li>Procedural (C, Pascal, Fortran)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Paradigm</th>
+<th>Key Idea</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Imperative</td>
+<td>Step-by-step instructions</td>
+<td>C, Python (procedural)</td>
+</tr>
+<tr>
+<td>Functional (FP)</td>
+<td>Pure functions, immutability</td>
+<td>Haskell, Clojure, JavaScript</td>
+</tr>
+<tr>
+<td>OOP</td>
+<td>Objects, inheritance, methods</td>
+<td>Java, Python, C#</td>
+</tr>
+<tr>
+<td>Logic</td>
+<td>Rules and facts (Prolog-style)</td>
+<td>Prolog, Datalog</td>
+</tr>
+<tr>
+<td>Event-Driven</td>
+<td>Responds to external events</td>
+<td>JavaScript (Node.js), C# (WPF)</td>
+</tr>
+<tr>
+<td>Concurrent</td>
+<td>Parallel execution</td>
+<td>Go, Erlang, Java Threads</td>
+</tr>
+<tr>
+<td>Metaprogramming</td>
+<td>Code that manipulates code</td>
+<td>Lisp, Rust, Python</td>
+</tr>
+</tbody>
+</table>
+<p><strong>1. Imperative Programming</strong></p>
+<ul>
+<li>Focus: Describes how to perform tasks using statements that change a program’s state.</li>
+<li>Key Concepts:
+<ul>
+<li>Uses variables, loops, and conditionals.</li>
+<li>Follows a step-by-step execution model.</li>
+<li>Includes procedural and object-oriented sub-paradigms.</li>
+</ul>
+</li>
+<li>Examples:
+<ul>
+<li>C (Procedural)</li>
+<li>Python (Multi-paradigm, but supports imperative style)</li>
+<li>Java (OOP-focused but allows imperative code)</li>
+</ul>
+</li>
+</ul>
+<p><strong>2. Declarative Programming</strong></p>
+<ul>
+<li>Focus: Describes What the program should accomplish without specifying how.</li>
+<li>Key Concepts:
+<ul>
+<li>No explicit control flow (e.g., loops).</li>
+<li>Often higher-level and more abstract.</li>
+<li>Includes functional, logic, and data-driven programming.</li>
+</ul>
+</li>
+<li>Sub-Paradigms:
+<ul>
+<li>
+<p><strong>A. Functional Programming (FP)</strong></p>
+<ul>
+<li>Treats computation as mathematical functions.</li>
+<li>Avoids mutable state and side effects.</li>
+<li>Uses higher-order functions, recursion, and immutability.</li>
+<li>Examples:
+<ul>
+<li>Haskell (Pure FP)</li>
+<li>Clojure, Elixir (FP-first)</li>
+<li>JavaScript, Python (Support FP but not pure)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>B. <strong>Logic Programming</strong></p>
+<ul>
+<li>Defines rules and facts (rather than steps).</li>
+<li>Uses backtracking and pattern matching to solve queries.</li>
+<li>Examples:
+<ul>
+<li>Prolog</li>
+<li>Datalog</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>C. <strong>Data-Driven (e.g., SQL, HTML)</strong></p>
+<ul>
+<li>Describes what data to retrieve/manipulate, not how.</li>
+<li>Examples:
+<ul>
+<li>SQL (Database queries)</li>
+<li>HTML/CSS (Declarative UI)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>3. Object-Oriented Programming (OOP)</strong></p>
+<ul>
+<li>Focus: Organizes code into objects (data + methods).</li>
+<li>Key Concepts:
+<ul>
+<li>Encapsulation (data hiding)</li>
+<li>Inheritance (reuse via classes)</li>
+<li>Polymorphism (same interface, different behavior)</li>
+</ul>
+</li>
+<li>Examples:
+<ul>
+<li>Java, C# (Class-based OOP)</li>
+<li>Python, Ruby (Dynamic OOP)</li>
+<li>JavaScript (Prototype-based OOP)</li>
+</ul>
+</li>
+</ul>
+<p><strong>4. Procedural Programming</strong></p>
+<ul>
+<li>Focus: Structures code into procedures/functions called in sequence.</li>
+<li>Key Concepts:
+<ul>
+<li>Top-down design (functions call other functions).</li>
+<li>No classes (unlike OOP).</li>
+</ul>
+</li>
+<li>Examples: C , Pascal , Early versions of PHP</li>
+</ul>
+<p><strong>5. Event-Driven Programming</strong></p>
+<ul>
+<li>Focus: Code execution is triggered by events (e.g., clicks, messages).</li>
+<li>Key Concepts:
+<ul>
+<li>Uses callbacks, listeners, or async/await.</li>
+<li>Common in GUI and server applications.</li>
+</ul>
+</li>
+<li>Examples:
+<ul>
+<li>JavaScript (Node.js, Browser events)</li>
+<li>C# (Windows Forms, WPF)</li>
+<li>Python (Tkinter, asyncio)</li>
+</ul>
+</li>
+</ul>
+<p><strong>6. Concurrent &amp; Parallel Programming</strong></p>
+<ul>
+<li>Focus: Executes multiple tasks simultaneously (threads, processes, coroutines).</li>
+<li>Key Concepts:
+<ul>
+<li>Threads vs. Processes</li>
+<li>Locks, async/await, actors (Erlang/Elixir)</li>
+</ul>
+</li>
+<li>Examples:
+<ul>
+<li>Go (Goroutines)</li>
+<li>Erlang/Elixir (Actor model)</li>
+<li>Java (Threads, Executors).</li>
+</ul>
+</li>
+</ul>
+<p><strong>7. Metaprogramming</strong></p>
+<ul>
+<li>Focus: Code that generates or modifies other code at runtime.</li>
+<li>Key Concepts:
+<ul>
+<li>Macros (Lisp, Rust)</li>
+<li>Reflection (Java, C#)</li>
+<li>Templates (C++)</li>
+</ul>
+</li>
+<li>Examples:
+<ul>
+<li>Lisp (Homoiconicity – code as data)</li>
+<li>Python (Decorators, eval())</li>
+<li>Rust (Macros)</li>
+</ul>
+</li>
+</ul>
+<p><strong>Multi-Paradigm Languages</strong></p>
+<ul>
+<li>
+<p>Many modern languages support multiple paradigms:</p>
+<ul>
+<li>Python (OOP + FP + Imperative)</li>
+<li>JavaScript (OOP + FP + Event-Driven)</li>
+<li>Scala (OOP + FP)</li>
+<li>Rust (Imperative + FP + Metaprogramming).</li>
+</ul>
+</li>
+<li>
+<p>Which Paradigm to Use?</p>
+<ul>
+<li>OOP: Good for large-scale apps (GUI, enterprise software).</li>
+<li>FP: Best for data processing, concurrency, math-heavy tasks.</li>
+<li>Imperative: Low-level systems programming (OS, drivers).</li>
+<li>Logic: AI, rule-based systems (e.g., expert systems).</li>
+</ul>
+</li>
+</ul>
+<h5 id="programming-paradigms-simple-examples-using-examples">Programming Paradigms: Simple Examples using Examples</h5>
+<ul>
+<li>Python supports multiple programming paradigms, including procedural, functional, and object-oriented programming (OOP). Each paradigm has its own strengths and use cases. Below is an explanation of each paradigm with examples to help you understand their differences and when to use them.</li>
+</ul>
+<h6 id="1-linear-programming"><strong>1. Linear Programming</strong></h6>
+<ul>
+<li>Code executes line-by-line, top to bottom. No functions, no structure—just sequential instructions.</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-comment"># Everything in sequence</span>
+price1 = <span class="hljs-number">100</span>
+price2 = <span class="hljs-number">50</span>
+price3 = <span class="hljs-number">75</span>
+
+total = price1 + price2 + price3
+print(<span class="hljs-string">"Subtotal:"</span>, total)
+
+discount_rate = <span class="hljs-number">0.1</span>
+discount = total * discount_rate
+final_price = total - discount
+
+print(<span class="hljs-string">"Discount:"</span>, discount)
+print(<span class="hljs-string">"Final Price:"</span>, final_price)
+</div></code></pre>
+<ul>
+<li><strong>Characteristics:</strong> Simple but repetitive. Hard to reuse or maintain.</li>
+</ul>
+<hr>
+<h6 id="2-procedural-programming"><strong>2. Procedural Programming</strong></h6>
+<ul>
+<li>
+<p>Procedural programming focuses on writing procedures or functions that perform operations on data. It is based on the concept of procedure calls.</p>
+</li>
+<li>
+<p>Organizes code into reusable procedures/functions. Still sequential flow but modular.</p>
+</li>
+<li>
+<p><strong>Characteristics:</strong> Functions for reusability. Data and functions are separate. Clear step-by-step logic.</p>
+</li>
+<li>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Emphasis on functions and procedures.</li>
+<li>Data and functions are separate.</li>
+<li>Typically uses top-down design.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example1:</strong></p>
+<pre class="hljs"><code><div>    <span class="hljs-comment"># Procedural approach to calculate the area of a rectangle</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">calculate_area</span><span class="hljs-params">(length, width)</span>:</span>
+        <span class="hljs-keyword">return</span> length * width
+
+    length = <span class="hljs-number">5</span>
+    width = <span class="hljs-number">10</span>
+    area = calculate_area(length, width)
+    print(<span class="hljs-string">f"Area: <span class="hljs-subst">{area}</span>"</span>)  <span class="hljs-comment"># Output: Area: 50</span>
+</div></code></pre>
+</li>
+<li>
+<p><strong>Example2:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">calculate_total</span><span class="hljs-params">(prices)</span>:</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> price <span class="hljs-keyword">in</span> prices:
+        total += price
+    <span class="hljs-keyword">return</span> total
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">apply_discount</span><span class="hljs-params">(amount, rate)</span>:</span>
+    discount = amount * rate
+    <span class="hljs-keyword">return</span> amount - discount
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">print_receipt</span><span class="hljs-params">(subtotal, discount_rate, final)</span>:</span>
+    print(<span class="hljs-string">"Subtotal:"</span>, subtotal)
+    print(<span class="hljs-string">"Discount:"</span>, subtotal * discount_rate)
+    print(<span class="hljs-string">"Final Price:"</span>, final)
+
+<span class="hljs-comment"># Main program flow</span>
+prices = [<span class="hljs-number">100</span>, <span class="hljs-number">50</span>, <span class="hljs-number">75</span>]
+subtotal = calculate_total(prices)
+final_price = apply_discount(subtotal, <span class="hljs-number">0.1</span>)
+print_receipt(subtotal, <span class="hljs-number">0.1</span>, final_price)
+</div></code></pre>
+</li>
+</ul>
+<hr>
+<h6 id="3-object-oriented-programming-oop"><strong>3. Object-Oriented Programming (OOP)</strong></h6>
+<ul>
+<li>
+<p>Object-oriented programming organizes code into objects, which are instances of classes. It focuses on encapsulation, inheritance, and polymorphism.</p>
+</li>
+<li>
+<p>Bundles data and behavior into objects. Models real-world entities.</p>
+</li>
+<li>
+<p><strong>Characteristics:</strong> Data and methods together. Encapsulation. Models things as objects with properties and behaviors.</p>
+</li>
+<li>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Uses classes and objects.</li>
+<li>Encapsulates data and behavior together.</li>
+<li>Supports inheritance, polymorphism, and abstraction.</li>
+</ul>
+</li>
+<li>
+<p><strong>Example1:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># OOP approach to calculate the area of a rectangle</span>
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Rectangle</span>:</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self, length, width)</span>:</span>
+        self.length = length
+        self.width = width
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">calculate_area</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-keyword">return</span> self.length * self.width
+
+<span class="hljs-comment"># Create an object of the Rectangle class</span>
+rect = Rectangle(<span class="hljs-number">5</span>, <span class="hljs-number">10</span>)
+area = rect.calculate_area()
+print(<span class="hljs-string">f"Area: <span class="hljs-subst">{area}</span>"</span>)  <span class="hljs-comment"># Output: Area: 50</span>
+</div></code></pre>
+</li>
+<li>
+<p><strong>Example2:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">ShoppingCart</span>:</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self)</span>:</span>
+        self.items = []
+        self.discount_rate = <span class="hljs-number">0</span>
+    
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">add_item</span><span class="hljs-params">(self, price)</span>:</span>
+        self.items.append(price)
+    
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">set_discount</span><span class="hljs-params">(self, rate)</span>:</span>
+        self.discount_rate = rate
+    
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_subtotal</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-keyword">return</span> sum(self.items)
+    
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_final_price</span><span class="hljs-params">(self)</span>:</span>
+        subtotal = self.get_subtotal()
+        discount = subtotal * self.discount_rate
+        <span class="hljs-keyword">return</span> subtotal - discount
+    
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">print_receipt</span><span class="hljs-params">(self)</span>:</span>
+        subtotal = self.get_subtotal()
+        print(<span class="hljs-string">"Subtotal:"</span>, subtotal)
+        print(<span class="hljs-string">"Discount:"</span>, subtotal * self.discount_rate)
+        print(<span class="hljs-string">"Final Price:"</span>, self.get_final_price())
+
+<span class="hljs-comment"># Using the object</span>
+cart = ShoppingCart()
+cart.add_item(<span class="hljs-number">100</span>)
+cart.add_item(<span class="hljs-number">50</span>)
+cart.add_item(<span class="hljs-number">75</span>)
+cart.set_discount(<span class="hljs-number">0.1</span>)
+cart.print_receipt()
+</div></code></pre>
+</li>
+</ul>
+<h6 id="4-functional-programming"><strong>4. Functional Programming</strong></h6>
+<ul>
+<li>
+<p>Functional programming treats computation as the evaluation of mathematical functions and avoids changing state or mutable data. It emphasizes immutability and pure functions.</p>
+</li>
+<li>
+<p>Treats computation as evaluation of mathematical functions. Avoids changing state.</p>
+</li>
+<li>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Uses pure functions (no side effects).</li>
+<li>Relies on higher-order functions (functions that take other functions as arguments).</li>
+<li>Encourages immutability (data is not modified after creation).</li>
+</ul>
+</li>
+<li>
+<p><strong>Characteristics:</strong> Pure functions (same input = same output). Immutable data. Function composition. No side effects.</p>
+</li>
+<li>
+<p><strong>Functional Paradigm Characteristics</strong></p>
+<ul>
+<li>
+<p><strong>Declarative Style:</strong> Focuses on what to compute rather than how to compute it, aligned with declarative programming principles.</p>
+</li>
+<li>
+<p><strong>Pure Functions:</strong> Functions produce the same output given the same input without side effects, making programs easier to predict and test.</p>
+</li>
+<li>
+<p><strong>Immutability:</strong> Data is immutable; instead of modifying data, new data structures are created.</p>
+</li>
+<li>
+<p><strong>First-Class and Higher-Order Functions:</strong> Functions are treated as first-class citizens, passed as arguments, returned from other functions, and composed.</p>
+</li>
+<li>
+<p><strong>Function Composition:</strong> Complex behaviors built by combining simpler functions.</p>
+</li>
+<li>
+<p><strong>Recursion over Loops:</strong> Uses recursion for repetition instead of imperative loops.</p>
+</li>
+<li>
+<p><strong>Avoids Side Effects:</strong> Keeps functions free of changing program state or interacting directly with I/O during computation.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Example1:</strong></p>
+<pre class="hljs"><code><div>    <span class="hljs-comment"># Functional approach to calculate the area of a rectangle</span>
+    calculate_area = <span class="hljs-keyword">lambda</span> length, width: length * width
+
+    length = <span class="hljs-number">5</span>
+    width = <span class="hljs-number">10</span>
+    area = calculate_area(length, width)
+    print(<span class="hljs-string">f"Area: <span class="hljs-subst">{area}</span>"</span>)  <span class="hljs-comment"># Output: Area: 50</span>
+
+    <span class="hljs-comment"># Using map() to apply a function to a list</span>
+    numbers = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>]
+    squared = list(map(<span class="hljs-keyword">lambda</span> x: x**<span class="hljs-number">2</span>, numbers))
+    print(squared)  <span class="hljs-comment"># Output: [1, 4, 9, 16]</span>
+</div></code></pre>
+</li>
+<li>
+<p><strong>Example2:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> reduce
+
+<span class="hljs-comment"># Pure functions (no side effects)</span>
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">calculate_total</span><span class="hljs-params">(prices)</span>:</span>
+    <span class="hljs-keyword">return</span> reduce(<span class="hljs-keyword">lambda</span> acc, price: acc + price, prices, <span class="hljs-number">0</span>)
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">apply_discount</span><span class="hljs-params">(amount, rate)</span>:</span>
+    <span class="hljs-keyword">return</span> amount * (<span class="hljs-number">1</span> - rate)
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">create_receipt</span><span class="hljs-params">(prices, discount_rate)</span>:</span>
+    subtotal = calculate_total(prices)
+    final_price = apply_discount(subtotal, discount_rate)
+    
+    <span class="hljs-keyword">return</span> {
+        <span class="hljs-string">'subtotal'</span>: subtotal,
+        <span class="hljs-string">'discount'</span>: subtotal * discount_rate,
+        <span class="hljs-string">'final_price'</span>: final_price
+    }
+
+<span class="hljs-comment"># Composition of functions</span>
+prices = [<span class="hljs-number">100</span>, <span class="hljs-number">50</span>, <span class="hljs-number">75</span>]
+receipt = create_receipt(prices, <span class="hljs-number">0.1</span>)
+
+<span class="hljs-comment"># Immutable data output</span>
+print(<span class="hljs-string">"Subtotal:"</span>, receipt[<span class="hljs-string">'subtotal'</span>])
+print(<span class="hljs-string">"Discount:"</span>, receipt[<span class="hljs-string">'discount'</span>])
+print(<span class="hljs-string">"Final Price:"</span>, receipt[<span class="hljs-string">'final_price'</span>])
+</div></code></pre>
+</li>
+</ul>
+<h6 id="comparison-of-paradigms"><strong>Comparison of Paradigms</strong></h6>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Procedural Programming</th>
+<th>Functional Programming</th>
+<th>Object-Oriented Programming (OOP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus</td>
+<td>Functions and procedures</td>
+<td>Pure functions and immutability</td>
+<td>Objects and classes</td>
+</tr>
+<tr>
+<td>Data and Behavior</td>
+<td>Separate</td>
+<td>Separate</td>
+<td>Encapsulated together</td>
+</tr>
+<tr>
+<td>State Management</td>
+<td>Mutable state</td>
+<td>Immutable state</td>
+<td>Mutable state within objects</td>
+</tr>
+<tr>
+<td>Reusability</td>
+<td>Limited</td>
+<td>High (via higher-order functions)</td>
+<td>High (via inheritance)</td>
+</tr>
+<tr>
+<td>Example Use Case</td>
+<td>Simple scripts</td>
+<td>Data transformation pipelines</td>
+<td>Complex systems with relationships</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Procedural Programming (POP)</th>
+<th>Object-Oriented Programming (OOP)</th>
+<th>Functional Programming (FP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core Concept</td>
+<td>- &quot;Program as a sequence of INSTRUCTIONS&quot;<br>- Focus on procedures/functions that operate on data<br>- Breaks program tasks into procedures or functions.</td>
+<td>- &quot;Everything is an OBJECT with BEHAVIOR&quot;<br>- Model the world as interacting objects (Model real-world entities)<br>- Organizes code around objects encapsulating data and behavior</td>
+<td>- &quot;Everything is a FUNCTION transforming DATA&quot;<br>- Organizes code using pure functions and immutable data</td>
+</tr>
+<tr>
+<td>Principles</td>
+<td>- Sequential execution of instructions<br>- Functions operate on shared data<br>- Top-down approach<br>- Data and functions are separate<br>- Emphasis on procedure calls</td>
+<td>- Encapsulation (data + methods)<br>- Inheritance (code reuse)<br>- Polymorphism (flexible behavior)<br>- Abstraction (hide complexity)<br>- Objects communicate via messages</td>
+<td>- Immutable data (no state changes)<br>- Pure functions (no side effects)<br>- First-class functions<br>- Higher-order functions<br>- Declarative style</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Functions and step-by-step instructions</td>
+<td>Objects representing real-world entities with attributes and methods</td>
+<td>Pure functions that transform data without side effects</td>
+</tr>
+<tr>
+<td>State and Data Handling</td>
+<td>Uses mutable state, global/local variables passed to functions</td>
+<td>Encapsulates state within objects, state changes via methods</td>
+<td>Immutability; avoids changing state, uses data transformations</td>
+</tr>
+<tr>
+<td>Modularity</td>
+<td>Functions or procedures</td>
+<td>Classes and objects</td>
+<td>Function composition and higher-order functions</td>
+</tr>
+<tr>
+<td>Execution Flow</td>
+<td>Explicit control flow with loops and conditionals</td>
+<td>Methods call to change state and invoke behavior</td>
+<td>Declarative composition, recursion replaces loops</td>
+</tr>
+<tr>
+<td>Side Effects</td>
+<td>Allowed, procedures can modify variables</td>
+<td>Allowed, objects can maintain and modify internal state</td>
+<td>Avoided, functions are pure</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td></td>
+<td>In-place modification - Efficient memory usage<br>Direct state access - Fast updates<br>Cache-friendly - Object locality</td>
+<td>Parallel processing - No shared state = easy parallelism<br>Lazy evaluation - Compute only what's needed<br>Memoization - Cache function results</td>
+</tr>
+<tr>
+<td>Choose When</td>
+<td>✅ Performance-critical systems<br>✅ Hardware interaction/low-level programming<br>✅ Simple algorithms with clear steps<br>✅ Embedded systems with limited resources<br>Examples: Scripts, Operating systems, device drivers, scientific computing</td>
+<td>✅ Modeling real-world entities with clear hierarchies<br>✅ Complex systems with changing state<br>✅ Team familiar with imperative thinking<br>✅ GUI applications, game development<br>Examples: Enterprise software, video games, CAD systems</td>
+<td>✅ Concurrent/parallel processing needs<br>✅ Data transformation pipelines<br>✅ Mathematical computations<br>✅ High reliability requirements<br>Examples: Financial systems, compilers, AI, data analysis</td>
+</tr>
+</tbody>
+</table>
+<h6 id="when-to-use-each-paradigm"><strong>When to Use Each Paradigm</strong></h6>
+<ul>
+<li>
+<p><strong>Procedural Programming</strong>
+Best for simple, linear tasks.
+Suitable for small scripts or one-off tasks.
+Example: A script to process a file and generate a report.</p>
+</li>
+<li>
+<p><strong>Functional Programming</strong>
+Ideal for data transformation and pipelines.
+Useful when working with immutable data or concurrent programming.
+Example: Processing a list of data using map(), filter(), and reduce().</p>
+</li>
+<li>
+<p><strong>Object-Oriented Programming (OOP)</strong>
+Best for large, complex systems with relationships between entities.
+Suitable for modeling real-world entities and reusable components.
+Example: Building a GUI application or a game with multiple entities.</p>
+</li>
+</ul>
+<h6 id="combining-paradigms"><strong>Combining Paradigms</strong></h6>
+<ul>
+<li>
+<p>Python allows you to mix paradigms. For example, you can use OOP for structuring your program and functional programming for data processing.</p>
+</li>
+<li>
+<p><strong>Example: Combining OOP and Functional Programming</strong></p>
+<pre class="hljs"><code><div><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Rectangle</span>:</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self, length, width)</span>:</span>
+        self.length = length
+        self.width = width
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">calculate_area</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-keyword">return</span> self.length * self.width
+
+<span class="hljs-comment"># List of rectangles</span>
+rectangles = [Rectangle(<span class="hljs-number">5</span>, <span class="hljs-number">10</span>), Rectangle(<span class="hljs-number">3</span>, <span class="hljs-number">7</span>), Rectangle(<span class="hljs-number">4</span>, <span class="hljs-number">6</span>)]
+
+<span class="hljs-comment"># Use functional programming to calculate areas</span>
+areas = list(map(<span class="hljs-keyword">lambda</span> rect: rect.calculate_area(), rectangles))
+print(areas)  <span class="hljs-comment"># Output: [50, 21, 24]</span>
+</div></code></pre>
+</li>
+</ul>
+<hr>
+<h6 id="summary"><strong>Summary</strong></h6>
+<ul>
+<li>Procedural Programming: Focuses on procedures and functions. Best for simple tasks.</li>
+<li>Functional Programming: Emphasizes immutability and pure functions. Ideal for data transformation.</li>
+<li>Object-Oriented Programming (OOP): Organizes code into objects and classes. Best for complex systems.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">Paradigm</th>
+<th style="text-align:center">Focus</th>
+<th style="text-align:center">Data &amp; Logic</th>
+<th style="text-align:center">Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Linear</td>
+<td style="text-align:center">Sequential steps</td>
+<td style="text-align:center">Mixed together</td>
+<td style="text-align:center">Simple scripts</td>
+</tr>
+<tr>
+<td style="text-align:center">Procedural</td>
+<td style="text-align:center">Reusable functions</td>
+<td style="text-align:center">Separate</td>
+<td style="text-align:center">Algorithms, scripts</td>
+</tr>
+<tr>
+<td style="text-align:center">OOP</td>
+<td style="text-align:center">Objects &amp; classes</td>
+<td style="text-align:center">Bundled together</td>
+<td style="text-align:center">Large systems, modeling entities</td>
+</tr>
+<tr>
+<td style="text-align:center">Functional</td>
+<td style="text-align:center">Pure functions</td>
+<td style="text-align:center">Immutable</td>
+<td style="text-align:center">Data processing, concurrency</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Modern languages (Python, JavaScript, Rust) support multiple paradigms—you can mix approaches based on what fits the problem best!</li>
+</ul>
+<hr>
+<h4 id="html-not-programming-language-vs-template-engine">HTML NoT Programming Language vs Template Engine</h4>
+<ul>
+<li>HTML is NOT a programming language.</li>
+<li>HTML is a markup language used to declare structure.</li>
+<li>A template engine adds logic (variables + loops + conditions) to HTML, making it dynamic.</li>
+</ul>
+<p><strong>Is HTML a Programming Language?</strong></p>
+<ul>
+<li>❌ No. HTML is not a programming language.</li>
+<li>HTML is a markup language used to define the structure of a webpage. It does not have:
+<ul>
+<li>Variables</li>
+<li>Logic</li>
+<li>Loops</li>
+<li>Functions</li>
+<li>Conditionals</li>
+<li>Algorithms</li>
+</ul>
+</li>
+<li>So it cannot perform computations or control program flow.
+Browser &lt;----Server(Template Engine -----Template(HTML+Loop))&lt;===&gt;DB
+#####Why HTML is Not a Programming Language**</li>
+<li>Because HTML only describes content, it does NOT:
+<ul>
+<li>make decisions</li>
+<li>perform operations</li>
+<li>run loops</li>
+<li>store/manipulate data</li>
+<li>execute logic</li>
+</ul>
+</li>
+<li>It is declarative, not imperative.</li>
+<li><code>&lt;h1&gt;Hello World&lt;/h1&gt;</code></li>
+<li>This simply describes what to display. It doesn’t execute anything</li>
+</ul>
+<h5 id="what-is-a-template-engine">What Is a Template Engine?</h5>
+<ul>
+<li>
+<p>A template engine is a tool that combines HTML + logic (variables, loops, conditions) to generate dynamic pages.
+Examples:</p>
+<ul>
+<li>EJS</li>
+<li>Handlebars</li>
+<li>Pug</li>
+<li>Jinja2 (Python)</li>
+<li>Thymeleaf (Java)</li>
+</ul>
+</li>
+<li>
+<p>Template engines can insert data, loop, condition, and execute basic logic.</p>
+</li>
+<li>
+<p>Example (EJS Template):</p>
+<pre class="hljs"><code><div>&lt;h1&gt;Hello &lt;%= user.name %&gt;&lt;<span class="hljs-regexp">/h1&gt;
+
+&lt;% if (isAdmin) { %&gt;
+    &lt;button&gt;Delete User&lt;/</span>button&gt;
+&lt;% } %&gt;
+</div></code></pre>
+</li>
+<li>
+<p>Example (Jinja2 Template):</p>
+<pre class="hljs"><code><div>    &lt;ul&gt;
+    {% <span class="hljs-keyword">for</span> num <span class="hljs-keyword">in</span> numbers %}
+        {% <span class="hljs-keyword">if</span> num % <span class="hljs-number">2</span> == <span class="hljs-number">0</span> %}
+            &lt;li&gt;{{ num }} <span class="hljs-keyword">is</span> Even&lt;/li&gt;
+        {% <span class="hljs-keyword">else</span> %}
+            &lt;li&gt;{{ num }} <span class="hljs-keyword">is</span> Odd&lt;/li&gt;
+        {% endif %}
+    {% endfor %}
+    &lt;/ul&gt;
+</div></code></pre>
+</li>
+<li>
+<p>This contains logic, which HTML alone cannot do.</p>
+</li>
+</ul>
+<h5 id="template-rendering-path-backend-to-browser">Template Rendering Path (Backend to Browser)</h5>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+    Code[Backend Logic] --> Data[Data Dictionary / JSON]
+    Data --> Engine[Template Engine]
+    Template[Template File] --> Engine
+    Engine --> HTML[Rendered HTML]
+    HTML --> Browser[Browser Displays Content]
+</div></code></pre>
+<pre><code class="language-mermaid"><div class="mermaid">sequenceDiagram
+    participant Client
+    participant Server
+    participant TemplateEngine
+
+    Client->>Server: Request /home
+    Server->>TemplateEngine: Load template + data
+    TemplateEngine-->>Server: Rendered HTML
+    Server-->>Client: Send final HTML
+</div></code></pre>
+<h5 id="html-vs-template-engine-markdown-table">HTML vs Template Engine (Markdown Table)</h5>
+<table>
+<thead>
+<tr>
+<th>Feature / Aspect</th>
+<th><strong>HTML</strong></th>
+<th><strong>Template Engine</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>Markup Language</td>
+<td>HTML + Logic Generator</td>
+</tr>
+<tr>
+<td><strong>Programming Language?</strong></td>
+<td>❌ No</td>
+<td>❌ Not exactly, but contains <strong>programming features</strong></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Describe structure &amp; content</td>
+<td>Generate dynamic HTML using data + logic</td>
+</tr>
+<tr>
+<td><strong>Supports Variables</strong></td>
+<td>❌ No</td>
+<td>✔ Yes</td>
+</tr>
+<tr>
+<td><strong>Supports Loops</strong></td>
+<td>❌ No</td>
+<td>✔ Yes (e.g., <code>for</code>, <code>each</code>)</td>
+</tr>
+<tr>
+<td><strong>Supports Conditions</strong></td>
+<td>❌ No</td>
+<td>✔ Yes (e.g., <code>if</code>, <code>else</code>)</td>
+</tr>
+<tr>
+<td><strong>Dynamic Pages</strong></td>
+<td>❌ Cannot generate dynamically</td>
+<td>✔ Can generate dynamic content</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></td>
+<td><code>&lt;h1&gt;Hello &lt;%= name %&gt;&lt;/h1&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Who Uses It?</strong></td>
+<td>Browsers</td>
+<td>Backend frameworks (Node.js, Python, PHP, Java)</td>
+</tr>
+</tbody>
+</table>
+
+<script src="assets/js/curriculum.js"></script>
+<script src="assets/js/notes.js"></script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3.5 — Memory Management</title>
+<link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+</head>
+<body class="notes-app">
+
+<h1>Memory Management: Layout, Stack, Heap &amp; Dynamic Allocation</h1>
+<p>
+  Every running program uses RAM in predictable <strong>regions</strong>. You already store scalars and arrays on the
+  <strong>stack</strong> or in <strong>static</strong> storage; this chapter explains when you must ask the OS for
+  <strong>heap</strong> memory, how C and C++ APIs differ, and how to avoid the classic bugs that crash programs or leak resources.
+</p>
+
+<h2>Program memory layout</h2>
+<p>
+  On typical desktop OSes (Linux, Windows, macOS), a user process gets a virtual address space. The exact addresses
+  change per run (ASLR), but the <em>relative</em> layout is what you study:
+</p>
+
+<div class="mem-diagram" aria-label="Typical process memory layout">
+  <div class="caption">High address → Low address (simplified; direction varies by platform)</div>
+<pre style="margin:0;background:transparent;border:none;padding:0;color:inherit;font-size:inherit">
+┌─────────────────────────────┐  high
+│        Kernel / reserved    │
+├─────────────────────────────┤
+│          Stack  ↓ grows     │  automatic locals, call frames, return addresses
+│              ...            │
+│              ...            │
+│          Heap   ↑ grows     │  malloc / new — programmer-managed lifetime
+├─────────────────────────────┤
+│      BSS (uninitialized     │  global/static vars zeroed at load
+│        static data)         │
+├─────────────────────────────┤
+│      Data (initialized      │  global/static with initial values
+│        static data)         │
+├─────────────────────────────┤
+│      Text (code)            │  machine instructions — read-only
+└─────────────────────────────┘  low
+</pre>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Region</th><th>What lives here</th><th>Who allocates / frees</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Text</strong></td><td>Compiled machine code, string literals (often)</td><td>Loader; not writable at runtime</td></tr>
+    <tr><td><strong>Data</strong></td><td>Initialized globals/statics (<code>int g = 42;</code>)</td><td>Program lifetime (OS reclaims at exit)</td></tr>
+    <tr><td><strong>BSS</strong></td><td>Uninitialized globals/statics (treated as zero)</td><td>Program lifetime</td></tr>
+    <tr><td><strong>Stack</strong></td><td>Function parameters, local variables, temporaries</td><td>Compiler + call/return (LIFO)</td></tr>
+    <tr><td><strong>Heap</strong></td><td>Dynamic blocks of arbitrary size</td><td><strong>You</strong> via <code>malloc</code>/<code>free</code> or <code>new</code>/<code>delete</code></td></tr>
+  </tbody>
+</table>
+
+<div class="callout definition">
+  <strong class="kind">Definition</strong>
+  <strong>Automatic storage duration</strong> (stack locals) is created when execution enters a block and destroyed when
+  it leaves. <strong>Dynamic storage duration</strong> (heap) lasts until you explicitly release it or the process ends.
+</div>
+
+<h2>Stack vs heap</h2>
+
+<div class="mem-diagram">
+  <div class="caption">Stack frame for <code>void foo(int n)</code> with local <code>int x = 3;</code></div>
+  <div class="mem-row">
+    <div class="mem-box stack">
+      <div class="label">Stack</div>
+      <div class="addr">0x7ffc…108</div>
+      <div class="val">x = 3</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">Stack</div>
+      <div class="addr">0x7ffc…104</div>
+      <div class="val">n (param)</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">Stack</div>
+      <div class="addr">return addr</div>
+      <div class="val">→ caller</div>
+    </div>
+  </div>
+</div>
+
+<div class="mem-diagram">
+  <div class="caption">Heap: pointer variable on stack points to block on heap</div>
+  <div class="mem-row">
+    <div class="mem-box stack">
+      <div class="label">Stack</div>
+      <div class="addr">ptr</div>
+      <div class="val">0x55a1…3c00</div>
+    </div>
+    <span class="mem-arrow" aria-hidden="true">→</span>
+    <div class="mem-box heap">
+      <div class="label">Heap block</div>
+      <div class="addr">0x55a1…3c00</div>
+      <div class="val">[ int data … ]</div>
+    </div>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr><th></th><th>Stack</th><th>Heap</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Speed</strong></td><td>Very fast (pointer bump in frame)</td><td>Slower (allocator metadata, possible syscalls)</td></tr>
+    <tr><td><strong>Size</strong></td><td>Limited (MB range; configurable)</td><td>Much larger (limited by RAM + swap)</td></tr>
+    <tr><td><strong>Lifetime</strong></td><td>Bound to scope / call stack</td><td>Until <code>free</code> / <code>delete</code></td></tr>
+    <tr><td><strong>Failure</strong></td><td>Stack overflow (deep recursion)</td><td><code>malloc</code> returns <code>NULL</code>; <code>new</code> throws <code>std::bad_alloc</code> (default)</td></tr>
+  </tbody>
+</table>
+
+<div class="tracer" id="stack-heap-tracer">
+  <div class="tracer-step active">
+    <p><strong>Step 1:</strong> <code>int local = 5;</code> — compiler reserves space in the current stack frame. No runtime API call.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 2:</strong> <code>int *p = malloc(sizeof(int));</code> — the <em>pointer</em> <code>p</code> is on the stack; the allocator finds a free heap chunk and returns its address.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 3:</strong> <code>*p = 5;</code> — write through the pointer into heap memory.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 4:</strong> Function returns — <code>local</code> is destroyed automatically; <code>p</code> (the pointer variable) is destroyed, but the heap block is <strong>still allocated</strong> unless you called <code>free(p)</code> first.</p>
+  </div>
+</div>
+
+<h2>Static vs dynamic allocation</h2>
+
+<table>
+  <thead>
+    <tr><th>Kind</th><th>Example</th><th>Size known at compile time?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Stack automatic</td><td><code>int arr[100];</code></td><td>Yes (fixed size)</td></tr>
+    <tr><td>Static / global</td><td><code>static char buf[1024];</code></td><td>Yes</td></tr>
+    <tr><td>Dynamic (heap)</td><td><code>int *p = malloc(n * sizeof(int));</code></td><td><code>n</code> can be runtime input</td></tr>
+  </tbody>
+</table>
+
+<div class="callout tip">
+  <strong class="kind">When to use the heap</strong>
+  Size depends on user input, you need lifetime beyond the creating function, or the object is too large for the stack.
+  Otherwise prefer stack or static — simpler and automatically cleaned up.
+</div>
+
+<h2>C: <code>malloc</code>, <code>calloc</code>, <code>realloc</code>, <code>free</code></h2>
+<p>Declared in <code>&lt;stdlib.h&gt;</code>. All return <code>void *</code> in C (implicitly convertible to any object pointer). <strong>Always check for failure.</strong></p>
+
+<h3><code>malloc</code> — allocate uninitialized bytes</h3>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    size_t count = 5;
+    int *data = (int *)malloc(count * sizeof *data);
+    if (data == NULL) {
+        fprintf(stderr, "malloc failed\n");
+        return 1;
+    }
+
+    for (size_t i = 0; i &lt; count; ++i)
+        data[i] = (int)(i * 10);
+
+    for (size_t i = 0; i &lt; count; ++i)
+        printf("%d ", data[i]);
+    printf("\n");
+
+    free(data);   /* mandatory; data must not be used after this */
+    data = NULL;  /* good habit: avoid accidental use-after-free */
+    return 0;
+}</code></pre>
+
+<h3><code>calloc</code> — allocate and zero-initialize</h3>
+<pre><code>#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+double *vals = (double *)calloc(100, sizeof(double));
+if (vals == NULL) { /* handle error */ }
+
+/* Every element is 0.0 — useful for arrays and pointer tables */
+
+free(vals);
+vals = NULL;</code></pre>
+
+<h3><code>realloc</code> — grow or shrink an existing block</h3>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    size_t cap = 4;
+    int *a = (int *)malloc(cap * sizeof(int));
+    if (!a) return 1;
+
+    for (size_t i = 0; i &lt; cap; ++i) a[i] = (int)i;
+
+    size_t new_cap = 8;
+    int *tmp = (int *)realloc(a, new_cap * sizeof(int));
+    if (tmp == NULL) {
+        /* a is still valid — old size unchanged */
+        free(a);
+        return 1;
+    }
+    a = tmp;
+
+    for (size_t i = cap; i &lt; new_cap; ++i)
+        a[i] = (int)i;
+
+  free(a);
+  return 0;
+}</code></pre>
+
+<div class="callout warning">
+  <strong class="kind">realloc rules</strong>
+  Never pass the same pointer to <code>realloc</code> after it has been <code>free</code>d. If <code>realloc</code> fails,
+  the old pointer remains valid. Assign to a temporary, then update your pointer only on success.
+</div>
+
+<h3><code>free</code> — release ownership</h3>
+<ul>
+  <li>Pass only pointers returned by <code>malloc</code>/<code>calloc</code>/<code>realloc</code> (or <code>NULL</code>).</li>
+  <li>Double <code>free</code> and freeing non-heap pointers are undefined behavior.</li>
+  <li>After <code>free(p)</code>, do not read or write through <code>p</code>.</li>
+</ul>
+
+<h2>C++: <code>new</code>, <code>delete</code>, <code>new[]</code>, <code>delete[]</code></h2>
+
+<table>
+  <thead>
+    <tr><th>C</th><th>C++</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>malloc(n * sizeof(T))</code></td><td><code>new T[n]</code></td><td>C++ may call constructors; C does not</td></tr>
+    <tr><td><code>free(p)</code></td><td><code>delete</code> / <code>delete[]</code></td><td>Must match scalar vs array form</td></tr>
+    <tr><td>Failure → <code>NULL</code></td><td>Failure → <code>std::bad_alloc</code> (default)</td><td><code>new (std::nothrow)</code> can return null</td></tr>
+    <tr><td>Returns <code>void *</code></td><td>Returns typed pointer</td><td>No cast needed in C++</td></tr>
+  </tbody>
+</table>
+
+<pre><code>#include &lt;iostream&gt;
+
+struct Item { int id; Item(int i) : id(i) {} };  /* constructor runs on new */
+
+int main() {
+    int *p = new int(42);
+  Item *one = new Item(7);
+
+    int *arr = new int[10]{};   /* value-initialize (zeros for int) */
+    Item *items = new Item[3]{Item(1), Item(2), Item(3)};
+
+    delete p;
+    delete one;
+    delete[] arr;
+    delete[] items;
+
+    return 0;
+}</code></pre>
+
+<div class="callout danger">
+  <strong class="kind">Pairing matters</strong>
+  <code>new</code> ↔ <code>delete</code> &nbsp;|&nbsp; <code>new[]</code> ↔ <code>delete[]</code>.
+  Mixing with <code>malloc</code>/<code>free</code> on the same block is undefined behavior in portable code.
+</div>
+
+<h2>Memory leaks and common errors</h2>
+
+<ul>
+  <li><strong>Memory leak</strong> — heap block no longer reachable but never <code>free</code>d / <code>delete</code>d.</li>
+  <li><strong>Double free</strong> — calling <code>free</code> twice on the same address.</li>
+  <li><strong>Use-after-free</strong> — dereferencing a pointer after release.</li>
+  <li><strong>Mismatch</strong> — <code>delete</code> on memory from <code>new[]</code>, or <code>free</code> on <code>new</code>.</li>
+  <li><strong>Dangling pointer</strong> — stack address of returned local; or stale heap pointer after <code>free</code>.</li>
+</ul>
+
+<pre><code>/* LEAK */
+void leak(void) {
+    int *p = (int *)malloc(sizeof(int));
+    *p = 1;
+    /* forgot free(p); */
+}
+
+/* USE-AFTER-FREE */
+int *bad(void) {
+    int *p = (int *)malloc(sizeof(int));
+    free(p);
+    return p;  /* caller must not use this */
+}</code></pre>
+
+<div class="quiz" data-type="mcq" data-answer="c"
+     data-explanation="free() must only be used on pointers returned by the heap allocator (malloc family). Stack and static addresses must never be passed to free()."
+     data-hint="Think about who owns the memory region.">
+  <p class="quiz-q">Which call is undefined behavior?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="mm-q1" value="a" /> <code>free(NULL);</code></label>
+    <label class="option"><input type="radio" name="mm-q1" value="b" /> <code>free(ptr);</code> after <code>ptr = malloc(16);</code></label>
+    <label class="option"><input type="radio" name="mm-q1" value="c" /> <code>free(&amp;local_int);</code> where <code>local_int</code> is a stack variable</label>
+    <label class="option"><input type="radio" name="mm-q1" value="d" /> Setting <code>ptr = NULL</code> after <code>free(ptr)</code></label>
+  </div>
+</div>
+
+<h2>Dynamic 1D arrays and resizing at runtime</h2>
+<p>Classic pattern: track <code>size</code> and <code>capacity</code>, double capacity when full (amortized O(1) append).</p>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct {
+    int *data;
+    size_t size;
+    size_t cap;
+} IntVec;
+
+static int vec_push(IntVec *v, int x) {
+    if (v-&gt;size == v-&gt;cap) {
+        size_t new_cap = v-&gt;cap ? v-&gt;cap * 2 : 4;
+        int *tmp = (int *)realloc(v-&gt;data, new_cap * sizeof(int));
+        if (!tmp) return -1;
+        v-&gt;data = tmp;
+        v-&gt;cap = new_cap;
+    }
+    v-&gt;data[v-&gt;size++] = x;
+    return 0;
+}
+
+static void vec_free(IntVec *v) {
+    free(v-&gt;data);
+    v-&gt;data = NULL;
+    v-&gt;size = v-&gt;cap = 0;
+}
+
+int main(void) {
+    IntVec v = { .data = NULL, .size = 0, .cap = 0 };
+    for (int i = 0; i &lt; 20; ++i)
+        if (vec_push(&amp;v, i) != 0) { vec_free(&amp;v); return 1; }
+
+    for (size_t i = 0; i &lt; v.size; ++i)
+        printf("%d ", v.data[i]);
+    printf("\n");
+    vec_free(&amp;v);
+    return 0;
+}</code></pre>
+
+<h3>C++ equivalent (manual <code>new[]</code> / <code>delete[]</code>)</h3>
+<pre><code>#include &lt;iostream&gt;
+
+class IntVec {
+    int *data_ = nullptr;
+    size_t size_ = 0, cap_ = 0;
+public:
+    ~IntVec() { delete[] data_; }
+    bool push(int x) {
+        if (size_ == cap_) {
+            size_t ncap = cap_ ? cap_ * 2 : 4;
+            int *n = new (std::nothrow) int[ncap];
+            if (!n) return false;
+            for (size_t i = 0; i &lt; size_; ++i) n[i] = data_[i];
+            delete[] data_;
+            data_ = n;
+            cap_ = ncap;
+        }
+        data_[size_++] = x;
+        return true;
+    }
+};</code></pre>
+
+<details class="extra">
+  <summary>Additional knowledge — RAII and smart pointers (after mastering manual memory)</summary>
+  <div class="extra-body">
+    <p>
+      In modern C++, <strong>RAII</strong> (Resource Acquisition Is Initialization) ties resource lifetime to object lifetime:
+      acquire in a constructor, release in a destructor. <code>std::unique_ptr</code> wraps single-object heap memory;
+      <code>std::vector&lt;T&gt;</code> replaces manual <code>realloc</code> for dynamic arrays.
+    </p>
+    <pre><code>#include &lt;memory&gt;
+#include &lt;vector&gt;
+
+std::unique_ptr&lt;int&gt; p = std::make_unique&lt;int&gt;(42);
+std::vector&lt;int&gt; v;
+v.push_back(1);  /* grows automatically */</code></pre>
+    <p>Learn manual <code>malloc</code>/<code>free</code> first — interviews, C interop, and debugging still require it.</p>
+  </div>
+</details>
+
+<h2>Practice quizzes</h2>
+
+<div class="quiz" data-type="mcq" data-answer="b"
+     data-explanation="calloc(n, size) allocates n*size bytes and zero-fills them. malloc allocates without initialization."
+     data-hint="The name starts with 'c' for clear/zero.">
+  <p class="quiz-q">You need 50 integers all initially zero. Best C call?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="mm-q2" value="a" /> <code>malloc(50)</code></label>
+    <label class="option"><input type="radio" name="mm-q2" value="b" /> <code>calloc(50, sizeof(int))</code></label>
+    <label class="option"><input type="radio" name="mm-q2" value="c" /> <code>realloc(NULL, 50)</code></label>
+    <label class="option"><input type="radio" name="mm-q2" value="d" /> <code>new int[50]</code> in a .c file</label>
+  </div>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="a"
+     data-explanation="delete[] must be used for memory allocated with new[]. Using delete only frees one element and corrupts allocator metadata."
+     data-hint="Bracket form must match bracket form.">
+  <p class="quiz-q">How do you release <code>int *a = new int[100];</code>?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="mm-q3" value="a" /> <code>delete[] a;</code></label>
+    <label class="option"><input type="radio" name="mm-q3" value="b" /> <code>delete a;</code></label>
+    <label class="option"><input type="radio" name="mm-q3" value="c" /> <code>free(a);</code></label>
+    <label class="option"><input type="radio" name="mm-q3" value="d" /> <code>realloc(a, 0);</code></label>
+  </div>
+</div>
+
+<div class="quiz" data-type="tf" data-answer="true"
+     data-explanation="If realloc fails, the original pointer still points to a valid block of the old size."
+     data-hint="Read the C standard behavior for failure.">
+  <p class="quiz-q">True or false: When <code>realloc(ptr, new_size)</code> returns <code>NULL</code>, <code>ptr</code> is still valid until you free it.</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="mm-q4" value="true" /> True</label>
+    <label class="option"><input type="radio" name="mm-q4" value="false" /> False</label>
+  </div>
+</div>
+
+<h2>Exercises</h2>
+<ol>
+  <li>Write a C function <code>char *dup_string(const char *src)</code> that returns a heap copy; document who calls <code>free</code>.</li>
+  <li>Implement a dynamic array of <code>double</code> with <code>push</code>, <code>pop</code>, and <code>clear</code>; valgrind or AddressSanitizer should report zero leaks.</li>
+  <li>Fix a provided buggy snippet: double <code>free</code> and <code>delete</code> on <code>new[]</code> memory.</li>
+  <li>Trace on paper: stack contents and heap blocks after each line of a small <code>malloc</code>/<code>realloc</code>/<code>free</code> program.</li>
+</ol>
+
+<div class="callout success">
+  <strong class="kind">Takeaway</strong>
+  Stack = automatic, fast, scoped. Heap = flexible, manual, error-prone. Pair every allocation with exactly one release,
+  check for <code>NULL</code> in C, and match C++ <code>new</code>/<code>delete</code> forms.
+</div>
+
+<script src="assets/js/curriculum.js"></script>
+<script src="assets/js/notes.js"></script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3.7 — Structures in C and C++</title>
+<link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+</head>
+<body class="notes-app">
+
+<h1>Structures (<code>struct</code>) in C and C++</h1>
+<p>
+  A <strong>structure</strong> groups related variables under one name — a student’s ID and GPA, a point’s <code>x</code> and <code>y</code>,
+  or a record with heap-owned strings. C and C++ share syntax but differ in access rules, constructors, and idioms.
+</p>
+
+<h2>Declaration and members (C)</h2>
+
+<pre><code>struct Point {
+    double x;
+    double y;
+};
+
+struct Point p;           /* p.x, p.y uninitialized (unless static) */
+struct Point origin = {0.0, 0.0};
+struct Point q = { .x = 1.0, .y = 2.0 };  /* C99 designated init */</code></pre>
+
+<div class="callout definition">
+  <strong class="kind">C rule</strong>
+  Use the keyword <code>struct</code> tag when declaring variables unless you used a <code>typedef</code>:
+  <code>typedef struct Point Point; Point p;</code>
+</div>
+
+<h2>Structures in C++ — key differences</h2>
+
+<table>
+  <thead>
+    <tr><th>Feature</th><th>C <code>struct</code></th><th>C++ <code>struct</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Default member access</td><td>All public (no access specifier)</td><td><strong>public</strong> (same as <code>class</code> but default public)</td></tr>
+    <tr><td>Name for variables</td><td><code>struct Point p;</code></td><td><code>Point p;</code> — <code>struct</code> keyword optional</td></tr>
+    <tr><td>Functions inside type</td><td>No — use free functions</td><td>Yes — member functions</td></tr>
+    <tr><td>Constructors</td><td>No — manual init</td><td>Yes (brief note below)</td></tr>
+    <tr><td><code>new</code> / <code>delete</code></td><td><code>malloc(sizeof)</code> only</td><td><code>new Point</code> calls constructor</td></tr>
+  </tbody>
+</table>
+
+<pre><code>// C++
+struct Point {
+    double x = 0.0;  // default member initializer (C++11)
+    double y = 0.0;
+    double distFromOrigin() const {
+        return std::sqrt(x * x + y * y);
+    }
+};
+
+Point p{1.0, 2.0};  // uniform initialization</code></pre>
+
+<h2>Initialization and member access</h2>
+
+<pre><code>/* C */
+struct Student {
+    int id;
+    float gpa;
+};
+
+struct Student s1 = { 101, 3.75f };
+s1.gpa = 3.8f;
+
+/* C++ */
+struct Student {
+    int id{};
+    float gpa{};
+};
+Student s2{102, 3.9f};</code></pre>
+
+<div class="mem-diagram">
+  <div class="caption">Object layout (simplified; padding may exist)</div>
+  <div class="mem-row">
+    <div class="mem-box">
+      <div class="label">Student s</div>
+      <div class="val">id | gpa | …padding…</div>
+    </div>
+  </div>
+</div>
+
+<h2>Pointers to structures and the arrow operator</h2>
+
+<pre><code>struct Point p = {3.0, 4.0};
+struct Point *ptr = &amp;p;
+
+/* C: both equivalent */
+(*ptr).x = 5.0;
+ptr-&gt;x = 5.0;   /* arrow: ptr-&gt;member means (*ptr).member */
+
+/* C++: same */
+Point *q = &amp;p;
+q-&gt;y = 6.0;</code></pre>
+
+<div class="tracer" id="struct-arrow-tracer">
+  <div class="tracer-step active">
+    <p><strong>Step 1:</strong> <code>ptr</code> holds the address of <code>p</code> (on stack).</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 2:</strong> <code>ptr-&gt;x</code> — load address from <code>ptr</code>, then access member <code>x</code> at offset in struct layout.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 3:</strong> <code>p.x</code> and <code>ptr-&gt;x</code> refer to the same memory when <code>ptr == &amp;p</code>.</p>
+  </div>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="b"
+     data-explanation="ptr-&gt;gpa is exactly (*ptr).gpa — the arrow is syntactic sugar for dereference then member access."
+     data-hint="Arrow equals star-dot.">
+  <p class="quiz-q">Given <code>Student *ptr</code>, which is equivalent to <code>ptr-&gt;gpa</code>?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="st-q1" value="a" /> <code>ptr.gpa</code></label>
+    <label class="option"><input type="radio" name="st-q1" value="b" /> <code>(*ptr).gpa</code></label>
+    <label class="option"><input type="radio" name="st-q1" value="c" /> <code>&amp;ptr-&gt;gpa</code> only</label>
+    <label class="option"><input type="radio" name="st-q1" value="d" /> <code>ptr++gpa</code></label>
+  </div>
+</div>
+
+<h2>Passing and returning structures</h2>
+
+<h3>By value</h3>
+<p>Copies the entire object — fine for small structs; expensive for large ones.</p>
+<pre><code>struct Point move(struct Point p, double dx, double dy) {
+    p.x += dx;
+    p.y += dy;
+    return p;
+}</code></pre>
+
+<h3>By pointer (C) / reference (C++)</h3>
+<pre><code>void scale(struct Point *p, double factor) {
+    p-&gt;x *= factor;
+    p-&gt;y *= factor;
+}
+
+// C++
+void scale(Point &amp;p, double factor) {
+    p.x *= factor;
+    p.y *= factor;
+}</code></pre>
+
+<div class="callout tip">
+  <strong class="kind">Rule of thumb</strong>
+  Small POD structs (few scalars): pass by value. Large or non-trivial types: pass by <code>const</code> pointer or reference.
+</div>
+
+<h2>Array of structures</h2>
+
+<pre><code>#define MAX 3
+struct Student roster[MAX] = {
+    {101, 3.5f},
+    {102, 3.8f},
+    {103, 3.2f}
+};
+
+for (int i = 0; i &lt; MAX; ++i)
+    printf("%d %.1f\n", roster[i].id, roster[i].gpa);
+
+/* pointer to first element */
+struct Student *iter = roster;
+printf("%d\n", (iter + 1)-&gt;id);  /* 102 */</code></pre>
+
+<div class="mem-diagram">
+  <div class="caption"><code>roster[3]</code> — elements stored contiguously</div>
+<pre style="margin:0;background:transparent;border:none;padding:0">
+[ Student₀ | Student₁ | Student₂ ]
+</pre>
+</div>
+
+<h2>Dynamic allocation of structures</h2>
+
+<h3>C: <code>malloc</code> + manual init</h3>
+<pre><code>#include &lt;stdlib.h&gt;
+
+struct Student *make_student(int id, float gpa) {
+    struct Student *s = (struct Student *)malloc(sizeof *s);
+    if (!s) return NULL;
+    s-&gt;id = id;
+    s-&gt;gpa = gpa;
+    return s;
+}
+
+void student_destroy(struct Student *s) {
+    free(s);
+}</code></pre>
+
+<h3>C++: <code>new</code> / <code>delete</code></h3>
+<pre><code>Student *s = new Student{201, 3.6f};
+delete s;
+
+Student *arr = new Student[10]{};
+delete[] arr;</code></pre>
+
+<div class="quiz" data-type="mcq" data-answer="c"
+     data-explanation="C has no constructors; calloc can zero bits but does not run C++ constructors. C++ new runs constructors."
+     data-hint="Constructors are C++-specific.">
+  <p class="quiz-q">Allocating <code>struct</code> with non-trivial C++ members — safest approach?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="st-q2" value="a" /> <code>malloc(sizeof)</code> only, never init</label>
+    <label class="option"><input type="radio" name="st-q2" value="b" /> <code>memcpy</code> from uninitialized buffer</label>
+    <label class="option"><input type="radio" name="st-q2" value="c" /> <code>new</code> (or placement new) so constructors run</label>
+    <label class="option"><input type="radio" name="st-q2" value="d" /> Cast stack garbage to struct</label>
+  </div>
+</div>
+
+<h2>Structures containing dynamic memory</h2>
+<p>When a struct owns a heap buffer, define clear <strong>create</strong> / <strong>destroy</strong> (C) or destructor (C++).</p>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+struct Buffer {
+    char *data;
+    size_t len;
+};
+
+struct Buffer *buffer_create(const char *src) {
+    struct Buffer *b = (struct Buffer *)malloc(sizeof *b);
+    if (!b) return NULL;
+    b-&gt;len = strlen(src);
+    b-&gt;data = (char *)malloc(b-&gt;len + 1);
+    if (!b-&gt;data) {
+        free(b);
+        return NULL;
+    }
+    memcpy(b-&gt;data, src, b-&gt;len + 1);
+    return b;
+}
+
+void buffer_destroy(struct Buffer *b) {
+    if (!b) return;
+    free(b-&gt;data);
+    free(b);
+}
+
+/* WRONG: shallow copy duplicates pointer — double free */
+void bad_copy(struct Buffer dst, struct Buffer src) {
+    dst = src;  /* both .data point same address */
+}</code></pre>
+
+<div class="callout danger">
+  <strong class="kind">Ownership</strong>
+  Either implement deep copy / move semantics, or forbid copying and transfer ownership explicitly.
+  Free inner members before freeing the struct shell.
+</div>
+
+<h3>C++ with RAII (brief)</h3>
+<pre><code>#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct Record {
+    std::string name;  // manages its own heap
+    int id;
+};
+// Compiler-generated destructor frees string automatically</code></pre>
+
+<details class="extra">
+  <summary>Additional knowledge — constructors, copy, and move (C++)</summary>
+  <div class="extra-body">
+    <p>
+      C++ structs can define constructors, copy constructors, and move constructors to control deep copies.
+      Rule of Five: if you manage a resource, often define or delete copy/move/destructor.
+    </p>
+    <pre><code>struct Buffer {
+    char *data{};
+    size_t len{};
+    ~Buffer() { delete[] data; }
+    Buffer(const Buffer&amp;) = delete; /* or implement deep copy */
+};</code></pre>
+  </div>
+</details>
+
+<h2>Nested structures and anonymous structs</h2>
+
+<pre><code>struct Rect {
+    struct Point top_left;
+    struct Point bottom_right;
+};
+
+struct Rect r = { {0, 0}, {10, 5} };
+r.top_left.x = 1;</code></pre>
+
+<h2>Linked list node (classic struct pattern)</h2>
+<pre><code>struct Node {
+    int value;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void push_front(struct Node **head, int v) {
+    struct Node *n = (struct Node *)malloc(sizeof *n);
+    if (!n) return;
+    n-&gt;value = v;
+    n-&gt;next = *head;
+    *head = n;
+}</code></pre>
+
+<div class="quiz" data-type="tf" data-answer="true"
+     data-explanation="In C++, struct members are public by default; class members are private by default. Otherwise they are almost the same."
+     data-hint="Compare default access.">
+  <p class="quiz-q">True or false: In C++, a <code>struct</code> and a <code>class</code> differ only in default member access.</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="st-q3" value="true" /> True (for this course level)</label>
+    <label class="option"><input type="radio" name="st-q3" value="false" /> False</label>
+  </div>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="a"
+     data-explanation="buffer_destroy must free b->data then b. Freeing only the struct leaks the inner allocation."
+     data-hint="Inside-out freeing.">
+  <p class="quiz-q">Correct teardown for <code>struct Buffer</code> with <code>char *data</code>?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="st-q4" value="a" /> <code>free(b-&gt;data); free(b);</code></label>
+    <label class="option"><input type="radio" name="st-q4" value="b" /> <code>free(b);</code> only</label>
+    <label class="option"><input type="radio" name="st-q4" value="c" /> <code>free(b-&gt;data);</code> only</label>
+    <label class="option"><input type="radio" name="st-q4" value="d" /> <code>free(&amp;b);</code></label>
+  </div>
+</div>
+
+<h2>Exercises</h2>
+<ol>
+  <li>Define <code>struct Date { int y, m, d; }</code> and a function <code>void print(const struct Date *d)</code>.</li>
+  <li>Create an array of 5 <code>Point</code> structs; compute centroid by pointer iteration.</li>
+  <li>Implement <code>Buffer</code> with <code>buffer_clone</code> (deep copy) and test that destroying one does not corrupt the other.</li>
+  <li>C++: convert the C <code>Buffer</code> to use <code>std::string</code> and remove manual <code>free</code>.</li>
+  <li>Draw memory diagram for a linked list of three nodes on the heap.</li>
+</ol>
+
+<div class="callout success">
+  <strong class="kind">Takeaway</strong>
+  Structures model records; pointers give efficient mutation; heap members require explicit ownership rules in C and
+  idiomatic RAII in modern C++.
+</div>
+
+<script src="assets/js/curriculum.js"></script>
+<script src="assets/js/notes.js"></script>
+</body>
+</html>

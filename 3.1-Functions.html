@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Functions & Parameter Passing — C/C++</title>
+  <link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+</head>
+<body class="notes-app">
+
+  <header class="page-lead">
+    <h1>Functions &amp; Parameter Passing</h1>
+    <p>
+      Functions are the primary way to organize executable logic in C and C++. This lesson teaches
+      <strong>C11-first</strong> mechanics—declaration, definition, calls, and how data moves between
+      caller and callee—then contrasts <strong>C++17</strong> references. Master call-by-value and
+      call-by-address before treating C++ references as syntactic sugar on top of addresses.
+    </p>
+  </header>
+
+  <div class="callout definition">
+    <strong class="kind">Learning objectives</strong>
+  <ul>
+      <li>Distinguish <em>declaration</em>, <em>definition</em>, and <em>call</em> sites.</li>
+      <li>Use correct vocabulary: <em>parameters</em> (in the signature) vs <em>arguments</em> (at the call).</li>
+      <li>Predict memory effects of pass-by-value, pass-by-address (pointers), and pass-by-reference (C++).</li>
+      <li>Return more than one logical result using out-parameters and (preview) aggregate return types.</li>
+      <li>Avoid classic bugs: missing prototype, dangling pointers, confusing C with C++ references.</li>
+    </ul>
+  </div>
+
+  <h2>What is a function, and why use one?</h2>
+
+  <p>
+    A <strong>function</strong> is a named block of code with a typed interface: it may accept
+    inputs (parameters), perform work, and optionally produce a return value. Every C/C++ program
+    starts in <code>main</code>, which is itself a function.
+  </p>
+
+  <p>Functions exist to:</p>
+  <ul>
+    <li><strong>Decompose</strong> large problems into testable pieces.</li>
+    <li><strong>Reuse</strong> logic instead of copying paste.</li>
+    <li><strong>Hide detail</strong> behind a stable name (abstraction).</li>
+    <li><strong>Document intent</strong> via meaningful names and parameter lists.</li>
+  </ul>
+
+  <pre><code>/* C11 — minimal program showing one helper function */
+#include &lt;stdio.h&gt;
+
+int square(int n) {          /* definition */
+    return n * n;
+}
+
+int main(void) {
+    int x = 4;
+    printf("square(%d) = %d\n", x, square(x));  /* call */
+    return 0;
+}
+/* Expected output:
+   square(4) = 16
+*/</code></pre>
+
+  <div class="callout tip">
+    <strong class="kind">Terminology</strong>
+    The C standard speaks of <em>function definition</em> and <em>function declaration</em>.
+    Informally, instructors also say <em>prototype</em> for a declaration that includes parameter types.
+  </div>
+
+  <h2>Declaration vs definition vs call</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Concept</th>
+        <th>What it tells the compiler</th>
+        <th>Example (C)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Declaration</strong></td>
+        <td>Name, return type, and parameter types exist; body may live elsewhere.</td>
+        <td><code>double area_circle(double radius);</code></td>
+      </tr>
+      <tr>
+        <td><strong>Definition</strong></td>
+        <td>Full implementation (body) tied to the signature.</td>
+        <td><code>double area_circle(double r) { return 3.14159 * r * r; }</code></td>
+      </tr>
+      <tr>
+        <td><strong>Call</strong></td>
+        <td>Expression that transfers control and passes arguments.</td>
+        <td><code>double a = area_circle(2.5);</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    In C, code that <em>calls</em> a function must have seen a <em>declaration</em> first (or the
+    definition above the call). Without a prototype, old C assumed <code>int</code> parameters—avoid that.
+  </p>
+
+  <pre><code>/* C11 — declaration in header-like style, definition after main */
+#include &lt;stdio.h&gt;
+
+/* declaration / prototype */
+int add(int a, int b);
+
+int main(void) {
+    printf("%d\n", add(3, 5));   /* call: arguments 3 and 5 */
+    return 0;
+}
+
+/* definition */
+int add(int a, int b) {          /* a, b are parameters */
+    return a + b;
+}
+/* Output: 8 */</code></pre>
+
+  <div class="tracer" data-topic="call-chain">
+    <div class="tracer-step active">
+      <p><strong>Step 1:</strong> <code>main</code> runs. It evaluates <code>add(3, 5)</code>.</p>
+      <p>Arguments <code>3</code> and <code>5</code> are prepared; control jumps to <code>add</code>.</p>
+    </div>
+    <div class="tracer-step">
+      <p><strong>Step 2:</strong> Inside <code>add</code>, parameters <code>a</code> and <code>b</code> are initialized to <code>3</code> and <code>5</code> (by value).</p>
+    </div>
+    <div class="tracer-step">
+      <p><strong>Step 3:</strong> <code>return a + b</code> yields <code>8</code> to the caller; <code>add</code>'s stack frame is destroyed.</p>
+    </div>
+    <div class="tracer-step">
+      <p><strong>Step 4:</strong> <code>printf</code> prints <code>8</code>; <code>main</code> returns <code>0</code>.</p>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <strong class="kind">Link-time rule</strong>
+    Every function that is <em>called</em> must have exactly one <em>definition</em> in the linked program
+    (across all translation units). Declarations can appear many times; definitions must not duplicate.
+  </div>
+
+  <h2>Parameters vs arguments</h2>
+
+  <div class="callout definition">
+    <strong class="kind">Vocabulary</strong>
+    <strong>Parameter</strong> — identifier in the function <em>definition/declaration</em>.
+    <strong>Argument</strong> — expression passed at the <em>call site</em>.
+  </div>
+
+  <pre><code>void greet(const char *name, int times);  /* parameters: name, times */
+
+greet("Ali", 2);   /* arguments: string literal and int literal */
+
+void greet(const char *name, int times) {
+    for (int i = 0; i &lt; times; ++i)
+        printf("Hello, %s\n", name);
+}
+/* Output:
+   Hello, Ali
+   Hello, Ali
+*/</code></pre>
+
+  <p>
+    The types of arguments must be compatible with parameter types after default argument promotions
+    (e.g. <code>float</code> often promotes to <code>double</code> in variadic or old K&amp;R calls).
+    With prototypes, mismatches are caught at compile time.
+  </p>
+
+  <h2>How arguments reach the callee: three passing styles</h2>
+
+  <p>In C there are fundamentally two ways data crosses the boundary: <strong>by value</strong> (copy)
+    and <strong>by address</strong> (pass a pointer). C++ adds <strong>by reference</strong>, which is
+    not part of standard C.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Style</th>
+        <th>C?</th>
+        <th>C++?</th>
+        <th>Callee receives</th>
+        <th>Can modify caller's variable?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pass by value</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>A copy</td>
+        <td>No (only the copy changes)</td>
+      </tr>
+      <tr>
+        <td>Pass by address (pointer)</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Address of caller's object</td>
+        <td>Yes, via <code>*ptr</code></td>
+      </tr>
+      <tr>
+        <td>Pass by reference</td>
+        <td><strong>No</strong></td>
+        <td>Yes</td>
+        <td>Alias to caller's object</td>
+        <td>Yes, direct assignment</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Pass by value (call by value)</h3>
+
+  <p>
+    The callee's parameter is a <em>new variable</em> initialized from the argument's value.
+    Assignments to the parameter do not affect the caller's variable.
+  </p>
+
+  <pre><code>/* C11 */
+#include &lt;stdio.h&gt;
+
+void bump(int n) {
+    n = n + 1;
+    printf("inside bump: n = %d\n", n);
+}
+
+int main(void) {
+    int x = 10;
+    bump(x);
+    printf("after bump: x = %d\n", x);
+    return 0;
+}
+/* Output:
+   inside bump: n = 11
+   after bump: x = 10
+*/</code></pre>
+
+  <div class="mem-diagram" aria-label="Pass by value memory">
+    <p class="caption">After <code>main</code> calls <code>bump(x)</code> — two separate <code>int</code> slots</p>
+    <div class="mem-row">
+      <div class="mem-box stack">
+        <div class="label">main :: x</div>
+        <div class="addr">stack</div>
+        <div class="val">10</div>
+      </div>
+      <span class="mem-arrow">≠</span>
+      <div class="mem-box stack">
+        <div class="label">bump :: n (copy)</div>
+        <div class="addr">stack</div>
+        <div class="val">10 → 11</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <strong class="kind">When pass-by-value is right</strong>
+    Small cheap types (<code>int</code>, <code>double</code>), immutability guarantees, and when you
+    must not let the callee mutate caller state. Large structs may be expensive to copy—then address or
+    <code>const</code> pointer/reference is preferred.
+  </div>
+
+  <h3>Pass by address — pointers (C and C++)</h3>
+
+  <p>
+    Pass the <strong>address</strong> of a variable. The parameter has pointer type; dereferencing
+    writes through to the caller's object. This is how C achieves output parameters and in-out parameters.
+  </p>
+
+  <pre><code>/* C11 */
+#include &lt;stdio.h&gt;
+
+void bump_ptr(int *p) {
+    if (p) *p = *p + 1;
+}
+
+int main(void) {
+    int x = 10;
+    bump_ptr(&amp;x);              /* argument: address of x */
+    printf("x = %d\n", x);
+    return 0;
+}
+/* Output: x = 11 */</code></pre>
+
+  <div class="mem-diagram">
+    <p class="caption">Pass by address — pointer holds address of caller's <code>x</code></p>
+    <div class="mem-row">
+      <div class="mem-box stack">
+        <div class="label">main :: x</div>
+        <div class="val">10 → 11</div>
+      </div>
+      <span class="mem-arrow">← *p</span>
+      <div class="mem-box stack">
+        <div class="label">bump_ptr :: p</div>
+        <div class="val">→ addr of x</div>
+      </div>
+    </div>
+  </div>
+
+  <pre><code>/* C11 — swap classic pattern */
+#include &lt;stdio.h&gt;
+
+void swap_int(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int main(void) {
+    int i = 1, j = 2;
+    swap_int(&amp;i, &amp;j);
+    printf("i=%d j=%d\n", i, j);
+    return 0;
+}
+/* Output: i=2 j=1 */</code></pre>
+
+  <h3>Pass by reference (C++ only)</h3>
+
+  <div class="tracer">
+    <div class="tracer-step active">
+      <p><strong>Important:</strong> C has no reference type. Code like <code>void f(int &amp;x)</code> is C++.</p>
+    </div>
+    <div class="tracer-step">
+      <p>A C++ reference is another name for an existing object. The caller passes a variable; the callee's reference binds to it.</p>
+    </div>
+    <div class="tracer-step">
+      <p>Under the hood, compilers often implement references with addresses, but the language forbids null references and reseating.</p>
+    </div>
+  </div>
+
+  <pre><code>// C++17
+#include &lt;iostream&gt;
+
+void bump_ref(int &amp;r) {
+    r = r + 1;
+}
+
+int main() {
+    int x = 10;
+    bump_ref(x);           // no &amp; needed at call site
+    std::cout &lt;&lt; "x = " &lt;&lt; x &lt;&lt; '\n';
+}
+// Output: x = 11</code></pre>
+
+  <pre><code>// C++17 — swap with references
+#include &lt;iostream&gt;
+
+void swap_ref(int &amp;a, int &amp;b) {
+    int t = a;
+    a = b;
+    b = t;
+}
+
+int main() {
+    int i = 1, j = 2;
+    swap_ref(i, j);
+    std::cout &lt;&lt; "i=" &lt;&lt; i &lt;&lt; " j=" &lt;&lt; j &lt;&lt; '\n';
+}
+// Output: i=2 j=1</code></pre>
+
+  <div class="callout danger">
+    <strong class="kind">C vs C++ trap</strong>
+    In C++, <code>void f(int &amp;x)</code> is legal. In C, <code>&amp;</code> in a parameter list is not a reference—it is invalid syntax for a reference parameter. Teach addresses first; add C++ references after pointers make sense.
+  </div>
+
+  <div class="tracer">
+    <div class="tracer-step active">
+      <p><strong>Compare:</strong> <code>swap_int(&amp;i, &amp;j)</code> (C) vs <code>swap_ref(i, j)</code> (C++).</p>
+    </div>
+    <div class="tracer-step">
+      <p>Both let the callee modify caller variables. C requires explicit <code>&amp;</code> at the call; C++ references hide that at the call site.</p>
+    </div>
+    <div class="tracer-step">
+      <p>C++ can use <code>const T &amp;</code> for large read-only inputs—no copy, no modification.</p>
+    </div>
+  </div>
+
+  <div class="mem-diagram">
+    <p class="caption">Conceptual: reference <code>r</code> aliases <code>x</code> (same storage)</p>
+    <div class="mem-row">
+      <div class="mem-box stack">
+        <div class="label">main :: x</div>
+        <div class="val">10</div>
+      </div>
+      <span class="mem-arrow">≡</span>
+      <div class="mem-box stack">
+        <div class="label">bump_ref :: r (alias)</div>
+        <div class="val">same slot</div>
+      </div>
+    </div>
+  </div>
+
+  <details class="extra">
+    <summary>Side-by-side: pointer parameter vs reference parameter</summary>
+    <div class="extra-body">
+      <table>
+        <thead>
+          <tr><th>Topic</th><th>Pointer param <code>T*</code></th><th>Reference param <code>T&amp;</code> (C++)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Null allowed?</td><td>Yes (<code>NULL</code>/<code>nullptr</code>)</td><td>No—must bind to valid object</td></tr>
+          <tr><td>Reseat to different object?</td><td>Yes (<code>p = &amp;other</code>)</td><td>No</td></tr>
+          <tr><td>Call site</td><td>Usually <code>f(&amp;x)</code></td><td><code>f(x)</code></td></tr>
+          <tr><td>Use in C</td><td>Yes</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h2>Return values and returning multiple results</h2>
+
+  <p>
+    A C function returns at most <strong>one</strong> value directly via <code>return</code>. To convey
+    several results:
+  </p>
+  <ul>
+    <li><strong>Out-parameters</strong> — pointers (C) or references (C++) the callee writes.</li>
+    <li><strong>Aggregate return</strong> — <code>struct</code> by value (preview; full treatment in Structures).</li>
+    <li><strong>Return codes</strong> — <code>int</code> status plus outputs via pointers (common in APIs).</li>
+  </ul>
+
+  <pre><code>/* C11 — divide with quotient and remainder via out-parameters */
+#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+bool divmod(long a, long b, long *out_q, long *out_r) {
+    if (!out_q || !out_r || b == 0)
+        return false;
+    *out_q = a / b;
+    *out_r = a % b;
+    return true;
+}
+
+int main(void) {
+    long q, r;
+    if (divmod(17, 5, &amp;q, &amp;r))
+        printf("17 / 5 => q=%ld r=%ld\n", q, r);
+    return 0;
+}
+/* Output: 17 / 5 => q=3 r=2 */</code></pre>
+
+  <pre><code>// C++17 — same idea with references
+#include &lt;iostream&gt;
+
+bool divmod(long a, long b, long &amp;q, long &amp;r) {
+    if (b == 0) return false;
+    q = a / b;
+    r = a % b;
+    return true;
+}
+
+int main() {
+    long q, r;
+    if (divmod(17, 5, q, r))
+        std::cout &lt;&lt; "q=" &lt;&lt; q &lt;&lt; " r=" &lt;&lt; r &lt;&lt; '\n';
+}</code></pre>
+
+  <pre><code>// C++17 — struct return (multiple fields by value)
+struct MinMax {
+    int min;
+    int max;
+};
+
+MinMax range(int a, int b, int c) {
+    MinMax r;
+    r.min = a;
+    if (b &lt; r.min) r.min = b;
+    if (c &lt; r.min) r.min = c;
+    r.max = a;
+    if (b &gt; r.max) r.max = b;
+    if (c &gt; r.max) r.max = c;
+    return r;
+}
+
+#include &lt;iostream&gt;
+int main() {
+    MinMax mm = range(3, 9, -1);
+    std::cout &lt;&lt; mm.min &lt;&lt; ", " &lt;&lt; mm.max &lt;&lt; '\n';
+}
+// Output: -1, 9</code></pre>
+
+  <div class="callout warning">
+    <strong class="kind">Never return pointer to local</strong>
+    <code>int* bad(void) { int x=1; return &amp;x; }</code> — undefined behavior. The stack slot dies when
+    <code>bad</code> returns. Out-parameters must point to caller-owned storage (or heap you document).
+  </div>
+
+  <h2>Memory pictures: values on the stack</h2>
+
+  <p>Typical call sequence for <code>swap_int(&amp;i, &amp;j)</code>:</p>
+
+  <div class="tracer">
+    <div class="tracer-step active">
+      <div class="mem-diagram">
+        <p class="caption">Before call — only <code>main</code>'s locals</p>
+        <div class="mem-row">
+          <div class="mem-box stack"><div class="label">i</div><div class="val">1</div></div>
+          <div class="mem-box stack"><div class="label">j</div><div class="val">2</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tracer-step">
+      <div class="mem-diagram">
+        <p class="caption">Inside <code>swap_int</code> — <code>a</code> and <code>b</code> hold addresses</p>
+        <div class="mem-row">
+          <div class="mem-box stack"><div class="label">a</div><div class="val">→ i</div></div>
+          <div class="mem-box stack"><div class="label">b</div><div class="val">→ j</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tracer-step">
+      <div class="mem-diagram">
+        <p class="caption">After swap via <code>*a</code>, <code>*b</code></p>
+        <div class="mem-row">
+          <div class="mem-box stack"><div class="label">i</div><div class="val">2</div></div>
+          <div class="mem-box stack"><div class="label">j</div><div class="val">1</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2><code>const</code> correctness with parameters</h2>
+
+  <pre><code>/* C11 — promise not to modify through pointer */
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+size_t str_len(const char *s) {
+    size_t n = 0;
+    if (!s) return 0;
+    while (s[n]) ++n;
+    return n;
+}
+
+void print_twice(const char *msg) {
+    printf("%s\n%s\n", msg, msg);
+}
+
+int main(void) {
+    print_twice("hi");
+    printf("len=%zu\n", str_len("abc"));
+    return 0;
+}
+/* Output:
+   hi
+   hi
+   len=3
+*/</code></pre>
+
+  <pre><code>// C++17
+void print_twice(const std::string &amp;msg) {
+    std::cout &lt;&lt; msg &lt;&lt; '\n' &lt;&lt; msg &lt;&lt; '\n';
+}</code></pre>
+
+  <h2>Common mistakes</h2>
+
+  <ul>
+    <li><strong>Expecting pass-by-value to modify the caller</strong> — see <code>bump</code> example.</li>
+    <li><strong>Calling with wrong types</strong> without prototype — implicit <code>int</code> assumptions in legacy C.</li>
+    <li><strong>Forgetting <code>&amp;</code></strong> when a function expects <code>int *</code>.</li>
+    <li><strong>Dangling out-parameter</strong> — writing through a pointer to a destroyed local.</li>
+    <li><strong>Aliasing bugs</strong> — overlapping inputs where order of evaluation matters (advanced).</li>
+    <li><strong>Using C++ reference syntax in a <code>.c</code> file</strong> — compile error or wrong language mode.</li>
+    <li><strong>Not checking null</strong> before dereferencing pointer out-parameters from untrusted callers.</li>
+  </ul>
+
+  <div class="quiz" data-type="mcq" data-answer="B" data-hint="Think about copies on the stack." data-explanation="Pass by value copies the argument into the parameter; changes inside the callee affect only the copy.">
+    <p class="quiz-q">After <code>void f(int n) { n++; }</code> and <code>int x=5; f(x);</code>, what is <code>x</code> in C?</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="q_funcs_1" value="A" /> A) 6</label>
+      <label class="option"><input type="radio" name="q_funcs_1" value="B" /> B) 5</label>
+      <label class="option"><input type="radio" name="q_funcs_1" value="C" /> C) Undefined</label>
+      <label class="option"><input type="radio" name="q_funcs_1" value="D" /> D) Depends on optimization</label>
+    </div>
+  </div>
+
+  <div class="quiz" data-type="tf" data-answer="false" data-explanation="Standard C does not have reference parameters. Use pointers for by-address passing." data-hint="Which language added &amp; in parameter lists as an alias type?">
+    <p class="quiz-q">True or false: ISO C supports function parameters declared as <code>int &amp;r</code> like C++.</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="q_funcs_2" value="true" /> True</label>
+      <label class="option"><input type="radio" name="q_funcs_2" value="false" /> False</label>
+    </div>
+  </div>
+
+  <div class="quiz" data-type="mcq" data-answer="C" data-explanation="swap_int takes int* and must receive addresses of i and j: swap_int(&i, &j)." data-hint="Parameter types are int*, not int.">
+    <p class="quiz-q">Which call correctly swaps two <code>int</code> variables using <code>void swap_int(int *a, int *b)</code>?</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="q_funcs_3" value="A" /> A) <code>swap_int(i, j);</code></label>
+      <label class="option"><input type="radio" name="q_funcs_3" value="B" /> B) <code>swap_int(*i, *j);</code></label>
+      <label class="option"><input type="radio" name="q_funcs_3" value="C" /> C) <code>swap_int(&amp;i, &amp;j);</code></label>
+      <label class="option"><input type="radio" name="q_funcs_3" value="D" /> D) <code>swap_int(&amp;&amp;i, &amp;&amp;j);</code></label>
+    </div>
+  </div>
+
+  <div class="quiz" data-type="mcq" data-answer="A" data-explanation="A declaration/prototype must be visible before the call unless the definition appears earlier in the same file." data-hint="Compiler needs to know the signature before the call expression.">
+    <p class="quiz-q">Why put <code>int foo(int x);</code> above <code>main</code> when <code>foo</code>'s body is defined below?</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="q_funcs_4" value="A" /> A) So the compiler knows <code>foo</code>'s type before the call</label>
+      <label class="option"><input type="radio" name="q_funcs_4" value="B" /> B) To make the program run faster</label>
+      <label class="option"><input type="radio" name="q_funcs_4" value="C" /> C) Because <code>main</code> must be last</label>
+      <label class="option"><input type="radio" name="q_funcs_4" value="D" /> D) Prototypes are only for C++</label>
+    </div>
+  </div>
+
+  <div class="quiz" data-type="mcq" data-answer="D" data-explanation="Returning &amp;x from a local int is UB; the storage is gone after return." data-hint="Which pattern uses stack memory that is destroyed on return?">
+    <p class="quiz-q">Which is undefined behavior in C?</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="q_funcs_5" value="A" /> A) <code>void g(int *p){ *p=1; }</code> called with address of a caller local</label>
+      <label class="option"><input type="radio" name="q_funcs_5" value="B" /> B) <code>return 0;</code> from <code>main</code></label>
+      <label class="option"><input type="radio" name="q_funcs_5" value="C" /> C) <code>const char *s = "hi";</code> as a parameter</label>
+      <label class="option"><input type="radio" name="q_funcs_5" value="D" /> D) <code>int* f(void){ int x=1; return &amp;x; }</code></label>
+    </div>
+  </div>
+
+  <h2>Interview-style questions</h2>
+
+  <ol>
+    <li>Explain the difference between a parameter and an argument with an example call stack story.</li>
+    <li>Why does C not have references? How do you emulate output parameters?</li>
+    <li>When would you pass <code>const char *</code> vs <code>char *</code>?</li>
+    <li>What happens at the machine level for pass-by-value of a large struct? (qualitative: copy cost.)</li>
+    <li>Can you overload functions in C? In C++? (Preview: C no, C++ yes with different signatures.)</li>
+    <li>Why is <code>scanf("%d", x)</code> wrong but <code>scanf("%d", &amp;x)</code> correct?</li>
+    <li>Compare <code>T*</code> and <code>T&amp;</code> for a read-only string parameter in C++.</li>
+  </ol>
+
+  <details class="extra">
+    <summary>Model short answers (self-check)</summary>
+    <div class="extra-body">
+      <ul>
+        <li><strong>Parameter vs argument:</strong> Parameters are in the function header; arguments are expressions at the call.</li>
+        <li><strong>C output:</strong> Pass addresses; callee dereferences. No reference type in C.</li>
+        <li><strong><code>scanf</code>:</strong> Needs address of variable to write into caller's storage.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2>Practice exercises (implementation)</h2>
+
+  <p>Implement without looking up full solutions—test with your compiler.</p>
+
+  <ol>
+    <li><strong>C11:</strong> Write <code>void clamp_int(int *p, int lo, int hi)</code> that mutates <code>*p</code> into range.</li>
+    <li><strong>C11:</strong> Write <code>int max3(int a, int b, int c)</code> returning the largest (pass-by-value only).</li>
+    <li><strong>C11:</strong> Write <code>bool parse_nonneg(const char *s, int *out)</code> — set <code>*out</code> on success.</li>
+    <li><strong>C++17:</strong> Overload or use references: <code>void reset(int &amp;)</code> sets to zero.</li>
+    <li><strong>C++17:</strong> Return a small <code>struct Point { double x,y; };</code> from <code>midpoint(Point a, Point b)</code>.</li>
+    <li><strong>Trace:</strong> Draw stack diagrams for your <code>clamp_int</code> when <code>*p</code> starts above <code>hi</code>.</li>
+  </ol>
+
+  <div class="callout success">
+    <strong class="kind">Verification habit</strong>
+    For each exercise, write one test in <code>main</code> that prints before/after values. Predict output before running.
+  </div>
+
+  <h2>C vs C++ quick reference</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>C11</th>
+        <th>C++17</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Modify caller integer</td><td><code>void f(int *p)</code> + <code>f(&amp;x)</code></td><td><code>void f(int &amp;r)</code> + <code>f(x)</code></td></tr>
+      <tr><td>Read-only string param</td><td><code>const char *</code></td><td><code>const std::string &amp;</code> or <code>std::string_view</code></td></tr>
+      <tr><td>Default arguments</td><td>Not in standard C functions*</td><td>Allowed in declarations</td></tr>
+      <tr><td>Function overloading</td><td>No</td><td>Yes</td></tr>
+      <tr><td><code>nullptr</code></td><td>Use <code>NULL</code> (or <code>((void*)0)</code>)</td><td><code>nullptr</code></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.9rem;color:var(--text-muted)">*C has no default parameters; emulate with multiple named functions or macros (carefully).</p>
+
+  <h2>Additional knowledge (brief)</h2>
+
+  <p>
+    After you are fluent with C-style interfaces, modern C++ offers alternatives—not replacements for
+    understanding memory:
+  </p>
+  <ul>
+    <li><strong><code>std::optional&lt;T&gt;</code></strong> — return “maybe a value” instead of sentinel out-params.</li>
+    <li><strong><code>std::tuple</code> / structured bindings</strong> — multiple return values without output pointers.</li>
+    <li><strong><code>std::string_view</code></strong> — non-owning read-only string slice for parameters.</li>
+    <li><strong>Move semantics</strong> — efficient transfer of large objects (later, with classes).</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong class="kind">Study path</strong>
+    Next topics in this course: arrays and how array parameters decay to pointers, then strings and full pointer depth.
+  </div>
+
+  <h2>Chapter summary</h2>
+
+  <ul>
+    <li>Functions separate interface (declaration) from implementation (definition); calls supply arguments.</li>
+    <li>Pass-by-value copies; pass-by-address (pointers) enables mutation and multiple outputs in C.</li>
+    <li>C++ references are aliases—learn after pointers; they are not available in C.</li>
+    <li>Return one value directly; use out-parameters or structs for richer results.</li>
+    <li>Draw stack diagrams until parameter passing feels automatic.</li>
+  </ul>
+
+  <script src="assets/js/curriculum.js"></script>
+  <script src="assets/js/notes.js"></script>
+</body>
+</html>

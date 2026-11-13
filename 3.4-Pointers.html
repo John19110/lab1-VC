@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pointers — Complete Guide (C/C++)</title>
+<link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+</head>
+<body class="notes-app">
+
+<h1>Pointers — Complete Guide (C/C++)</h1>
+<p>
+  Pointers are variables that store <strong>memory addresses</strong>. They are the bridge between high-level
+  data and the machine’s linear address space. This guide covers declaration through advanced patterns,
+  with memory diagrams (addresses are <em>illustrative</em> hex, not from a live debugger), step tracers,
+  quizzes, and C vs C++ differences.
+</p>
+
+<div class="callout definition">
+  <strong class="kind">Definition</strong>
+  A <strong>pointer</strong> holds the address of another object (or function). Dereferencing (<code>*p</code>)
+  reads or writes the object at that address. The address-of operator (<code>&amp;x</code>) yields the address
+  of <code>x</code>.
+</div>
+
+<div class="callout tip">
+  <strong class="kind">Why pointers matter</strong>
+  Efficient arrays and strings, dynamic memory, linked structures, hardware/driver interfaces, and
+  pass-by-address in C. In C++, pointers underpin references, iterators, and low-level systems work—while
+  <code>std::vector</code> and smart pointers reduce raw pointer risk in application code.
+</div>
+
+<h2>1. Fundamentals: What and Why</h2>
+
+<h3>1.1 Memory model recap</h3>
+<p>
+  Each byte in RAM has an address. Variables live in regions such as <strong>stack</strong> (automatic locals),
+  <strong>heap</strong> (<code>malloc</code> / <code>new</code>), and <strong>static</strong> storage.
+  A pointer variable’s <em>value</em> is an address; its <em>type</em> tells the compiler what lies at that address.
+</p>
+
+<div class="mem-diagram">
+  <p class="caption">Illustrative layout: integer <code>x</code> and pointer <code>p</code> pointing at <code>x</code>.</p>
+  <div class="mem-row">
+    <div class="mem-box stack">
+      <div class="label">x : int</div>
+      <div class="addr">0x7FFE0010</div>
+      <div class="val">42</div>
+    </div>
+    <span class="mem-arrow">←──</span>
+    <div class="mem-box stack">
+      <div class="label">p : int*</div>
+      <div class="addr">0x7FFE0008</div>
+      <div class="val">0x7FFE0010</div>
+    </div>
+  </div>
+</div>
+
+<h3>1.2 Pointer size</h3>
+<p>
+  On typical 64-bit desktops, <code>sizeof(int*) == 8</code> regardless of what <code>int</code> points to.
+  On 32-bit, pointers are often 4 bytes. Never assume addresses fit in <code>int</code>—use <code>uintptr_t</code>
+  if you must store an address as an integer (rare, platform-specific).
+</p>
+
+<details class="extra">
+  <summary>C vs C++: references vs pointers</summary>
+  <div class="extra-body">
+    <p>
+      C++ adds <strong>references</strong> (<code>int&amp; r = x;</code>): aliases that must be bound at initialization,
+      cannot be reassigned to refer elsewhere, and have no “address-of reference” confusion in normal use.
+      Pointers can be null, reassigned, and participate in pointer arithmetic; references cannot.
+    </p>
+    <pre><code>int x = 10;
+int* p = &amp;x;   // C and C++
+int&amp; r = x;    // C++ only
+*r = 20;        // x becomes 20
+r = 30;         // x becomes 30</code></pre>
+  </div>
+</details>
+
+<h2>2. Declaration, Initialization, <code>&amp;</code> and <code>*</code></h2>
+
+<h3>2.1 Syntax</h3>
+<pre><code>int x = 42;
+int* p;          // declaration: p will hold address of int
+p = &amp;x;          // p stores address of x
+int y = *p;      // dereference: read value at address in p → 42
+*p = 99;         // write through p: x becomes 99</code></pre>
+
+<div class="callout warning">
+  <strong class="kind">Uninitialized pointers</strong>
+  <code>int* p;</code> without assignment leaves <code>p</code> with an <strong>indeterminate</strong> value (C) or
+  undefined garbage (practical effect). Dereferencing is undefined behavior. Always initialize:
+  <code>int* p = nullptr;</code> (C++11+) or <code>NULL</code>/<code>0</code> in C, or <code>p = &amp;x</code> immediately.
+</div>
+
+<h3>2.2 Step trace: first assignment and dereference</h3>
+<div class="tracer">
+  <div class="tracer-step">
+    <p><strong>Line:</strong> <code>int x = 42;</code></p>
+    <div class="mem-diagram">
+      <div class="mem-row">
+        <div class="mem-box stack">
+          <div class="label">x</div>
+          <div class="addr">0x7FFE0010</div>
+          <div class="val">42</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Line:</strong> <code>int* p = &amp;x;</code></p>
+    <div class="mem-diagram">
+      <div class="mem-row">
+        <div class="mem-box stack">
+          <div class="label">x</div>
+          <div class="addr">0x7FFE0010</div>
+          <div class="val">42</div>
+        </div>
+        <span class="mem-arrow">←──</span>
+        <div class="mem-box stack">
+          <div class="label">p</div>
+          <div class="addr">0x7FFE0008</div>
+          <div class="val">0x7FFE0010</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Line:</strong> <code>*p = 99;</code> — CPU writes 99 to address held in <code>p</code>.</p>
+    <div class="mem-diagram">
+      <div class="mem-row">
+        <div class="mem-box stack">
+          <div class="label">x</div>
+          <div class="addr">0x7FFE0010</div>
+          <div class="val">99</div>
+        </div>
+        <span class="mem-arrow">←──</span>
+        <div class="mem-box stack">
+          <div class="label">p</div>
+          <div class="addr">0x7FFE0008</div>
+          <div class="val">0x7FFE0010</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>2.3 Declaration style</h3>
+<p>
+  <code>int* p, q;</code> declares <strong>one</strong> pointer and <strong>one</strong> int (C/C++ grammar).
+  Prefer <code>int *p, *q;</code> or one declaration per line.
+</p>
+
+<div class="quiz" data-type="mcq" data-answer="b"
+  data-explanation="Only p is a pointer; q is an int. The * binds to the declarator name, not the type alone."
+  data-hint="Read int* p, q; as: int* p; int q;">
+  <p class="quiz-q">After <code>int* p, q;</code>, which is true?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="q-decl" value="a" /> Both p and q are pointers to int.</label>
+    <label class="option"><input type="radio" name="q-decl" value="b" /> p is int*; q is int.</label>
+    <label class="option"><input type="radio" name="q-decl" value="c" /> Both are ints.</label>
+    <label class="option"><input type="radio" name="q-decl" value="d" /> q is int* because * applies to the whole line.</label>
+  </div>
+</div>
+
+<h2>3. Pointer Arithmetic and Arrays</h2>
+
+<h3>3.1 Scaling rule</h3>
+<p>
+  For type <code>T*</code>, <code>p + 1</code> advances by <code>sizeof(T)</code> bytes, not one byte.
+  Subtraction of two pointers to the same array yields element count (as <code>ptrdiff_t</code>).
+</p>
+<pre><code>int arr[4] = {10, 20, 30, 40};
+int* p = arr;        // same as &amp;arr[0]
+int* q = p + 2;      // points at arr[2], address p + 2*sizeof(int)
+int diff = q - p;    // 2 (elements), not byte difference</code></pre>
+
+<div class="mem-diagram">
+  <p class="caption">Array in memory (illustrative base 0x1000). Each int is 4 bytes.</p>
+  <div class="mem-row">
+    <div class="mem-box stack"><div class="label">arr[0]</div><div class="addr">0x1000</div><div class="val">10</div></div>
+    <div class="mem-box stack"><div class="label">arr[1]</div><div class="addr">0x1004</div><div class="val">20</div></div>
+    <div class="mem-box stack"><div class="label">arr[2]</div><div class="addr">0x1008</div><div class="val">30</div></div>
+    <div class="mem-box stack"><div class="label">arr[3]</div><div class="addr">0x100C</div><div class="val">40</div></div>
+  </div>
+  <p style="margin-top:10px;font-family:var(--font-sans);font-size:0.85rem;color:var(--text-muted);">
+    If <code>p = &amp;arr[0]</code>, then <code>p+1 → 0x1004</code>, <code>p+2 → 0x1008</code>.
+  </p>
+</div>
+
+<h3>3.2 Valid vs invalid arithmetic</h3>
+<ul>
+  <li>Valid: pointers within the same array object (or one past the last element for comparison, not dereference).</li>
+  <li>Invalid: <code>p + 5</code> then dereference if array length is 4; arithmetic across unrelated objects.</li>
+</ul>
+
+<div class="callout danger">
+  <strong class="kind">One-past-end</strong>
+  In C/C++, a pointer to the element <em>after</em> the last element may be formed for loops (<code>arr + n</code>)
+  but must not be dereferenced. Dereferencing it is undefined behavior.
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="c"
+  data-explanation="Pointer subtraction is in elements of the pointed-to type when both point into the same array."
+  data-hint="Think element index difference, not raw bytes.">
+  <p class="quiz-q">Given <code>double a[5]</code> and <code>double* end = a + 5</code>, <code>end - a</code> equals?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="q-arith" value="a" /> 5 * sizeof(double) bytes as an integer.</label>
+    <label class="option"><input type="radio" name="q-arith" value="b" /> Undefined.</label>
+    <label class="option"><input type="radio" name="q-arith" value="c" /> 5.</label>
+    <label class="option"><input type="radio" name="q-arith" value="d" /> 40.</label>
+  </div>
+</div>
+
+<h2>4. Pointers and Arrays</h2>
+
+<h3>4.1 Decay</h3>
+<p>
+  In most expressions, an array name <strong>decays</strong> to a pointer to its first element.
+  Exception: <code>sizeof(arr)</code>, unary <code>&amp;arr</code>, and string literal initialization contexts.
+</p>
+<pre><code>int arr[3] = {1,2,3};
+int* p = arr;           // OK
+// arr = p;             // ERROR: arr is not assignable
+arr[1] == *(arr + 1);   // true</code></pre>
+
+<h3>4.2 <code>arr[i]</code> and <code>i[arr]</code></h3>
+<p>
+  Because <code>a[b] == *(a + b)</code>, the expression <code>i[arr]</code> is legal but unreadable—avoid it in real code.
+</p>
+
+<details class="extra">
+  <summary>Why <code>&amp;arr</code> is different from <code>arr</code></summary>
+  <div class="extra-body">
+    <p>
+      <code>&amp;arr</code> has type <code>int (*)[3]</code> (pointer to array of 3 ints). Its value equals the address
+      of the whole array object, which numerically often matches <code>&amp;arr[0]</code> but the types differ.
+      Pointer arithmetic on <code>int (*)[3]</code> steps by whole arrays.
+    </p>
+  </div>
+</details>
+
+<h2>5. Pointers and Functions</h2>
+
+<h3>5.1 Pass by address</h3>
+<pre><code>void swap(int* a, int* b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+// caller:
+int x = 1, y = 2;
+swap(&amp;x, &amp;y);</code></pre>
+<p>
+  C has no pass-by-reference; C++ can use references <code>void swap(int&amp; a, int&amp; b)</code> for the same effect
+  without explicit <code>&amp;</code> at the call site.
+</p>
+
+<h3>5.2 Pass arrays via pointers</h3>
+<p>
+  Array parameters decay to pointers; length is <em>not</em> carried automatically.
+</p>
+<pre><code>void print3(const int* a, int n) {
+    for (int i = 0; i &lt; n; ++i)
+        printf("%d ", a[i]);
+}
+// Equivalent declarations:
+void f(int arr[]);   // arr is int*
+void f(int* arr);</code></pre>
+
+<div class="callout warning">
+  <strong class="kind">Size in parameters</strong>
+  <code>void g(int a[100])</code> still means <code>int*</code>—the compiler ignores the bound. Always pass
+  <code>size</code> or use a struct / C++ container.
+</div>
+
+<h3>5.3 Returning pointers</h3>
+<p>
+  Never return a pointer to a local automatic variable (dangling). Return heap memory, static storage,
+  or data owned by the caller.
+</p>
+<pre><code>int* bad() {
+    int x = 5;
+    return &amp;x;   // dangling after return
+}</code></pre>
+
+<div class="tracer">
+  <div class="tracer-step">
+    <p><strong>Inside <code>bad()</code>:</strong> <code>x</code> on stack at 0x7FFE0020, value 5. Return address copied to caller.</p>
+    <div class="mem-row">
+      <div class="mem-box stack"><div class="label">x (local)</div><div class="addr">0x7FFE0020</div><div class="val">5</div></div>
+    </div>
+  </div>
+  <div class="tracer-step">
+    <p><strong>After return:</strong> stack frame popped; 0x7FFE0020 may be reused. Caller’s pointer is dangling.</p>
+    <div class="callout danger" style="margin:0"><strong class="kind">UB</strong> Any dereference is undefined behavior.</div>
+  </div>
+</div>
+
+<h2>6. <code>const</code> and Pointers — Read Carefully</h2>
+
+<p>
+  Read declarations <strong>right-to-left</strong> (or use the “spiral rule”). Three common forms:
+</p>
+
+<table>
+  <thead>
+    <tr><th>Declaration</th><th>Meaning</th><th>Can change pointer?</th><th>Can change pointee?</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>const int* p</code><br /><code>int const* p</code></td>
+      <td>Pointer to const int</td>
+      <td>Yes (<code>p = &amp;other</code>)</td>
+      <td>No (<code>*p = 3</code> illegal)</td>
+    </tr>
+    <tr>
+      <td><code>int* const p</code></td>
+      <td>Const pointer to int</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><code>const int* const p</code></td>
+      <td>Const pointer to const int</td>
+      <td>No</td>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>int a = 1, b = 2;
+const int* pc = &amp;a;
+pc = &amp;b;       // OK
+// *pc = 3;   // error
+
+int* const cp = &amp;a;
+*cp = 3;       // OK
+// cp = &amp;b;   // error
+
+const int* const cpc = &amp;a;
+// cpc = &amp;b; *cpc = 3;  // both errors</code></pre>
+
+<div class="callout tip">
+  <strong class="kind">Mnemonic</strong>
+  <code>const</code> on the <em>left</em> of <code>*</code> (or both sides) usually qualifies the pointee;
+  <code>const</code> on the <em>right</em> of <code>*</code> qualifies the pointer variable itself.
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="a"
+  data-explanation="int* const p: p is const; the int at *p can be modified."
+  data-hint="const is immediately after * — binds to p.">
+  <p class="quiz-q">Which assignment is legal for <code>int x=1,y=2; int* const p = &amp;x;</code>?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="q-const" value="a" /> <code>*p = 5;</code></label>
+    <label class="option"><input type="radio" name="q-const" value="b" /> <code>p = &amp;y;</code></label>
+    <label class="option"><input type="radio" name="q-const" value="c" /> Both a and b.</label>
+    <label class="option"><input type="radio" name="q-const" value="d" /> Neither.</label>
+  </div>
+</div>
+
+<h3>6.1 const with function parameters</h3>
+<pre><code>void read_only(const int* data, size_t n);
+void fill(int* out, size_t n);</code></pre>
+<p>
+  <code>const int*</code> promises not to modify elements—helps callers and enables passing string literals in C++.
+</p>
+
+<h2>7. Pointer to Array, Array of Pointers, Pointer to Pointer</h2>
+
+<h3>7.1 Pointer to array</h3>
+<pre><code>int row[3] = {1, 2, 3};
+int (*parr)[3] = &amp;row;   // pointer to array of 3 ints
+(*parr)[1] = 20;          // row[1] = 20
+// parr[0][1] same thing</code></pre>
+
+<div class="mem-diagram">
+  <p class="caption"><code>parr</code> points at the entire array object <code>row</code>.</p>
+  <div class="mem-row">
+    <div class="mem-box stack">
+      <div class="label">parr</div>
+      <div class="addr">0xA008</div>
+      <div class="val">0xA010</div>
+    </div>
+    <span class="mem-arrow">→</span>
+    <div class="mem-box stack">
+      <div class="label">row[3]</div>
+      <div class="addr">0xA010</div>
+      <div class="val">[1|2|3]</div>
+    </div>
+  </div>
+</div>
+
+<h3>7.2 Array of pointers</h3>
+<pre><code>const char* names[] = {"Ada", "Bob", "Cue"};
+// names[i] is const char* — often points to string literal storage</code></pre>
+
+<div class="mem-diagram">
+  <p class="caption">Array of pointers (illustrative). String data often in read-only segment.</p>
+  <div class="mem-row">
+    <div class="mem-box stack"><div class="label">names[0]</div><div class="addr">0xB000</div><div class="val">0x400100</div></div>
+    <div class="mem-box stack"><div class="label">names[1]</div><div class="addr">0xB008</div><div class="val">0x400104</div></div>
+    <div class="mem-box stack"><div class="label">names[2]</div><div class="addr">0xB010</div><div class="val">0x400108</div></div>
+  </div>
+  <div class="mem-row">
+    <span class="mem-arrow">↓ literals</span>
+    <div class="mem-box heap"><div class="label">.rodata</div><div class="addr">0x400100</div><div class="val">'A''d''a''\0'</div></div>
+  </div>
+</div>
+
+<h3>7.3 Pointer to pointer (double indirection)</h3>
+<pre><code>int x = 10;
+int* px = &amp;x;
+int** ppx = &amp;px;
+**ppx = 20;   // x = 20</code></pre>
+
+<div class="mem-diagram">
+  <p class="caption">Chain of addresses (illustrative).</p>
+  <div class="mem-row">
+    <div class="mem-box stack"><div class="label">ppx</div><div class="addr">0xC000</div><div class="val">0xC008</div></div>
+    <span class="mem-arrow">→</span>
+    <div class="mem-box stack"><div class="label">px</div><div class="addr">0xC008</div><div class="val">0xC020</div></div>
+    <span class="mem-arrow">→</span>
+    <div class="mem-box stack"><div class="label">x</div><div class="addr">0xC020</div><div class="val">10</div></div>
+  </div>
+</div>
+
+<p>
+  Common uses: 2D dynamic arrays (<code>int** grid</code>), modifying a caller’s pointer in C (<code>void alloc(int** out)</code>),
+  and <code>char* argv[]</code> / <code>int main(int argc, char** argv)</code>.
+</p>
+
+<details class="extra">
+  <summary>Dynamic 2D array via pointer-to-pointer</summary>
+  <div class="extra-body">
+    <pre><code>int** m = malloc(rows * sizeof(int*));
+for (int i = 0; i &lt; rows; ++i)
+    m[i] = malloc(cols * sizeof(int));
+// free each m[i], then m</code></pre>
+    <p>
+      Alternative: one contiguous block + row pointer table (<code>int* base</code> + <code>int** index</code>)
+      for better cache locality. Covered further in dynamic 2D array notes.
+    </p>
+  </div>
+</details>
+
+<h2>8. Dangling, Wild, and Void Pointers</h2>
+
+<h3>8.1 Dangling pointer</h3>
+<p>Points to storage that is no longer valid: returned local address, freed heap, expired temporary.</p>
+<pre><code>int* p = malloc(sizeof(int));
+free(p);
+// *p = 1;     // use-after-free (UB)
+p = NULL;       // good practice after free (C idiom)</code></pre>
+
+<h3>8.2 Wild pointer</h3>
+<p>Uninitialized pointer holding garbage address; dereferencing may crash or corrupt data.</p>
+
+<h3>8.3 Null pointer</h3>
+<p>
+  <code>nullptr</code> (C++) or <code>NULL</code> / null pointer constant (C). Dereferencing is UB;
+  always check before use: <code>if (p) { ... }</code>.
+</p>
+
+<h3>8.4 Void pointer <code>void*</code></h3>
+<p>
+  Generic address without type; <strong>cannot</strong> dereference without casting. Size/pointer arithmetic
+  not defined until cast to a complete object type.
+</p>
+<pre><code>void* vp = malloc(64);
+int* ip = (int*)vp;   // C cast
+// int* ip = static_cast&lt;int*&gt;(vp);  // C++
+free(vp);</code></pre>
+
+<div class="callout definition">
+  <strong class="kind">C++ note</strong>
+  <code>malloc</code>/<code>free</code> are from C; C++ prefers <code>new</code>/<code>delete</code> or smart pointers.
+  <code>void*</code> from <code>malloc</code> must be cast in C++ (implicit conversion to typed pointer is not allowed).
+</div>
+
+<div class="quiz" data-type="tf" data-answer="false"
+  data-explanation="You cannot dereference void* or do pointer arithmetic on it without casting to a typed pointer."
+  data-hint="void* is an incomplete type for dereferencing.">
+  <p class="quiz-q">True or false: <code>void* p;</code> can use <code>(*p)++</code> directly in ISO C.</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="q-void" value="true" /> True</label>
+    <label class="option"><input type="radio" name="q-void" value="false" /> False</label>
+  </div>
+</div>
+
+<h2>9. C vs C++ — Strings, Literals, and Safety</h2>
+
+<table>
+  <thead>
+    <tr><th>Topic</th><th>C</th><th>C++</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>String literal type</td>
+      <td><code>char[]</code> in many contexts; historically writable in some old compilers</td>
+      <td><code>const char[N]</code> — modifying literal is UB</td>
+    </tr>
+    <tr>
+      <td>Correct pointer</td>
+      <td><code>const char* s = "hi";</code> (C99+ good practice)</td>
+      <td><code>const char* s = "hi";</code> required for const-correctness</td>
+    </tr>
+    <tr>
+      <td>Null</td>
+      <td><code>NULL</code>, <code>0</code></td>
+      <td><code>nullptr</code> (type-safe)</td>
+    </tr>
+    <tr>
+      <td>Memory</td>
+      <td><code>malloc</code>/<code>free</code></td>
+      <td><code>new</code>/<code>delete</code>, RAII, <code>std::unique_ptr</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>// C++: illegal to assign through non-const pointer to literal storage
+char* bad = "text";           // deprecated/error in modern C++
+const char* good = "text";    // OK</code></pre>
+
+<h2>10. Common Mistakes</h2>
+
+<ul>
+  <li><strong>Dangling return / iterator invalidation</strong> — pointer outlives object.</li>
+  <li><strong>Buffer overrun</strong> — <code>p++</code> past array end then <code>*p</code>.</li>
+  <li><strong>Double free / leak</strong> — two pointers alias same heap block, freed twice.</li>
+  <li><strong>Confusing <code>sizeof(pointer)</code> with <code>sizeof(array)</code></strong> in function scope.</li>
+  <li><strong>Comparing unrelated pointers</strong> with <code>&lt;</code> unless same array.</li>
+  <li><strong>Casting away const</strong> then writing to read-only memory.</li>
+  <li><strong>Using <code>%p</code> wrong type</strong> — pass <code>void*</code> for printf in C.</li>
+</ul>
+
+<div class="callout warning">
+  <strong class="kind">sizeof trap</strong>
+  Inside <code>void f(int a[100])</code>, <code>sizeof(a)</code> is pointer size (8 on 64-bit), not 400.
+</div>
+
+<h2>11. Interview-Style Questions</h2>
+
+<ol>
+  <li>What is the output / UB of <code>char* s = "abc"; s[0] = 'x';</code> in C++? (UB — literal is const.)</li>
+  <li>Difference between <code>int* p[10]</code> and <code>int (*p)[10]</code>? (Array of 10 int* vs pointer to array of 10 ints.)</li>
+  <li>Why does <code>void swap(int a, int b)</code> fail to swap caller variables? (pass by value / copy.)</li>
+  <li>Can you subtract <code>&amp;arr[0] - &amp;arr[1]</code>? (Only if same array; result -1 in elements.)</li>
+  <li>What does <code>*(p + i)</code> mean for stack vs heap? (Same syntax; different storage duration.)</li>
+</ol>
+
+<details class="extra">
+  <summary>Sample answer: <code>int* p[5]</code> vs <code>int (*p)[5]</code></summary>
+  <div class="extra-body">
+    <p>
+      <code>int* p[5]</code> — five pointers to int (array of pointers).<br />
+      <code>int (*p)[5]</code> — one pointer to an array of five ints (pointer to array).
+      Mixing them in declarations is a classic exam trap.
+    </p>
+  </div>
+</details>
+
+<div class="quiz" data-type="text" data-answer="undefined behavior"
+  data-explanation="In C++, string literals have const char[] type; modifying through non-const char* is undefined behavior."
+  data-hint="Two words often abbreviated UB.">
+  <p class="quiz-q">In modern C++, modifying a string literal through a non-const <code>char*</code> is called what? (two words, lowercase)</p>
+  <input type="text" name="q-ub" placeholder="your answer" style="width:100%;max-width:320px;padding:8px;border:1px solid var(--border);border-radius:8px;" />
+</div>
+
+<h2>12. Implementation Challenges</h2>
+
+<p>Practice without standard library helpers where noted.</p>
+
+<h3>Challenge A — Reverse in place</h3>
+<pre><code>void reverse(int* first, int* last); // last points one past last element</code></pre>
+<p>Use two pointers walking inward; typical O(n) time, O(1) space.</p>
+
+<h3>Challenge B — <code>str_len</code> via pointer walk</h3>
+<pre><code>size_t str_len(const char* s) {
+    const char* p = s;
+    while (*p) ++p;
+    return (size_t)(p - s);
+}</code></pre>
+
+<h3>Challenge C — Find pair sum in sorted array</h3>
+<p>Two pointers <code>lo</code> at start, <code>hi</code> at end; move based on comparison with target.</p>
+
+<h3>Challenge D — Zero a row via pointer arithmetic</h3>
+<pre><code>void zero_row(int* row, int cols) {
+    for (int i = 0; i &lt; cols; ++i)
+        row[i] = 0;  // or *(row + i) = 0;
+}</code></pre>
+
+<div class="tracer">
+  <div class="tracer-step">
+    <p><strong>Challenge A — start:</strong> <code>first → arr[0]</code>, <code>last → &amp;arr[4]</code> (one past end for [0..3]).</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Swap</strong> <code>*first</code> and <code>*(last-1)</code>; advance <code>first++</code>, <code>last--</code>.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Stop</strong> when <code>first &gt;= last</code>. Array reversed in place.</p>
+  </div>
+</div>
+
+<h2>13. Function Pointers (Brief)</h2>
+<pre><code>int add(int a, int b) { return a + b; }
+int (*op)(int, int) = add;
+int z = op(2, 3);   // 5</code></pre>
+<p>
+  Callbacks in C APIs (e.g. <code>qsort</code> comparator). C++ often uses templates, lambdas, or <code>std::function</code>
+  instead of raw function pointers in application code.
+</p>
+
+<h2>14. Quick Reference Card</h2>
+
+<div class="mem-diagram">
+  <p class="caption">Operator cheat sheet</p>
+  <table>
+    <tr><td><code>&amp;x</code></td><td>Address of x</td></tr>
+    <tr><td><code>*p</code></td><td>Value at address p</td></tr>
+    <tr><td><code>p + n</code></td><td>n elements forward (typed)</td></tr>
+    <tr><td><code>p - q</code></td><td>Element distance (same array)</td></tr>
+    <tr><td><code>p[i]</code></td><td><code>*(p + i)</code></td></tr>
+    <tr><td><code>p == nullptr</code></td><td>Null test (C++)</td></tr>
+  </table>
+</div>
+
+<h2>15. Chapter Quizzes</h2>
+
+<div class="quiz" data-type="mcq" data-answer="d"
+  data-explanation="arr decays to int* in most expressions; only sizeof(arr) and &arr treat it as array."
+  data-hint="Which operators keep array type?">
+  <p class="quiz-q">Which expression does <strong>not</strong> treat <code>arr</code> as <code>int*</code> when <code>int arr[10];</code>?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="q-ch1" value="a" /> <code>arr + 1</code></label>
+    <label class="option"><input type="radio" name="q-ch1" value="b" /> <code>*arr</code></label>
+    <label class="option"><input type="radio" name="q-ch1" value="c" /> <code>int* p = arr;</code></label>
+    <label class="option"><input type="radio" name="q-ch1" value="d" /> <code>sizeof(arr)</code></label>
+  </div>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="b"
+  data-explanation="int (*p)[10] is a pointer to array of 10 ints."
+  data-hint="Parentheses bind * to p.">
+  <p class="quiz-q"><code>int (*p)[10];</code> declares p as —</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="q-ch2" value="a" /> Array of 10 pointers to int.</label>
+    <label class="option"><input type="radio" name="q-ch2" value="b" /> Pointer to array of 10 ints.</label>
+    <label class="option"><input type="radio" name="q-ch2" value="c" /> Array of 10 ints.</label>
+    <label class="option"><input type="radio" name="q-ch2" value="d" /> Pointer to int.</label>
+  </div>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="a"
+  data-explanation="Passing int* lets the callee write through the address; int by value is a copy."
+  data-hint="Need alias to caller's variable.">
+  <p class="quiz-q">To let a function modify an <code>int</code> in the caller, the parameter should be —</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="q-ch3" value="a" /> <code>int*</code></label>
+    <label class="option"><input type="radio" name="q-ch3" value="b" /> <code>int</code></label>
+    <label class="option"><input type="radio" name="q-ch3" value="c" /> <code>const int</code></label>
+    <label class="option"><input type="radio" name="q-ch3" value="d" /> <code>int**</code> always required</label>
+  </div>
+</div>
+
+<div class="callout success">
+  <strong class="kind">You’re ready when…</strong>
+  You can draw stack diagrams for <code>&amp;</code>/<code>*</code>, explain the three <code>const</code> pointer forms,
+  implement reverse-with-two-pointers, and spot dangling/wild pointer bugs in interview snippets.
+</div>
+
+<script src="assets/js/curriculum.js"></script>
+<script src="assets/js/notes.js"></script>
+</body>
+</html>

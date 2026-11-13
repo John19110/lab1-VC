@@ -1,15 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C/C++ Fundamentals — Course Index</title>
+  <link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
 </head>
-<body>
-    
-    <span>
-         Eng. John Polis
-         "Skill: bad skill"
-    </span>
+<body class="notes-app" data-page="dashboard">
+  <header class="notes-topbar">
+    <span class="brand">C/C++ Fundamentals — Eng Mina Notes</span>
+    <div class="spacer"></div>
+    <input class="search-box" id="courseSearch" type="search" placeholder="Search topics…" aria-label="Search topics" />
+    <button type="button" class="notes-btn" id="themeToggle">Dark</button>
+  </header>
+
+  <div class="dash" id="dashboard">
+    <section class="dash-hero">
+      <h1>Interactive Study Platform</h1>
+      <p>
+        Instructor notes from Eng Mina, upgraded for interactive study, plus mandatory additional
+        topics (functions, arrays, strings, pointers, memory, dynamic 2D arrays, structures).
+        Progress is saved in your browser.
+      </p>
+      <div class="dash-stats" id="dashStats"></div>
+    </section>
+
+    <div class="callout tip">
+      <strong class="kind">Recommended path</strong>
+      Foundations → Languages &amp; memory → C++ basics → Functions → Arrays → Strings → Pointers →
+      Dynamic memory → Dynamic 2D arrays → Structures → OOP encapsulation.
+    </div>
+
+    <div id="moduleList"></div>
+
+    <section class="module-card" style="margin-top:24px">
+      <header>
+        <h2>Coverage notes</h2>
+        <span class="badge both">meta</span>
+      </header>
+      <div style="padding:14px 16px;font-size:0.92rem;color:var(--text-muted)">
+        <ul>
+          <li><strong>Instructor files</strong> keep original explanations; the shared shell adds navigation, TOC, theme, progress, and copy-code.</li>
+          <li><strong>Additional files</strong> (<code>3.1</code>–<code>3.7</code>) are new deep-dive notes with quizzes, memory diagrams, and C vs C++ comparisons.</li>
+          <li><code>2.1-Notes2026-DataTypes and Variables (1).html</code> is a duplicate of <code>2.1-...Variables.html</code> and is excluded from navigation.</li>
+          <li>Call-by-value/address/reference and pointer basics also appear in the OOP Encapsulation notes; Phase 3–4 teach them first in full depth.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/curriculum.js"></script>
+  <script src="assets/js/notes.js"></script>
 </body>
 </html>

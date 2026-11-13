@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3.6 — Dynamic 2D Arrays</title>
+<link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+</head>
+<body class="notes-app">
+
+<h1>Dynamic 2D Arrays — Four Allocation Techniques</h1>
+<p>
+  A 2D array can be represented in memory as one contiguous block or as several scattered row blocks.
+  The technique you choose changes <strong>pointer types</strong>, <strong>syntax</strong>, <strong>cache behavior</strong>,
+  and how you pass data to functions. This page compares all four approaches with diagrams and complete programs.
+</p>
+
+<div class="callout tip">
+  <strong class="kind">Notation</strong>
+  Rows = <code>rows</code>, columns = <code>cols</code>, element type <code>T</code> (usually <code>int</code>).
+  Access pattern: <code>m[row][col]</code> or equivalent pointer arithmetic.
+</div>
+
+<h2>Quick comparison</h2>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Contiguous?</th>
+      <th>Cache-friendly row scan</th>
+      <th>Typical use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>One pointer (flat)</td><td>Yes</td><td>Excellent</td><td>Math, BLAS, image buffers</td></tr>
+    <tr><td>2</td><td>Pointer to array (<code>T (*)[cols]</code>)</td><td>Yes</td><td>Excellent</td><td>Fixed <code>cols</code> at compile time</td></tr>
+    <tr><td>3</td><td>Array of row pointers</td><td>No (rows scattered)</td><td>Good per row; rows may be far apart</td><td>Jagged rows, ragged arrays</td></tr>
+    <tr><td>4</td><td>Pointer to pointer (<code>T **</code>)</td><td>No</td><td>Same as #3</td><td>Most common in teaching / APIs</td></tr>
+  </tbody>
+</table>
+
+<h2>Technique 1 — One pointer (contiguous allocation)</h2>
+
+<h3>Declaration &amp; pointer type</h3>
+<p>Type: <code>T *</code> — one pointer to the first element of a flat array of length <code>rows * cols</code>.</p>
+
+<div class="mem-diagram">
+  <div class="caption">Logical 3×4 matrix stored row-major in one heap block</div>
+<pre style="margin:0;background:transparent;border:none;padding:0">
+m →  [ r0c0 | r0c1 | r0c2 | r0c3 | r1c0 | r1c1 | … | r2c3 ]
+      └──────── row 0 ────────┘ └── row 1 ──…
+Index:  m[row * cols + col]
+</pre>
+</div>
+
+<h3>Allocate, access, free</h3>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    size_t rows = 3, cols = 4;
+    int *m = (int *)malloc(rows * cols * sizeof(int));
+    if (!m) return 1;
+
+    for (size_t r = 0; r &lt; rows; ++r)
+        for (size_t c = 0; c &lt; cols; ++c)
+            m[r * cols + c] = (int)(r * 10 + c);
+
+    printf("m[2][1] = %d\n", m[2 * cols + 1]);
+
+    free(m);
+    return 0;
+}</code></pre>
+
+<h3>C++ helper macro / inline index</h3>
+<pre><code>// C++ — same idea
+size_t rows = 3, cols = 4;
+auto *m = new int[rows * cols]{};  // value-init
+auto at = [cols](int *base, size_t r, size_t c) { return base[r * cols + c]; };
+delete[] m;</code></pre>
+
+<h3>Pass to a function</h3>
+<pre><code>void fill(int *m, size_t rows, size_t cols) {
+    for (size_t r = 0; r &lt; rows; ++r)
+        for (size_t c = 0; c &lt; cols; ++c)
+            m[r * cols + c] = 0;
+}</code></pre>
+
+<h3>Pros / cons</h3>
+<ul>
+  <li><strong>Pros:</strong> Single <code>malloc</code>/<code>free</code>; best cache locality; easy to pass to C libraries expecting a flat buffer.</li>
+  <li><strong>Cons:</strong> No native <code>m[i][j]</code> without variable-length arrays or manual macro; must always pass <code>cols</code> for indexing.</li>
+</ul>
+
+<div class="quiz" data-type="mcq" data-answer="b"
+     data-explanation="Row-major layout stores row 0 entirely, then row 1, etc. Element (row,col) is at row*cols + col."
+     data-hint="Draw 3 rows of 4 ints in a single strip.">
+  <p class="quiz-q">Technique 1: index of element at row 2, column 1 when cols=5?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="d2d-q1" value="a" /> <code>2 + 1 * 5</code></label>
+    <label class="option"><input type="radio" name="d2d-q1" value="b" /> <code>2 * 5 + 1</code></label>
+    <label class="option"><input type="radio" name="d2d-q1" value="c" /> <code>2 * 5 * sizeof(int) + 1</code></label>
+    <label class="option"><input type="radio" name="d2d-q1" value="d" /> <code>m[2][1]</code> always works on <code>int *</code></label>
+  </div>
+</div>
+
+<h2>Technique 2 — Pointer to array (fixed column count)</h2>
+
+<h3>Declaration &amp; pointer type</h3>
+<p>
+  When <code>COLS</code> is known at compile time, type <code>T (*m)[COLS]</code> is a pointer to one row (array of <code>COLS</code> elements).
+  Allocate <code>rows</code> consecutive row objects: <code>malloc(rows * sizeof *m)</code> or <code>new T[rows][COLS]</code>.
+</p>
+
+<div class="mem-diagram">
+  <div class="caption"><code>int (*m)[4]</code> — rows are adjacent, each row is 4 ints</div>
+<pre style="margin:0;background:transparent;border:none;padding:0">
+m →  Row0: [ · · · · ][ Row1: · · · · ][ Row2: · · · · ]
+Access: m[row][col]   (col must be &lt; COLS at compile time for the type)
+</pre>
+</div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define COLS 4
+
+void print_mat(int (*m)[COLS], size_t rows) {
+    for (size_t r = 0; r &lt; rows; ++r) {
+        for (size_t c = 0; c &lt; COLS; ++c)
+            printf("%3d ", m[r][c]);
+        printf("\n");
+    }
+}
+
+int main(void) {
+    size_t rows = 3;
+    int (*m)[COLS] = (int (*)[COLS])malloc(rows * sizeof *m);
+    if (!m) return 1;
+
+    for (size_t r = 0; r &lt; rows; ++r)
+        for (size_t c = 0; c &lt; COLS; ++c)
+            m[r][c] = (int)(r * 10 + c);
+
+    print_mat(m, rows);
+    free(m);
+    return 0;
+}</code></pre>
+
+<h3>C++ stack &amp; heap</h3>
+<pre><code>constexpr int COLS = 4;
+int rows = 3;
+int (*m)[COLS] = new int[rows][COLS]{};
+m[1][2] = 42;
+delete[] m;</code></pre>
+
+<h3>Pros / cons</h3>
+<ul>
+  <li><strong>Pros:</strong> Natural <code>[row][col]</code> syntax; contiguous; good for fixed-width grids (e.g. 3×3 matrices).</li>
+  <li><strong>Cons:</strong> Column count must be compile-time constant for the pointer type; resizing columns changes the type.</li>
+</ul>
+
+<h2>Technique 3 — Array of pointers (per-row allocation)</h2>
+
+<h3>Declaration &amp; pointer type</h3>
+<p><code>T **m</code> or <code>T *m[]</code> — storage holds <code>rows</code> pointers, each pointing to a row of <code>cols</code> elements (often separate <code>malloc</code> per row).</p>
+
+<div class="mem-diagram">
+  <div class="caption">Rows may live in non-adjacent heap blocks</div>
+  <div class="mem-row">
+    <div class="mem-box stack">
+      <div class="label">m[0]</div>
+      <div class="val">→ row0</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">m[1]</div>
+      <div class="val">→ row1</div>
+    </div>
+    <div class="mem-box stack">
+      <div class="label">m[2]</div>
+      <div class="val">→ row2</div>
+    </div>
+  </div>
+  <p style="font-family:var(--font-sans);font-size:0.85rem;color:var(--text-muted)">Each row block: <code>cols</code> × <code>sizeof(T)</code> bytes — not guaranteed contiguous across rows.</p>
+</div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int **alloc_matrix(size_t rows, size_t cols) {
+    int **m = (int **)malloc(rows * sizeof *m);
+    if (!m) return NULL;
+    for (size_t r = 0; r &lt; rows; ++r) {
+        m[r] = (int *)malloc(cols * sizeof(int));
+        if (!m[r]) {
+            for (size_t k = 0; k &lt; r; ++k) free(m[k]);
+            free(m);
+            return NULL;
+        }
+    }
+    return m;
+}
+
+void free_matrix(int **m, size_t rows) {
+    if (!m) return;
+    for (size_t r = 0; r &lt; rows; ++r)
+        free(m[r]);
+    free(m);
+}
+
+void fill(int **m, size_t rows, size_t cols) {
+    for (size_t r = 0; r &lt; rows; ++r)
+        for (size_t c = 0; c &lt; cols; ++c)
+            m[r][c] = (int)(r * 100 + c);
+}
+
+int main(void) {
+    size_t rows = 3, cols = 5;
+    int **m = alloc_matrix(rows, cols);
+    if (!m) return 1;
+    fill(m, rows, cols);
+    printf("%d\n", m[2][3]);
+    free_matrix(m, rows);
+    return 0;
+}</code></pre>
+
+<h3>Pass to function</h3>
+<pre><code>void process(int **m, size_t rows, size_t cols);
+/* Must pass rows AND cols — type does not encode col count */</code></pre>
+
+<h3>Jagged rows (variable width per row)</h3>
+<pre><code>/* Each row can have different length — only technique 3/4 among dynamics */
+size_t len[] = {3, 5, 2};
+int **jagged = malloc(3 * sizeof *jagged);
+for (size_t r = 0; r &lt; 3; ++r)
+    jagged[r] = malloc(len[r] * sizeof(int));</code></pre>
+
+<h3>Pros / cons</h3>
+<ul>
+  <li><strong>Pros:</strong> Easy <code>m[r][c]</code>; runtime <code>cols</code>; supports jagged arrays.</li>
+  <li><strong>Cons:</strong> Many allocations; worse cache locality row-to-row; more failure paths when allocating.</li>
+</ul>
+
+<h2>Technique 4 — Pointer to pointer (<code>T **</code>)</h2>
+<p>
+  In practice this is the same <em>layout</em> as technique 3: a pointer object whose type is “pointer to pointer to T”.
+  The difference is emphasis in declarations and function signatures (<code>int **matrix</code> vs <code>int *rows[]</code>).
+</p>
+
+<div class="tracer" id="d2d-ptr-tracer">
+  <div class="tracer-step active">
+    <p><strong>Step 1:</strong> <code>int **m = malloc(rows * sizeof *m);</code> — one block holding <code>rows</code> pointer-sized slots.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 2:</strong> For each <code>r</code>, <code>m[r] = malloc(cols * sizeof(int));</code> — row storage.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 3:</strong> <code>m[r][c]</code> compiles as <code>(*(*(m + r) + c))</code> — two indirections.</p>
+  </div>
+  <div class="tracer-step">
+    <p><strong>Step 4:</strong> Free each <code>m[r]</code>, then <code>free(m)</code>. Order matters: children before parent.</p>
+  </div>
+</div>
+
+<h3>Complete C example with partial failure cleanup</h3>
+<pre><code>#include &lt;stdlib.h&gt;
+
+typedef struct {
+    int **data;
+    size_t rows, cols;
+} Matrix;
+
+static Matrix matrix_create(size_t rows, size_t cols) {
+    Matrix M = { NULL, rows, cols };
+    M.data = (int **)calloc(rows, sizeof *M.data);
+    if (!M.data) return M;
+    for (size_t r = 0; r &lt; rows; ++r) {
+        M.data[r] = (int *)calloc(cols, sizeof *M.data[r]);
+        if (!M.data[r]) {
+            matrix_destroy(&amp;M);
+            return (Matrix){0};
+        }
+    }
+    return M;
+}
+
+static void matrix_destroy(Matrix *M) {
+    if (!M || !M-&gt;data) return;
+    for (size_t r = 0; r &lt; M-&gt;rows; ++r)
+        free(M-&gt;data[r]);
+    free(M-&gt;data);
+    M-&gt;data = NULL;
+    M-&gt;rows = M-&gt;cols = 0;
+}</code></pre>
+
+<h3>C++ with <code>new[]</code> per row</h3>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    const size_t rows = 2, cols = 3;
+    int **m = new int*[rows];
+    for (size_t r = 0; r &lt; rows; ++r)
+        m[r] = new int[cols];
+
+    m[1][2] = 99;
+
+    for (size_t r = 0; r &lt; rows; ++r)
+        delete[] m[r];
+    delete[] m;
+    return 0;
+}</code></pre>
+
+<h3>Pros / cons</h3>
+<ul>
+  <li><strong>Pros:</strong> Familiar syntax; standard in many textbooks; jagged rows possible.</li>
+  <li><strong>Cons:</strong> Double indirection; non-contiguous; easy to forget one row in <code>free</code> loop.</li>
+</ul>
+
+<h2>Hybrid: contiguous block + row pointer table</h2>
+<p>Best of both worlds: one data block, but <code>m[i][j]</code> syntax via row pointers into the block.</p>
+
+<pre><code>int **alloc_contiguous(size_t rows, size_t cols) {
+    int **m = (int **)malloc(rows * sizeof *m);
+    int *data = (int *)malloc(rows * cols * sizeof *data);
+    if (!m || !data) { free(m); free(data); return NULL; }
+    for (size_t r = 0; r &lt; rows; ++r)
+        m[r] = data + r * cols;
+    /* store data pointer separately for one free(data) */
+    return m; /* — production code keeps data in a struct */
+}
+
+/* Free: free(data); free(m); — not per-row */</code></pre>
+
+<details class="extra">
+  <summary>Extra: <code>std::vector&lt;std::vector&lt;T&gt;&gt;</code> vs <code>vector&lt;T&gt;</code> flat</summary>
+  <div class="extra-body">
+    <p>
+      Nested vectors behave like technique 3/4 (separate row allocations). For performance-critical code prefer
+      <code>std::vector&lt;T&gt;</code> with size <code>rows*cols</code> or a small Matrix class with contiguous storage.
+    </p>
+  </div>
+</details>
+
+<h2>Choosing a technique</h2>
+
+<div class="callout definition">
+  <strong class="kind">Decision guide</strong>
+  <ul>
+    <li>Need maximum speed / SIMD / single <code>free</code>? → <strong>Technique 1</strong> (or hybrid row-pointer + one block).</li>
+    <li>Fixed small column width (e.g. 3×3 rotation matrices)? → <strong>Technique 2</strong>.</li>
+    <li>Ragged rows or simple teaching / small programs? → <strong>Technique 3 / 4</strong>.</li>
+  </ul>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="a"
+     data-explanation="Technique 1 stores all elements in one contiguous region, so scanning a row hits sequential addresses — ideal for cache lines."
+     data-hint="Contiguous = one slab of memory.">
+  <p class="quiz-q">Which technique usually gives the best cache locality when scanning an entire row?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="d2d-q2" value="a" /> One pointer (flat contiguous)</label>
+    <label class="option"><input type="radio" name="d2d-q2" value="b" /> Separate malloc per row only</label>
+    <label class="option"><input type="radio" name="d2d-q2" value="c" /> Either always identical</label>
+    <label class="option"><input type="radio" name="d2d-q2" value="d" /> Pointer to array with COLS=100 only</label>
+  </div>
+</div>
+
+<div class="quiz" data-type="mcq" data-answer="c"
+     data-explanation="With int **m, each m[r] may be allocated separately, so row lengths can differ — jagged arrays."
+     data-hint="Think ragged/jagged.">
+  <p class="quiz-q">Which layout naturally supports rows of different lengths?</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="d2d-q3" value="a" /> <code>int *flat</code> with fixed cols only</label>
+    <label class="option"><input type="radio" name="d2d-q3" value="b" /> <code>int m[3][4]</code> on stack</label>
+    <label class="option"><input type="radio" name="d2d-q3" value="c" /> <code>int **</code> with per-row malloc</label>
+    <label class="option"><input type="radio" name="d2d-q3" value="d" /> <code>int (*m)[4]</code> with rows=3</label>
+  </div>
+</div>
+
+<div class="quiz" data-type="tf" data-answer="false"
+     data-explanation="int (*m)[COLS] is contiguous. int ** with one malloc per row is generally NOT one contiguous data region."
+     data-hint="Count how many malloc calls for data.">
+  <p class="quiz-q">True or false: <code>int **</code> with one separate <code>malloc</code> per row always stores all matrix data in one contiguous chunk.</p>
+  <div class="options">
+    <label class="option"><input type="radio" name="d2d-q4" value="true" /> True</label>
+    <label class="option"><input type="radio" name="d2d-q4" value="false" /> False</label>
+  </div>
+</div>
+
+<h2>Exercises</h2>
+<ol>
+  <li>Implement all four techniques for 4×4; print address of <code>[1][1]</code> and show stride between <code>[0][3]</code> and <code>[1][0]</code> for each.</li>
+  <li>Write <code>transpose</code> for technique 1 (flat) and technique 4 (<code>int **</code>).</li>
+  <li>Build the hybrid contiguous + row-pointer allocator; free in exactly two calls.</li>
+  <li>Measure time to sum all elements (optional): contiguous vs per-row — document cache effect in one paragraph.</li>
+</ol>
+
+<div class="callout warning">
+  <strong class="kind">Ownership</strong>
+  Document who allocates and who frees. Partial-allocation failure must unwind already-allocated rows before returning failure.
+</div>
+
+<script src="assets/js/curriculum.js"></script>
+<script src="assets/js/notes.js"></script>
+</body>
+</html>
