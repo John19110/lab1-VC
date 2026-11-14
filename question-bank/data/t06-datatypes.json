@@ -1,0 +1,908 @@
+{
+  "topicId": "t06",
+  "topic": "Data Types & Variables",
+  "subject": "Both",
+  "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+  "questions": [
+    {
+      "id": "cpp-datatypes-001",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Data Types Overview",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "In C++/C, what does a variable's data type tell the compiler?",
+      "code": null,
+      "options": [
+        "Only how much memory to allocate",
+        "Only how to interpret the stored bits",
+        "Only what operations are legal on the variable",
+        "How much memory to allocate, how to interpret the bits, and what operations are legal"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Per the notes, a data type tells the compiler three things together: how much memory to allocate, how to interpret those bytes (integer, floating, character, etc.), and what operations are legal on the value.",
+      "optionExplanations": [
+        "Incomplete — memory size is only one of three things a data type conveys.",
+        "Incomplete — bit interpretation is only one of three things a data type conveys.",
+        "Incomplete — legal operations is only one of three things a data type conveys.",
+        "Correct — the notes explicitly list all three responsibilities of a data type."
+      ],
+      "relatedConcepts": ["data types", "memory allocation", "type semantics"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-002",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Basic Data Types",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "According to the notes' basic data types table, what is the typical size of an `int` on most modern systems?",
+      "code": null,
+      "options": ["2 bytes", "4 bytes", "8 bytes", "1 byte"],
+      "correctAnswer": 1,
+      "explanation": "The notes' table lists `int` as 4 bytes (typical), with a range of about -2,147,483,648 to 2,147,483,647.",
+      "optionExplanations": [
+        "2 bytes is the typical size of `short int`, not `int`.",
+        "Correct — 4 bytes is the typical size listed for `int`.",
+        "8 bytes is the typical size of `double` or `long long`, not `int`.",
+        "1 byte is the typical size of `char` or `bool`, not `int`."
+      ],
+      "relatedConcepts": ["int", "basic data types", "size"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-003",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Basic Data Types",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the typical size of a `double` per the notes' basic data types table?",
+      "code": null,
+      "options": ["4 bytes", "8 bytes", "2 bytes", "16 bytes"],
+      "correctAnswer": 1,
+      "explanation": "The notes list `double` as 8 bytes, offering double precision compared to `float`'s 4 bytes.",
+      "optionExplanations": [
+        "4 bytes is the typical size of `float`, not `double`.",
+        "Correct — the notes list `double` as 8 bytes.",
+        "2 bytes is too small for a double-precision floating type.",
+        "16 bytes is typical of `long double` on some platforms, not plain `double`."
+      ],
+      "relatedConcepts": ["double", "floating point", "size"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-004",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Basic Data Types",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the size of `char` per the notes?",
+      "code": null,
+      "options": ["1 byte", "2 bytes", "4 bytes", "8 bytes"],
+      "correctAnswer": 0,
+      "explanation": "The notes list `char` as 1 byte, used to store a single character (often mapped to an ASCII value).",
+      "optionExplanations": [
+        "Correct — `char` is 1 byte per the notes.",
+        "2 bytes is the size of `short int` or `wchar_t` on some platforms, not plain `char`.",
+        "4 bytes is the size of `int` or `float`, not `char`.",
+        "8 bytes is the size of `double` or `long long`, not `char`."
+      ],
+      "relatedConcepts": ["char", "basic data types", "size"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-005",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Basic Data Types",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: Whether a plain `char` is signed or unsigned by default is implementation-defined, as noted in the data types table ('signed or unsigned').",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes explicitly describe `char` as storing a single character and being 'signed or unsigned', meaning its default signedness depends on the compiler/platform.",
+      "optionExplanations": [
+        "Correct — the notes state char can be signed or unsigned depending on the implementation.",
+        "Incorrect — the notes do not claim a single fixed signedness for plain char."
+      ],
+      "relatedConcepts": ["char", "signedness", "implementation-defined behavior"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-006",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Variable Naming Rules",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which of the following is a VALID variable name according to the naming rules covered in the notes?",
+      "code": null,
+      "options": ["2count", "my-value", "_grade", "class"],
+      "correctAnswer": 2,
+      "explanation": "`_grade` starts with an underscore (allowed), contains only letters/underscore, and is not a keyword, so it is valid. The others violate the rules: starting with a digit, containing a hyphen, or being a reserved keyword.",
+      "optionExplanations": [
+        "Invalid — variable names must not start with a digit.",
+        "Invalid — the hyphen (-) is a special character not allowed in identifiers.",
+        "Correct — `_grade` follows all naming rules (letters/digits/underscore, no leading digit, not a keyword).",
+        "Invalid — `class` is a reserved C++ keyword and cannot be used as a variable name."
+      ],
+      "relatedConcepts": ["variable naming", "identifiers", "keywords"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-007",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Variable Naming Rules",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: A C/C++ variable name may start with a digit as long as it also contains at least one letter (e.g., `1value`).",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly state a variable name 'must NOT start with a digit', giving `int 1value;` as an invalid example and `int value1;` as valid.",
+      "optionExplanations": [
+        "Incorrect — the rule forbids a leading digit regardless of other characters present.",
+        "Correct — names must never start with a digit; `1value` is invalid, but `value1` is fine."
+      ],
+      "relatedConcepts": ["variable naming", "identifiers"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-008",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "Variable Declaration vs Definition",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the value of a local variable declared as `int z;` with no initializer, immediately after this line executes?",
+      "code": "int z;\nstd::cout << z;",
+      "options": ["0", "An indeterminate (garbage) value", "Always -1", "Compile error"],
+      "correctAnswer": 1,
+      "explanation": "The notes state plainly: 'a local int z; is uninitialized — reading it is undefined behavior' because the value is indeterminate, not guaranteed to be 0.",
+      "optionExplanations": [
+        "Incorrect — only explicit initialization (`= 0` or `{}`) or global/static scope guarantees zero.",
+        "Correct — a local variable without an initializer holds an indeterminate value; reading it is undefined behavior.",
+        "Incorrect — there is no guarantee of -1; the value is simply whatever bits were already in that memory.",
+        "Incorrect — the declaration itself compiles fine; the danger is reading the uninitialized value."
+      ],
+      "relatedConcepts": ["uninitialized variables", "undefined behavior", "declaration vs definition"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-009",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "Declaration Forms",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: In C++11 and later, writing `int v{};` value-initializes `v` to 0.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes mark `int v{};` with the comment '✅ C++11 value-init → 0', confirming brace-initialization with no value zero-initializes the variable.",
+      "optionExplanations": [
+        "Correct — brace-init with empty braces value-initializes to 0 for built-in numeric types.",
+        "Incorrect — this is exactly the documented behavior of C++11 brace-initialization."
+      ],
+      "relatedConcepts": ["brace initialization", "value initialization", "C++11"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-010",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "sizeof Operator",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which statement about the `sizeof` operator is correct, per the notes?",
+      "code": null,
+      "options": [
+        "sizeof evaluates its operand at runtime",
+        "sizeof is a function that must be linked from a library",
+        "sizeof is an operator, evaluated at compile time for types",
+        "sizeof always returns 4, regardless of the type"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes explicitly say: 'sizeof is an operator, not a function. It's evaluated at compile time for types.'",
+      "optionExplanations": [
+        "Incorrect — for types, sizeof is resolved at compile time, not evaluated at runtime.",
+        "Incorrect — sizeof is a built-in operator, not a callable library function.",
+        "Correct — this matches the notes' description of sizeof exactly.",
+        "Incorrect — sizeof's result depends entirely on the type or expression's size (e.g., 1 for char, 4 for int)."
+      ],
+      "relatedConcepts": ["sizeof", "compile-time evaluation", "operators"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-011",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "sizeof Operator",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What does this code print?",
+      "code": "int x = 0;\nsizeof(x++);\nstd::cout << x;",
+      "options": ["0", "1", "-1", "Compile error"],
+      "correctAnswer": 0,
+      "explanation": "The notes call this a classic interview trap: 'sizeof(x++) does NOT increment x' because sizeof does not evaluate its operand (for non-VLA cases) — it only determines the type/size at compile time. So `x` remains 0.",
+      "optionExplanations": [
+        "Correct — sizeof does not evaluate its operand, so x++ never actually executes; x stays 0.",
+        "Incorrect — this would be true only if sizeof actually evaluated (executed) its operand, which it does not.",
+        "Incorrect — there is no decrement anywhere in this code.",
+        "Incorrect — this code compiles fine; sizeof(expression) is valid syntax."
+      ],
+      "relatedConcepts": ["sizeof", "operand evaluation", "interview trap"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-012",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Type Modifiers",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which modifier typically doubles the storage size of `int` from 4 bytes to 8 bytes, per the notes' type-modifiers table?",
+      "code": null,
+      "options": ["short", "unsigned", "signed", "long"],
+      "correctAnswer": 3,
+      "explanation": "The notes' type modifiers table lists `long` applied to `int`/`double` with a typical size of 8 bytes, versus plain `int` at 4 bytes.",
+      "optionExplanations": [
+        "Incorrect — `short` reduces size (typically to 2 bytes), it does not increase it.",
+        "Incorrect — `unsigned` changes the range's sign handling, not the typical size (still 4 bytes for int).",
+        "Incorrect — `signed` is the default for int and does not change its size.",
+        "Correct — `long` is listed with a typical size of 8 bytes, doubling plain int's 4 bytes."
+      ],
+      "relatedConcepts": ["type modifiers", "long", "size"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-013",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Overflow",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "For an `unsigned char` (range 0 to 255), what is the result of `255 + 1`, per the notes' visual representation of unsigned overflow?",
+      "code": null,
+      "options": ["256", "0 (wraps around)", "-1", "Undefined behavior"],
+      "correctAnswer": 1,
+      "explanation": "Unsigned integer arithmetic is well-defined to wrap using modular arithmetic. The notes show '255 + 1 = 0 (wraps around)' for unsigned char overflow — this is guaranteed by the standard, not undefined behavior.",
+      "optionExplanations": [
+        "Incorrect — 256 cannot be represented in an 8-bit unsigned char; it wraps instead.",
+        "Correct — unsigned overflow is well-defined modular wraparound: 255 + 1 wraps to 0.",
+        "Incorrect — unsigned types cannot represent negative values.",
+        "Incorrect — unlike signed overflow, unsigned overflow is explicitly well-defined by the standard (modulo 2^n), not undefined."
+      ],
+      "relatedConcepts": ["unsigned overflow", "wraparound", "modular arithmetic"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-014",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Typedef in C/C++",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What does the `typedef` keyword do in C/C++?",
+      "code": null,
+      "options": [
+        "Creates a brand-new, distinct data type",
+        "Creates an alias (new name) for an existing data type",
+        "Deletes a data type from the program",
+        "Converts a value from one type to another at runtime"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'typedef is used to create a new name (alias) for an existing data type. It doesn't create a new type, it just renames an existing one.'",
+      "optionExplanations": [
+        "Incorrect — typedef explicitly does NOT create a new distinct type.",
+        "Correct — typedef only creates an alias; the underlying type is unchanged.",
+        "Incorrect — typedef has nothing to do with deleting types.",
+        "Incorrect — typedef is a compile-time naming aid, not a runtime conversion mechanism."
+      ],
+      "relatedConcepts": ["typedef", "type alias"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-015",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Fixed-Width Data Types",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: `uint8_t` is guaranteed to be exactly 1 byte (8 bits) on any platform that defines it, unlike plain `int` whose size is only typical, not guaranteed.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes describe fixed-width types from `<stdint.h>`/`<cstdint>` as having a guaranteed, portable number of bits (e.g., `uint8_t` is always 1 byte), which is why they are recommended for portable code, unlike `int`'s platform-typical 4 bytes.",
+      "optionExplanations": [
+        "Correct — fixed-width types guarantee their bit-width across platforms, per the notes.",
+        "Incorrect — guaranteed portability is precisely the stated purpose of fixed-width types."
+      ],
+      "relatedConcepts": ["fixed-width types", "stdint.h", "portability"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-016",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "Variable Shadowing",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What happens when this code is compiled?",
+      "code": "int printf = 5;\nprintf(\"%d\\n\", printf);",
+      "options": [
+        "It compiles and prints 5",
+        "The declaration `int printf = 5;` compiles, but the later call `printf(\"%d\\n\", printf)` fails because `printf` now names an int, not the function",
+        "It links successfully but crashes at runtime",
+        "It prints garbage because printf is undefined"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state this is 'technically allowed' to declare `int printf = 5;`, but then calling `printf(...)` fails because the compiler now sees `printf` as a local int, not a callable function — a compiler error results.",
+      "optionExplanations": [
+        "Incorrect — the second line cannot compile once printf is shadowed by an int variable.",
+        "Correct — shadowing the function name with an int variable breaks the ability to call printf as a function in that scope.",
+        "Incorrect — this fails to compile; it never reaches link or runtime stage.",
+        "Incorrect — printf is very much 'defined' here, just as the wrong kind of symbol (an int, not a function)."
+      ],
+      "relatedConcepts": ["name shadowing", "scope", "identifier resolution"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-017",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "Name Resolution",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "Given the two lines below inside `main`, which one(s) compile successfully?",
+      "code": "int cout = 10;\ncout << \"Hello\";        // line A\nstd::cout << \"Hello\";   // line B",
+      "options": ["Only line A", "Only line B", "Both lines", "Neither line"],
+      "correctAnswer": 1,
+      "explanation": "The notes show that once a local `int cout = 10;` shadows `std::cout`, the bare name `cout` resolves to the local int, so `cout << \"Hello\"` fails (`<<` isn't valid for int left-shift by a string). Explicitly qualifying with `std::cout` bypasses the shadowing and works correctly.",
+      "optionExplanations": [
+        "Incorrect — line A fails because `cout` here is an int, and you can't stream a string literal into an int with `<<`.",
+        "Correct — only `std::cout`, explicitly qualified, still refers to the real output stream and compiles.",
+        "Incorrect — line A does not compile due to the shadowed int.",
+        "Incorrect — line B is explicitly shown in the notes as working ('✅ Works perfectly')."
+      ],
+      "relatedConcepts": ["name shadowing", "scope resolution", "std namespace"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-018",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "Declaration Forms",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Which of these declarations will FAIL to compile due to narrowing-conversion protection in C++11 and later?",
+      "code": "int a = 3.7;    // (1)\nint b(3.7);     // (2)\nint c{3.7};     // (3)\nauto e = 5;     // (4)",
+      "options": ["Line (1): int a = 3.7;", "Line (2): int b(3.7);", "Line (3): int c{3.7};", "Line (4): auto e = 5;"],
+      "correctAnswer": 2,
+      "explanation": "The notes state brace-initialization 'protects against narrowing conversions': `int b{3.7};` is flagged as '❌ compile error — narrowing!', while copy-init (`=`) and direct-init (`()`) silently truncate 3.7 to 3 without error.",
+      "optionExplanations": [
+        "Incorrect — copy-initialization with `=` compiles and silently truncates to 3.",
+        "Incorrect — direct-initialization with `()` also compiles and silently truncates to 3.",
+        "Correct — brace-initialization `{}` rejects the narrowing double-to-int conversion at compile time.",
+        "Incorrect — this just deduces `e` as int from the integer literal 5; no narrowing is involved."
+      ],
+      "relatedConcepts": ["brace initialization", "narrowing conversion", "C++11"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-019",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Implicit Casting / Narrowing Conversion",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Assuming a typical two's-complement 8-bit `signed char` (range -128 to 127), what does this print?",
+      "code": "int r = 134;\nchar m = r;\nprintf(\"%d \\n\", m);",
+      "options": ["134", "-122", "122", "Compile error"],
+      "correctAnswer": 1,
+      "explanation": "The notes work this exact example: assigning an out-of-range int (134) to a signed char truncates to the low byte; on typical two's-complement systems this yields 134 - 256 = -122, matching the notes' comment '// 134 - 256 = -122'.",
+      "optionExplanations": [
+        "Incorrect — 134 doesn't fit in a signed char's -128..127 range, so it is not stored as-is.",
+        "Correct — on typical two's-complement implementations, truncating 134 into a signed char yields -122, exactly as shown in the notes.",
+        "Incorrect — 122 (without the negative sign) is not what the two's-complement truncation produces.",
+        "Incorrect — this is a legal (if value-losing) implicit conversion; it compiles without error by default."
+      ],
+      "relatedConcepts": ["narrowing conversion", "implicit casting", "truncation"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-020",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Integer Promotion / Signed vs Unsigned",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What does this code print, and why?",
+      "code": "unsigned int a = 10;\nint b = -20;\nif (a + b > 0)\n    std::cout << \"Positive\\n\";\nelse\n    std::cout << \"Negative\\n\";",
+      "options": [
+        "\"Negative\", because mathematically 10 + (-20) = -10",
+        "\"Positive\", because b is implicitly converted to a very large unsigned value, making a + b appear positive",
+        "Compile error — mixing signed and unsigned types is illegal",
+        "\"Negative\", because unsigned int always loses to int in C++ arithmetic"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes demonstrate exactly this trap: when `int` is added to `unsigned int`, the signed value is converted to unsigned first (integer promotion rules). `b` becomes a huge positive number, so `a + b` is a huge positive value, and the condition `> 0` is true, printing \"Positive\" even though the mathematical result should be negative.",
+      "optionExplanations": [
+        "Incorrect — this is the mathematically 'expected' but NOT actual result; the type conversion rules override it.",
+        "Correct — this matches the notes' demonstration of the silent signed/unsigned mixing bug.",
+        "Incorrect — mixing signed and unsigned in arithmetic is legal C++; it just triggers an implicit, often surprising, conversion.",
+        "Incorrect — there is no general rule that unsigned 'always loses'; rather, the signed operand gets converted to unsigned."
+      ],
+      "relatedConcepts": ["signed/unsigned mixing", "integer promotion", "overflow"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-021",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Floating-Point to Integer Truncation",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What is printed by this code?",
+      "code": "double pi = 3.14159;\nint n = pi;\nstd::cout << n << std::endl;",
+      "options": ["3", "4", "3.14159", "Compile error"],
+      "correctAnswer": 0,
+      "explanation": "The notes explain: 'Implicit conversion truncates fractional part; no rounding.' Converting 3.14159 to int simply discards the fractional part, giving 3 (not rounded to 4).",
+      "optionExplanations": [
+        "Correct — truncation toward zero discards the fraction, giving 3.",
+        "Incorrect — truncation is not rounding; 4 would only result from rounding.",
+        "Incorrect — `n` is an int, so it cannot hold the fractional value; it only prints the truncated integer part.",
+        "Incorrect — this implicit narrowing via `=` compiles fine (though it may warn with -Wconversion)."
+      ],
+      "relatedConcepts": ["floating-point truncation", "implicit conversion"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-022",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Integer Division Pitfall",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What is printed by this code?",
+      "code": "int a = 10;\nint b = 3;\nfloat c = a / b;\nstd::cout << c;",
+      "options": ["3.33333", "3", "10/3", "Compile error"],
+      "correctAnswer": 1,
+      "explanation": "The notes warn that 'Both operands are integers, so C++ performs integer division first': 10 / 3 = 3 (int, fraction discarded). Only afterward is the int result 3 converted to float and stored in `c`, which cout prints simply as `3` (no decimal) by default.",
+      "optionExplanations": [
+        "Incorrect — that would be the result only if the division were performed in floating point, e.g. `(float)a / b`.",
+        "Correct — integer division happens first (10/3=3), then the int 3 is converted to float 3.0, printed by cout as `3`.",
+        "Incorrect — this shows the unevaluated expression text, not the computed output.",
+        "Incorrect — this is legal, if surprising, implicit conversion code; it compiles without error."
+      ],
+      "relatedConcepts": ["integer division", "implicit conversion", "type promotion"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-023",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "Boolean Conversion Pitfall",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this code, and what does it print?",
+      "code": "int x = 5;\nif (x = 0)\n    std::cout << \"True\\n\";\nelse\n    std::cout << \"False\\n\";",
+      "options": [
+        "Nothing is wrong; it prints \"True\" because x was initialized to 5",
+        "Bug: `=` is used instead of `==`; x is assigned 0, the condition is false, so it prints \"False\"",
+        "Compile error: assignment cannot appear inside an if-condition",
+        "Bug: `=` is used instead of `==`; this causes an infinite loop"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes flag exactly this mistake: `x = 0` is an assignment, not a comparison. It assigns 0 to x and the assignment expression's value (0) is falsy, so the else branch runs, printing \"False\". The correct fix is `if (x == 0)`.",
+      "optionExplanations": [
+        "Incorrect — the assignment overwrites x with 0 before the condition is tested; x's original value of 5 is irrelevant here.",
+        "Correct — this is the classic `=` vs `==` bug described in the notes; it compiles (often with a warning) and prints \"False\".",
+        "Incorrect — assignment as a condition is legal C++ syntax, just usually unintended.",
+        "Incorrect — there is no loop at all in this code, so it cannot be infinite."
+      ],
+      "relatedConcepts": ["assignment vs comparison", "boolean conversion", "common mistakes"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-024",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "Explicit Casting",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "What is the main advantage of `static_cast<type>(value)` over a C-style cast `(type)value` in C++, per the notes' comparison table?",
+      "code": null,
+      "options": [
+        "static_cast is faster to execute at runtime",
+        "static_cast is type-checked by the compiler and only permits valid conversions, making mistakes easier to catch",
+        "static_cast can convert between any unrelated types, unlike C-style casts",
+        "static_cast and C-style casts behave identically; there is no real difference"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' comparison table shows C-style casts 'can cast anything (even unrelated types)' with 'less likely to warn', while `static_cast` is 'type-checked, only valid conversions' and 'helps compiler catch mistakes' — making it the modern, safer choice.",
+      "optionExplanations": [
+        "Incorrect — the notes do not claim a runtime speed difference between the two cast forms.",
+        "Correct — this is exactly the safety advantage the notes attribute to static_cast.",
+        "Incorrect — this describes C-style casts, which the notes call less safe precisely because they cast too permissively.",
+        "Incorrect — the notes explicitly list multiple differences (safety, readability, compiler warnings, recommendation)."
+      ],
+      "relatedConcepts": ["static_cast", "C-style cast", "type safety"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-025",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Overflow Detection and Prevention",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Which g++ compiler flags, shown in the notes' 'Detection and Prevention' section, help catch potential overflow and unsafe implicit conversions?",
+      "code": null,
+      "options": ["-O2 -O3", "-Wall -Wextra -Wconversion -Woverflow", "-std=c++17", "-g -pg"],
+      "correctAnswer": 1,
+      "explanation": "The notes list `g++ -Wall -Wextra -Wconversion -Woverflow program.cpp` to enable overflow-related warnings, and `-fsanitize=undefined` for runtime detection.",
+      "optionExplanations": [
+        "Incorrect — -O2/-O3 are optimization-level flags, unrelated to overflow warnings.",
+        "Correct — these are exactly the warning flags the notes recommend for catching overflow and risky conversions.",
+        "Incorrect — -std=c++17 selects the language standard; it does not enable overflow-related warnings.",
+        "Incorrect — -g and -pg are for debugging symbols and profiling, not overflow detection."
+      ],
+      "relatedConcepts": ["compiler warnings", "overflow detection", "-Wconversion"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-026",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Loop Counter Overflow",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "What is the problem with this loop, per the notes?",
+      "code": "for (unsigned char i = 0; i <= 255; i++) {\n    // loop body\n}",
+      "options": [
+        "It is a syntax error",
+        "It runs exactly 255 times and then stops",
+        "It is an infinite loop, because `i` wraps from 255 back to 0, and `i <= 255` is always true for an unsigned char",
+        "It never executes because the condition is false initially"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes explicitly call this out: 'This loop never ends! When i = 255, i++ wraps to 0. Condition i <= 255 is always true.' The fix is to use `i < 255` or `i != 255` with a controlled exit.",
+      "optionExplanations": [
+        "Incorrect — the loop is syntactically valid C++; the bug is logical, not syntactic.",
+        "Incorrect — because of the wraparound, the loop keeps running instead of stopping at 255.",
+        "Correct — the unsigned char wraps back to 0 after 255, so the condition `i <= 255` never becomes false.",
+        "Incorrect — the loop starts at 0, so the condition `0 <= 255` is true and the body does execute."
+      ],
+      "relatedConcepts": ["unsigned overflow", "infinite loop", "loop counters"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-027",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Fixed-Width Data Types",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "What is the key portability benefit of using `int32_t` from `<cstdint>` instead of plain `int`?",
+      "code": null,
+      "options": [
+        "int32_t is always faster than int",
+        "int32_t guarantees exactly 32 bits on every platform that defines it, while int's size is only platform-typical",
+        "int32_t can hold larger values than long long",
+        "int32_t removes the need for any type casting"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state fixed-width types provide 'Same behavior on Windows, Linux, or embedded systems, since uint8_t is always 1 byte' — the whole point is a guaranteed, portable bit-width, unlike `int` whose size is merely typical/platform-dependent.",
+      "optionExplanations": [
+        "Incorrect — the notes make no performance claims about int32_t versus int.",
+        "Correct — this guaranteed, portable size is the stated purpose of fixed-width types.",
+        "Incorrect — int32_t is 32 bits, strictly smaller range than a typical 64-bit long long.",
+        "Incorrect — fixed-width types do not eliminate the need for casting in general code."
+      ],
+      "relatedConcepts": ["fixed-width types", "portability", "cstdint"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-028",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Typedef Use Cases",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Which statement correctly differentiates `typedef unsigned int uint;` from creating a genuinely new, distinct data type?",
+      "code": null,
+      "options": [
+        "typedef creates a genuinely new type that the compiler type-checks separately from unsigned int",
+        "typedef only creates an alias; `uint` and `unsigned int` are the exact same type to the compiler",
+        "typedef changes the underlying size of unsigned int",
+        "typedef can only be used with pointer types, never with plain scalar types"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes are explicit: typedef 'doesn't create a new type, it just renames an existing one to make code easier to read and maintain.' `uint` is indistinguishable from `unsigned int` to the type system.",
+      "optionExplanations": [
+        "Incorrect — this describes what a strong/distinct type alias (not typedef) would do; typedef is just a rename.",
+        "Correct — typedef is purely an alias; the compiler treats `uint` and `unsigned int` identically.",
+        "Incorrect — typedef never changes the size or representation of the underlying type.",
+        "Incorrect — the notes show typedef examples for scalars (u8, f32), structs, pointers, and function pointers alike."
+      ],
+      "relatedConcepts": ["typedef", "type alias", "unsigned int"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-029",
+      "subject": "C++",
+      "topic": "Data Types & Variables",
+      "subtopic": "Mixed-Type Arithmetic",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What is printed by this code?",
+      "code": "int a = 5;\ndouble b = 2.5;\ndouble c = a / b;\nstd::cout << c << std::endl;",
+      "options": ["2.5", "2", "1", "Compile error"],
+      "correctAnswer": 1,
+      "explanation": "Since one operand (`b`) is a double, `a` is implicitly converted (promoted) to double before division: 5.0 / 2.5 = 2.0. cout's default formatting prints a whole-valued double like 2.0 simply as `2`.",
+      "optionExplanations": [
+        "Incorrect — 2.5 is one of the inputs, not the result of 5/2.5.",
+        "Correct — int `a` is promoted to double, giving 5.0 / 2.5 = 2.0, which cout prints as `2`.",
+        "Incorrect — this would require integer division, but one operand here is already a double, forcing floating-point division.",
+        "Incorrect — mixed int/double arithmetic with implicit promotion is standard, legal C++."
+      ],
+      "relatedConcepts": ["mixed-type arithmetic", "implicit promotion"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-030",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Signed Integer Overflow",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "What should you conclude about `max_int + 1` in this code?",
+      "code": "#include <climits>\nint max_int = INT_MAX;\nstd::cout << max_int + 1;",
+      "options": [
+        "It is guaranteed by the C++ standard to print -2147483648",
+        "It is undefined behavior; signed integer overflow is not guaranteed by the standard, even though many compilers happen to wrap to INT_MIN in practice",
+        "It always triggers a compile-time error",
+        "It is guaranteed to print 0"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Although the notes informally show 'Output: -2,147,483,648 (wraps to INT_MIN)' to illustrate the overflow concept, signed integer overflow is technically undefined behavior in C/C++ — the standard does not guarantee two's-complement wraparound, even though most real compilers without special flags produce that result in practice. This is why the notes also recommend compiling with `-fsanitize=undefined` to catch it.",
+      "optionExplanations": [
+        "Incorrect — the standard does not guarantee this value; it is merely the common practical outcome on two's-complement hardware.",
+        "Correct — signed overflow is undefined behavior; the wraparound result shown in teaching examples is a common but non-guaranteed outcome.",
+        "Incorrect — this is not a compile-time error; it compiles and the overflow happens at runtime (if/when it executes).",
+        "Incorrect — there's no rule under which signed overflow produces 0."
+      ],
+      "relatedConcepts": ["signed overflow", "undefined behavior", "INT_MAX"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-031",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Signed Char Overflow",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Considering typical two's-complement 8-bit `signed char` behavior shown in the notes, what does this print?",
+      "code": "signed char x = -128;\nx = -x;\nstd::cout << (int)x;",
+      "options": [
+        "128",
+        "-128 (the int result 128 is out-of-range for signed char; on typical two's-complement systems the conversion wraps back to -128)",
+        "0",
+        "Compile error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' Example 1 covers this exact case: `-x` promotes x to int first, computing -(-128) = 128 safely in int (no UB there), but then storing 128 back into an 8-bit signed char (range -128..127) is an out-of-range conversion. On common two's-complement implementations this wraps back to -128, matching the notes' comment '// Wraps around to -128 (minimum value)'.",
+      "optionExplanations": [
+        "Incorrect — 128 is the intermediate int value, but it does not fit back into an 8-bit signed char.",
+        "Correct — the out-of-range int-to-char conversion wraps to -128 on typical two's-complement systems, exactly as the notes illustrate.",
+        "Incorrect — there's no mechanism here that would produce 0.",
+        "Incorrect — this is a legal (if value-losing) implicit conversion; it compiles without error by default."
+      ],
+      "relatedConcepts": ["signed char overflow", "narrowing conversion", "two's complement"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-032",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Multiplication Overflow",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "What is the core problem with this code, and what fix does the notes recommend?",
+      "code": "int a = 100000;\nint b = 100000;\nint c = a * b;",
+      "options": [
+        "No problem; int can hold values up to about 2.1 billion, and 100000 * 100000 fits comfortably",
+        "a * b mathematically equals 10,000,000,000, which exceeds INT_MAX, causing (undefined-behavior) overflow; the fix is to cast to a larger type before multiplying, e.g. `long long o = (long long)a * b;`",
+        "The code fails to compile because `int * int` is not a valid expression",
+        "The fix is to declare `c` as `float` instead of `int`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes compute: 'a * b = 100000 × 100000 = 10,000,000,000. But a 32-bit signed int can hold values only up to 2,147,483,647,' causing overflow and an incorrect negative result. The recommended fix is `long long o=(long long)10000*10000;` style casting to a wider type before the multiply.",
+      "optionExplanations": [
+        "Incorrect — 10,000,000,000 far exceeds INT_MAX (~2.1 billion), so this does overflow.",
+        "Correct — this matches the notes' exact explanation and fix for multiplication overflow.",
+        "Incorrect — `int * int` is perfectly valid syntax; the issue is a runtime value range problem, not a syntax error.",
+        "Incorrect — float has limited integer precision and does not reliably fix overflow for large integer products; the notes recommend `long long` instead."
+      ],
+      "relatedConcepts": ["multiplication overflow", "long long", "overflow prevention"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-033",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Avoid Mixing Signed and Unsigned",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A function compares a potentially-negative `int` offset against an unsigned loop bound using `<`. Based on the notes' guidance on avoiding signed/unsigned mixing, what is the safest fix?",
+      "code": null,
+      "options": [
+        "Leave it as is; comparisons between signed and unsigned types are always safe in C++",
+        "Validate the signed value is non-negative (or otherwise avoid the mix) before comparing, keeping both operands the same signedness",
+        "Always cast the unsigned value down to a smaller signed type instead",
+        "Avoid the problem entirely by converting the loop bound to a float"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes warn: 'Dangerous: a will be converted to unsigned' when comparing a negative int against an unsigned int, since the signed value silently converts to a huge unsigned value. The documented fix pattern is to avoid mixing — compare same-signedness types, converting/validating explicitly (e.g., `if (int(a) + b > 0)`).",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly flag this as a dangerous, silent conversion bug, not a safe comparison.",
+        "Correct — this matches the notes' recommendation to avoid signed/unsigned mixing by keeping operand types consistent.",
+        "Incorrect — narrowing an unsigned value into a smaller signed type introduces its own overflow risk and doesn't address the root cause.",
+        "Incorrect — using float introduces precision loss and is not the guidance given in the notes for integer comparisons."
+      ],
+      "relatedConcepts": ["signed/unsigned mixing", "safe comparisons", "overflow prevention"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-034",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Widening vs Narrowing Conversion",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "Which pair correctly matches each conversion with its category, based on the notes' examples ('Widening: int → float', 'Narrowing: float → int, long → char')?",
+      "code": null,
+      "options": [
+        "int → float is narrowing; float → int is widening",
+        "int → float is widening; float → int is narrowing",
+        "Both int → float and float → int are widening",
+        "Both int → float and float → int are narrowing"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly classify `int → float` as a widening (generally safe) conversion and `float → int` (along with `long → char`) as a narrowing conversion, which may lose information (the fractional part, or high-order bits).",
+      "optionExplanations": [
+        "Incorrect — this reverses the notes' classification.",
+        "Correct — this matches the notes' explicit examples of widening vs narrowing conversions.",
+        "Incorrect — float → int is explicitly listed as narrowing, since it discards the fractional part.",
+        "Incorrect — int → float is explicitly listed as widening, since no information is generally lost for typical int ranges."
+      ],
+      "relatedConcepts": ["widening conversion", "narrowing conversion", "implicit casting"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-035",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Short to Char Truncation",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Per the notes' example (`short int x = 0xAB07; char y = x; // 0x07`), what does this print?",
+      "code": "short int x = 0xAB07;\nchar y = x;\nprintf(\"%x\\n\", (unsigned char)y);",
+      "options": ["0xab07", "0x07", "0xab", "Compile error"],
+      "correctAnswer": 1,
+      "explanation": "The notes directly annotate this example with the comment '//0x07', showing that assigning a `short` (2 bytes) to a `char` (1 byte) keeps only the low-order byte (0x07), discarding the high-order byte (0xAB).",
+      "optionExplanations": [
+        "Incorrect — that is the full 2-byte short value; only 1 byte fits into char.",
+        "Correct — only the low byte (0x07) survives the truncation into char, exactly as annotated in the notes.",
+        "Incorrect — 0xAB is the high (discarded) byte, not the one that is kept.",
+        "Incorrect — this implicit narrowing via `=` is legal (if lossy) and compiles without error by default."
+      ],
+      "relatedConcepts": ["narrowing conversion", "byte truncation", "short to char"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-datatypes-036",
+      "subject": "Both",
+      "topic": "Data Types & Variables",
+      "subtopic": "Overflow Detection Strategy",
+      "difficulty": "hard",
+      "type": "conceptual",
+      "question": "Per the notes' 'Use safe arithmetic functions' guidance, which check correctly guards against addition overflow of two `int` values `a` and `b` BEFORE performing `a + b`?",
+      "code": null,
+      "options": [
+        "if (a + b > INT_MAX) { /* too late, the overflow already happened */ }",
+        "if (a > INT_MAX - b) { /* handle overflow */ } else { result = a + b; }",
+        "if (a < 0 || b < 0) { /* handle overflow */ }",
+        "Overflow cannot be checked in advance; it must be caught with a try/catch block"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes give exactly this pre-check pattern: '// Check before operation\\nif (a > INT_MAX - b) { // Handle overflow } else { result = a + b; }' — rearranging the overflow condition so it can be tested without ever computing the overflowing sum.",
+      "optionExplanations": [
+        "Incorrect — by the time `a + b` is computed, the overflow (undefined behavior) has already occurred; checking after the fact is unreliable.",
+        "Correct — this is the exact pre-addition check shown in the notes, which avoids ever computing an overflowing sum.",
+        "Incorrect — overflow can happen with two positive operands too (e.g., both large positive ints); sign alone doesn't predict it.",
+        "Incorrect — C++ does not throw exceptions for built-in integer overflow; try/catch would not catch it."
+      ],
+      "relatedConcepts": ["overflow prevention", "safe arithmetic", "pre-condition checks"],
+      "sourceTopic": "Data Types & Variables",
+      "sourceFile": "2.1-Notes2026-DataTypes and Variables.html",
+      "languageStandard": "C++17"
+    }
+  ]
+}

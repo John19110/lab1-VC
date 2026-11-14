@@ -1,0 +1,589 @@
+{
+  "topicId": "t01",
+  "topic": "Computing Fundamentals",
+  "subject": "C++",
+  "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+  "questions": [
+    {
+      "id": "cpp-computing-001",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Computing system parts",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "A computing system is built from three main groups of parts. Which set correctly names them?",
+      "code": null,
+      "options": [
+        "CPU, memory, and I/O devices",
+        "Compiler, linker, and loader",
+        "Keyboard, mouse, and monitor",
+        "RAM, cache, and registers only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes describe a computing system as taking input, processing it, storing data, and producing output, using three groups of parts: CPU, memory (RAM/ROM), and I/O.",
+      "optionExplanations": [
+        "Correct — CPU, memory, and I/O are the three fundamental hardware groups described.",
+        "These are software translation stages, not hardware groups of a computing system.",
+        "These are specific I/O devices, not the general category names used to describe the system.",
+        "These are only memory-related components; I/O and the CPU's control/ALU units are missing."
+      ],
+      "relatedConcepts": ["computing system", "CPU", "memory", "I/O"],
+      "sourceTopic": "Chapter 1 — What Is a Computing System?",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-002",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "RAM vs ROM",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: RAM is volatile, meaning its contents are lost when the power is turned off.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "RAM (Random Access Memory) is volatile — once power is removed, its contents disappear. ROM is non-volatile, so its contents persist across power loss.",
+      "optionExplanations": [
+        "Correct — RAM loses its contents when powered off, unlike ROM.",
+        "Incorrect — RAM is explicitly described as volatile in the notes; ROM is the non-volatile one."
+      ],
+      "relatedConcepts": ["RAM", "ROM", "volatile memory"],
+      "sourceTopic": "Memory: RAM and ROM",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-003",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Meaning of Random Access",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What does the word 'Random' actually mean in 'Random Access Memory'?",
+      "code": null,
+      "options": [
+        "Data is stored in an unpredictable, shuffled order",
+        "Any memory address can be reached directly in roughly the same amount of time",
+        "The memory randomly deletes old data to save space",
+        "Data access speed changes randomly each time"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explain that 'random' does not mean unpredictable — it means the CPU can jump directly to any address and it takes the same time, unlike sequential access (like a tape) where you must pass through earlier items first.",
+      "optionExplanations": [
+        "Incorrect — this is the common misconception explicitly corrected in the notes.",
+        "Correct — this is exactly how the notes define random access, contrasted with sequential tape access.",
+        "RAM does not randomly delete data; that is unrelated to the term 'random access'.",
+        "Access time for RAM is consistently fast per address, not randomly variable."
+      ],
+      "relatedConcepts": ["RAM", "random access", "sequential access"],
+      "sourceTopic": "Memory: RAM and ROM",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-004",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Fetch-Decode-Execute cycle",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which loop does the CPU repeat continuously, billions of times per second, to run a program?",
+      "code": null,
+      "options": [
+        "Compile, Link, Load",
+        "Fetch, Decode, Execute",
+        "Boot, Run, Shutdown",
+        "Read, Write, Erase"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The CPU repeats the Fetch-Decode-Execute cycle: fetch the next instruction from memory, decode what it means, and execute it, using its registers for the work.",
+      "optionExplanations": [
+        "These are build/toolchain steps performed before the program ever runs, not the CPU's execution loop.",
+        "Correct — the Fetch-Decode-Execute cycle is the CPU's core repeating loop.",
+        "This describes the system lifecycle, not the CPU's per-instruction loop.",
+        "This describes generic memory operations, not the CPU instruction cycle."
+      ],
+      "relatedConcepts": ["CPU", "fetch-decode-execute", "registers"],
+      "sourceTopic": "CPU",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-005",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Disk as I/O, not memory",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: In computer architecture terms, a hard disk or SSD is classified as memory, just like RAM.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "Strictly, RAM and ROM sit on the memory bus and are directly addressable by the CPU. A hard disk/SSD is secondary storage — an I/O device — reached through a controller/driver, not directly addressed like RAM.",
+      "optionExplanations": [
+        "Incorrect — casual speech calls disk 'memory', but architecturally it is I/O / secondary storage.",
+        "Correct — disks are I/O devices; the CPU must go through a controller and DMA to read them, unlike RAM."
+      ],
+      "relatedConcepts": ["disk", "I/O", "secondary storage", "memory bus"],
+      "sourceTopic": "Disk",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-006",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "General purpose vs embedded",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the core distinguishing factor between a general-purpose computing system and an embedded system?",
+      "code": null,
+      "options": [
+        "Embedded systems never run an operating system",
+        "General-purpose systems are always physically larger",
+        "Whether the end user can install arbitrary programs, versus the device doing one fixed job",
+        "Embedded systems are always cheaper than general-purpose ones"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes stress that the difference is purpose, not size or presence of an OS: general-purpose devices let users install any program, while embedded devices are built into a product to do one fixed job decided by the manufacturer.",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly warn against defining embedded by 'has no OS'; a router running Linux is still embedded.",
+        "Size is not the distinguishing factor discussed in the notes.",
+        "Correct — the classification question is 'who decides what runs, and is the job fixed?'",
+        "Cost is not the defining criterion used in the notes."
+      ],
+      "relatedConcepts": ["general purpose system", "embedded system", "classification"],
+      "sourceTopic": "Chapter 2 — Types of Computing Systems",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-007",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Embedded systems with Linux",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: A home router that runs Linux is still considered an embedded system because the end user cannot install arbitrary programs on it.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes explicitly use this example: a router running Linux is embedded because the user cannot install programs on it, even though it runs a 'real' OS kernel.",
+      "optionExplanations": [
+        "Correct — this matches the senior insight given directly in the notes.",
+        "Incorrect — running Linux does not automatically make a device general-purpose; the deciding factor is who controls what runs."
+      ],
+      "relatedConcepts": ["embedded system", "router", "classification"],
+      "sourceTopic": "Chapter 2 — Types of Computing Systems",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-008",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Boot cycle basics",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the correct high-level order of the boot cycle described in the notes?",
+      "code": null,
+      "options": [
+        "Power → systemd → ROM/BIOS → Kernel → Bootloader",
+        "Power → ROM(BIOS/UEFI) → Bootloader → Kernel → systemd → Apps",
+        "Power → Kernel → BIOS → Bootloader → Apps",
+        "Power → Apps → Kernel → BIOS → Bootloader"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The documented full boot cycle is: Power → ROM(BIOS/UEFI) → POST → Bootloader(GRUB) → Kernel → initramfs → systemd → Apps.",
+      "optionExplanations": [
+        "Incorrect order — systemd runs last, after the kernel, not before BIOS.",
+        "Correct — this matches the documented boot chain order.",
+        "Incorrect — the kernel cannot run before firmware initializes hardware and loads it.",
+        "Incorrect — apps are the final stage, not the first."
+      ],
+      "relatedConcepts": ["boot cycle", "BIOS", "bootloader", "kernel", "systemd"],
+      "sourceTopic": "Full Boot Cycle",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-009",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "BIOS does not load the OS",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: BIOS/UEFI directly loads the full operating system kernel.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "This is listed as Common Mistake #1 in the notes: BIOS loads the BOOTLOADER (e.g., GRUB), which in turn loads the kernel. BIOS never loads the OS directly.",
+      "optionExplanations": [
+        "Incorrect — this is explicitly labeled a common mistake in the notes.",
+        "Correct — BIOS loads the bootloader, and the bootloader loads the kernel."
+      ],
+      "relatedConcepts": ["BIOS", "bootloader", "common mistakes"],
+      "sourceTopic": "Common Mistakes",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-010",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Storage speed hierarchy",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which ordering correctly lists storage from fastest access time to slowest, according to the notes?",
+      "code": null,
+      "options": [
+        "Registers → RAM → SSD → Hard disk",
+        "RAM → Registers → Hard disk → SSD",
+        "Hard disk → SSD → RAM → Registers",
+        "SSD → Registers → RAM → Hard disk"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The memory hierarchy table orders access time as: registers (under 1ns) → cache (a few ns) → RAM (~50-100ns) → SSD (~100µs) → hard disk (~10ms).",
+      "optionExplanations": [
+        "Correct — this matches the documented speed hierarchy, fastest to slowest.",
+        "Incorrect — registers are faster than RAM, and SSD is faster than a spinning hard disk.",
+        "This reverses the correct order entirely.",
+        "This places SSD as fastest, but registers and RAM are both faster than SSD."
+      ],
+      "relatedConcepts": ["memory hierarchy", "registers", "RAM", "SSD", "hard disk"],
+      "sourceTopic": "Disk",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-011",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Flash memory called ROM",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Flash memory can clearly be erased and rewritten, yet it is still called 'ROM' (Read-Only Memory) in many contexts. Why is this label used?",
+      "code": null,
+      "options": [
+        "Because 'ROM' is just a marketing term with no technical meaning",
+        "Because the 'read-only' label is relative to the CPU's normal bus access: the CPU cannot write to it directly via Address/Data/Control buses without specialized protocols/controllers, unlike RAM",
+        "Because Flash memory becomes physically unwritable after manufacturing",
+        "Because Flash memory is slower to read than to write"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explain that 'Read-Only' is relative to the CPU at runtime: unlike RAM, the CPU cannot perform standard direct write/erase cycles on Flash without specialized protocols, controllers, or drivers — so from the CPU's normal access path it behaves like ROM.",
+      "optionExplanations": [
+        "Incorrect — the notes give a precise technical justification, not just marketing.",
+        "Correct — this is exactly the explanation given in the notes' important-notes callout.",
+        "Incorrect — Flash is explicitly writable/erasable; that's the paradox the notes resolve.",
+        "Read/write speed asymmetry is not the reason given in the notes for the ROM label."
+      ],
+      "relatedConcepts": ["Flash memory", "ROM", "memory bus access"],
+      "sourceTopic": "Memory: RAM and ROM",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-012",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Why SSD is still I/O",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "An SSD is extremely fast — sometimes faster than slow RAM configurations — yet it is still classified as I/O / secondary storage rather than memory. What is the actual test used to decide this classification?",
+      "code": null,
+      "options": [
+        "Whether the device is faster than 1 millisecond per access",
+        "Whether the device is removable from the computer",
+        "How the CPU reaches the device — if a controller/driver is required instead of direct bus addressing, it is I/O",
+        "Whether the device uses electricity to operate"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes explicitly state: 'speed is not the test. The test is how the CPU reaches it. If the CPU needs a controller and a driver to get the data, it is I/O.' SSDs require a controller and DMA transfer into RAM before the CPU can use the data.",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly reject speed as the deciding factor.",
+        "Removability is not mentioned as a classification criterion in the notes.",
+        "Correct — this is the exact senior-level distinction given in the notes.",
+        "All digital devices use electricity; this is not a meaningful distinguishing test."
+      ],
+      "relatedConcepts": ["SSD", "I/O classification", "DMA", "controller"],
+      "sourceTopic": "Disk",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-013",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Breaking the chicken-and-egg boot problem",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "At power-on, the CPU needs instructions, but those instructions normally live on disk, and reading the disk requires software — which is itself on the disk. What specifically breaks this deadlock?",
+      "code": null,
+      "options": [
+        "The operating system is pre-loaded into RAM at the factory",
+        "The CPU's hardwired reset vector pointing into ROM, combined with firmware (BIOS/UEFI) contents that require no prior software to read",
+        "The disk controller automatically boots the OS without CPU involvement",
+        "The user manually types the boot instructions on first power-on"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state the deadlock is broken by 'the CPU's hardwired reset vector + the ROM contents (BIOS/UEFI)' — the CPU is built to always jump to a fixed ROM address at power-on, and ROM is readable with zero prior software.",
+      "optionExplanations": [
+        "RAM is volatile and empty at power-on, so nothing can be 'pre-loaded' there before boot.",
+        "Correct — this is given verbatim as the answer to 'what breaks the chicken-and-egg loop?' in the notes.",
+        "The disk controller does not autonomously boot anything; the CPU must execute firmware first.",
+        "Manual typing is not part of the automated boot sequence described."
+      ],
+      "relatedConcepts": ["chicken-and-egg problem", "reset vector", "ROM", "BIOS"],
+      "sourceTopic": "Chicken-and-Egg Problem (Why ROM?) vs BIOS",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-014",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Find the error in a boot claim",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "A student writes: 'BIOS loads the operating system, and the kernel is basically the whole OS.' What is wrong with this statement?",
+      "code": null,
+      "options": [
+        "Nothing is wrong; both statements are accurate",
+        "BIOS actually loads the bootloader (not the OS directly), and the OS is kernel + system libraries + systemd + user-space tools, not just the kernel",
+        "BIOS loads the kernel directly, but the OS is more than just system libraries",
+        "The kernel loads BIOS, and systemd is part of the firmware"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Two distinct mistakes are combined here. BIOS loads the bootloader, which then loads the kernel. Also, 'the OS' is a larger concept than the kernel alone — it includes system libraries, systemd, and user-space tools like the shell.",
+      "optionExplanations": [
+        "Incorrect — both claims are listed as common mistakes in the notes.",
+        "Correct — this precisely matches Common Mistakes #1 and #2 from the notes.",
+        "Incorrect — BIOS never loads the kernel directly; it always goes through a bootloader.",
+        "This reverses the real relationship and incorrectly places systemd inside firmware."
+      ],
+      "relatedConcepts": ["BIOS", "bootloader", "kernel", "operating system"],
+      "sourceTopic": "Common Mistakes",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-015",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Embedded real-time constraints",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Why can't a car's brake controller safely run a general-purpose OS like Windows?",
+      "code": null,
+      "options": [
+        "Windows is too expensive to license for embedded devices",
+        "Windows requires a graphics card that a brake controller does not have",
+        "Windows is huge, has a scheduler that can pause code, and is not deterministic — it can't guarantee a response within a fixed microsecond deadline, which safety-critical systems need",
+        "Windows cannot run on ARM-based microcontrollers"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes explain that brake systems need real-time guarantees that general-purpose OSes cannot provide due to their large size and non-deterministic scheduling, so they require an RTOS or bare-metal firmware instead.",
+      "optionExplanations": [
+        "Licensing cost is not the technical reason given in the notes.",
+        "Graphics capability is unrelated to the real-time safety argument made.",
+        "Correct — this is the determinism/real-time argument explicitly given in the notes.",
+        "Architecture compatibility is a separate concern from the determinism issue raised."
+      ],
+      "relatedConcepts": ["real-time systems", "RTOS", "determinism", "embedded"],
+      "sourceTopic": "Chapter 2 — Types of Computing Systems",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-016",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Human body analogy mapping",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "In the human-body-to-computer analogy from the notes, which mapping is CORRECT?",
+      "code": null,
+      "options": [
+        "Nerves map to the Power Supply, and the Heart maps to the Bus",
+        "Short-term memory maps to RAM, and the Brain maps to the CPU",
+        "Long-term memory maps to the CPU, and the Brain maps to Storage",
+        "Sensory organs map to Output devices, and Speech maps to Input devices"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes map: Brain → CPU, Short-term memory → RAM, Long-term memory → Storage, Sensory organs (eyes/ears) → Input devices, Speech/actions → Output devices, Nerves → Bus, Heart → Power Supply.",
+      "optionExplanations": [
+        "Incorrect — this swaps Nerves and Heart with Power Supply and Bus respectively.",
+        "Correct — this matches the documented analogy exactly.",
+        "Incorrect — this swaps CPU and Storage roles with Long-term memory and Brain.",
+        "Incorrect — this swaps Input and Output roles."
+      ],
+      "relatedConcepts": ["computer analogy", "CPU", "RAM", "storage"],
+      "sourceTopic": "Computing System Vs Human Body",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-017",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Stage after POST",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "After BIOS/UEFI completes POST and finds a boot device, what does it load next?",
+      "code": null,
+      "options": [
+        "The display driver",
+        "The bootloader (e.g., GRUB), which then loads the kernel",
+        "systemd directly",
+        "The full application layer"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The documented chain is BIOS/UEFI → POST → finds boot device → loads the bootloader (GRUB), which loads the kernel into RAM and hands off control.",
+      "optionExplanations": [
+        "A display driver is loaded much later by the kernel, not right after POST.",
+        "Correct — the bootloader is the immediate next stage after POST/device detection.",
+        "systemd is PID 1 in user space, launched by the kernel much later in the chain.",
+        "Applications are the final stage of the whole boot chain, not the next stage after POST."
+      ],
+      "relatedConcepts": ["POST", "bootloader", "GRUB", "kernel"],
+      "sourceTopic": "Full Boot Cycle",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-018",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "UEFI vs BIOS",
+      "difficulty": "medium",
+      "type": "true-false",
+      "question": "True or False: UEFI is essentially just 'BIOS version 2.0' — the same architecture with a new name.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "This is Common Mistake #7 in the notes: UEFI is a fundamentally different firmware architecture, supporting an EFI partition, Secure Boot, networking, and a GUI — it is not merely a renamed BIOS.",
+      "optionExplanations": [
+        "Incorrect — this is explicitly flagged as a common mistake in the notes.",
+        "Correct — UEFI is architecturally distinct from legacy BIOS, affecting partitioning (GPT vs MBR), bootloader design, and security."
+      ],
+      "relatedConcepts": ["UEFI", "BIOS", "firmware", "GPT"],
+      "sourceTopic": "Common Mistakes",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-019",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Casual 'memory' vs architectural memory",
+      "difficulty": "medium",
+      "type": "practical-scenario",
+      "question": "A colleague says: 'My laptop has 512 GB of memory.' In a technical interview, what is the precise correction to make?",
+      "code": null,
+      "options": [
+        "No correction needed; 512 GB of memory is a perfectly precise statement",
+        "They mean disk/SSD capacity (secondary storage), not RAM/ROM; in architecture and interviews, 'memory' should refer specifically to RAM/ROM",
+        "They should have said '512 GB of CPU' instead",
+        "512 GB is too small to be either memory or storage in a modern laptop"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly warn that in everyday talk, 'memory' is used loosely for disk size, but in architecture and interviews, memory means RAM/ROM while disk/SSD is secondary storage (I/O). Precision matters in professional contexts.",
+      "optionExplanations": [
+        "Incorrect — the notes specifically call out this casual usage as imprecise for exams/interviews.",
+        "Correct — this matches the notes' explicit interview-insight callout about disk vs memory terminology.",
+        "This substitution doesn't make sense; the CPU is not measured in storage capacity.",
+        "512 GB is a common and reasonable disk size; magnitude is not the issue here."
+      ],
+      "relatedConcepts": ["memory terminology", "disk vs RAM", "interview precision"],
+      "sourceTopic": "Disk",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-020",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Smartphone classification",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Is a smartphone a general-purpose system or an embedded system, according to the reasoning in the notes?",
+      "code": null,
+      "options": [
+        "Purely embedded, because it has a fixed form factor",
+        "Purely general-purpose, because it has a touchscreen",
+        "Both: it is general-purpose for the user (installable apps) while also containing several embedded systems inside it (modem, camera controller, touch controller)",
+        "Neither — smartphones are a separate, undefined third category"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes give the 'good answer': a smartphone is general-purpose from the user's perspective (you can install apps) while simultaneously containing multiple embedded subsystems that each do one fixed job.",
+      "optionExplanations": [
+        "Form factor is irrelevant to the general-purpose vs embedded classification used in the notes.",
+        "Having a touchscreen doesn't determine the classification; the ability to install arbitrary software does.",
+        "Correct — this nuanced dual classification is exactly the 'good answer' given in the notes.",
+        "The notes do classify it, just as a dual case, not as undefined."
+      ],
+      "relatedConcepts": ["embedded system", "general purpose system", "smartphone"],
+      "sourceTopic": "Chapter 2 — Types of Computing Systems",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-021",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Memory-mapped I/O",
+      "difficulty": "hard",
+      "type": "conceptual",
+      "question": "The notes state that disks require a controller/driver and are therefore 'I/O, not memory.' Yet devices like UART, GPIO, and timers are controlled through ordinary memory reads/writes in embedded C. How is this reconciled?",
+      "code": null,
+      "options": [
+        "It can't be reconciled; the notes contradict themselves",
+        "Those devices use memory-mapped I/O: a hardware register is exposed at a memory address, so a normal CPU load/store instruction talks directly to the hardware, unlike block-oriented disk access which needs explicit controller protocols and DMA",
+        "GPIO and timers are technically part of RAM, not I/O",
+        "Embedded C secretly uses a hidden disk controller for every pin access"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The 'Senior Insight' in the notes explains memory-mapped I/O: a device register appears at a memory address so ordinary reads/writes talk to hardware directly — this is different from disk access, which needs a controller, block transfers, and DMA because disks aren't addressed byte-by-byte on the memory bus.",
+      "optionExplanations": [
+        "Incorrect — the notes reconcile this precisely via the memory-mapped I/O concept; there's no contradiction.",
+        "Correct — this is exactly the 'Senior Insight' explanation given for memory-mapped I/O.",
+        "GPIO/timer registers are not literally RAM; they are device registers exposed at addresses in the address space.",
+        "There is no disk controller involved in direct GPIO/timer register access."
+      ],
+      "relatedConcepts": ["memory-mapped I/O", "GPIO", "DMA", "embedded C"],
+      "sourceTopic": "Disk",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-computing-022",
+      "subject": "C++",
+      "topic": "Computing Fundamentals",
+      "subtopic": "Diagnosing boot failures by stage",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A machine powers on, the fans spin, but nothing appears on screen and POST never completes. A second machine shows 'GRUB not found'. A third machine shows a kernel panic message. Which diagnosis correctly separates these three failure stages?",
+      "code": null,
+      "options": [
+        "All three are OS-level software bugs and should be fixed by reinstalling the OS",
+        "Machine 1: hardware/firmware failure before POST completes; Machine 2: bootloader-stage failure (bootloader missing/corrupt, independent of the kernel); Machine 3: kernel-stage failure, after the bootloader successfully handed off",
+        "All three are caused by a corrupted systemd configuration",
+        "Machine 1 and 2 are the same failure; only Machine 3 is different"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Understanding the exact boot stages lets you localize the failure: no POST = firmware/hardware issue before any OS code runs; 'GRUB not found' = the bootloader stage failed (per Common Mistake #4, GRUB is separate from the kernel); kernel panic = the bootloader succeeded but the kernel itself failed, a later and distinct stage.",
+      "optionExplanations": [
+        "Incorrect — a POST failure in particular is a hardware/firmware issue, not something an OS reinstall can fix (Common Mistake #6).",
+        "Correct — this precisely separates firmware, bootloader, and kernel failure stages as the notes emphasize is critical for diagnosis.",
+        "systemd runs only after a successful kernel boot, so it cannot explain any of these three symptoms.",
+        "These are three genuinely distinct stages (firmware, bootloader, kernel) and should not be conflated."
+      ],
+      "relatedConcepts": ["boot stages", "POST", "bootloader", "kernel panic", "troubleshooting"],
+      "sourceTopic": "Common Mistakes",
+      "sourceFile": "0.1-ComputingSystem-Histroy Programming.html",
+      "languageStandard": "N/A"
+    }
+  ]
+}

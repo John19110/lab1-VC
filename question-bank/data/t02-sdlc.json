@@ -1,0 +1,652 @@
+{
+  "topicId": "t02",
+  "topic": "Software Development Lifecycle",
+  "subject": "C++",
+  "sourceFile": "0.2-Notes2026-SDCL.html",
+  "questions": [
+    {
+      "id": "cpp-sdlc-001",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "SDLC phases overview",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the correct order of the seven SDLC phases shown in the notes?",
+      "code": null,
+      "options": [
+        "Design → Planning → Implementation → Testing → Deployment → Maintenance → Documentation",
+        "Planning & Requirements → Design → Implementation → Testing → Deployment → Maintenance → Documentation",
+        "Testing → Planning → Design → Deployment → Implementation → Maintenance → Documentation",
+        "Implementation → Testing → Planning → Design → Deployment → Documentation → Maintenance"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The SDLC flowchart in the notes runs: 1. Planning & Requirement Analysis → 2. Design → 3. Implementation → 4. Testing → 5. Deployment → 6. Maintenance → 7. Documentation.",
+      "optionExplanations": [
+        "Incorrect — Planning & Requirements must come before Design, not after.",
+        "Correct — this matches the documented SDLC flow exactly.",
+        "Incorrect — Testing cannot occur before Planning, Design, and Implementation.",
+        "Incorrect — Implementation cannot precede Planning and Design."
+      ],
+      "relatedConcepts": ["SDLC", "lifecycle phases"],
+      "sourceTopic": "SDCL Software Development Life Cycle",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-002",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Functional vs non-functional requirements",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "Which statement correctly distinguishes Functional Requirements (FR) from Non-Functional Requirements (NFR)?",
+      "code": null,
+      "options": [
+        "FR define what the system does; NFR define how well it does it (e.g., performance, security)",
+        "FR are about UI colors; NFR are about database schema",
+        "FR are optional; NFR are mandatory",
+        "FR and NFR are two names for the same thing"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'Functional Requirements define what the system does. Non-Functional Requirements define how well it does it,' giving examples like 'User can login' (FR) vs '95% of login requests must respond within 500ms' (NFR).",
+      "optionExplanations": [
+        "Correct — this is the exact definition given in the notes.",
+        "This is not how FR/NFR are distinguished in the notes; both can relate to many aspects of the system.",
+        "The notes don't frame FR as optional; both requirement types matter for the product.",
+        "They are explicitly presented as two distinct categories with different concerns."
+      ],
+      "relatedConcepts": ["functional requirements", "non-functional requirements"],
+      "sourceTopic": "1.c Phase 2 — Requirements Analysis",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-003",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Feasibility study types",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which of these is NOT one of the four feasibility types listed in the Planning phase?",
+      "code": null,
+      "options": [
+        "Technical Feasibility",
+        "Economic Feasibility",
+        "Operational Feasibility",
+        "Alphabetical Feasibility"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The four feasibility types in the notes are Technical, Economic, Operational, and Schedule Feasibility. 'Alphabetical Feasibility' is not a real category.",
+      "optionExplanations": [
+        "This is a real feasibility type: do we have the required technology/expertise?",
+        "This is a real feasibility type: is the project worth its cost?",
+        "This is a real feasibility type: can users/organization actually use it?",
+        "Correct — this is not a real feasibility category; the fourth real one is Schedule Feasibility."
+      ],
+      "relatedConcepts": ["feasibility study", "planning phase"],
+      "sourceTopic": "1.b Feasibility Study",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-004",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "User stories and acceptance criteria",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "In Agile, what format is typically used to write acceptance criteria for a user story?",
+      "code": null,
+      "options": [
+        "Given / When / Then",
+        "If / Else / Return",
+        "Input / Process / Output",
+        "Plan / Do / Check / Act"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes show acceptance criteria written as Given (precondition) / When (action) / Then (expected result), e.g., 'Given an active order, When the customer opens tracking, Then status is displayed.'",
+      "optionExplanations": [
+        "Correct — Given/When/Then is the documented acceptance-criteria format.",
+        "This is a programming control-flow construct, not an acceptance-criteria format.",
+        "This is a generic systems-model description, not the Agile acceptance-criteria format shown.",
+        "This is the PDCA quality-management cycle, not what the notes use for acceptance criteria."
+      ],
+      "relatedConcepts": ["user stories", "acceptance criteria", "Agile"],
+      "sourceTopic": "1.c Phase 2 — Requirements Analysis",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-005",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "GUI vs CLI",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "Why do servers typically run a CLI (TTY) instead of a GUI?",
+      "code": null,
+      "options": [
+        "Because CLI uses less resource usage than a graphical interface",
+        "Because servers cannot physically connect a monitor",
+        "Because CLI is a newer technology than GUI",
+        "Because GUI commands cannot be automated"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state servers typically run CLI instead of GUI because of less resource usage, and that CLI is fast, powerful, and consistent across distributions (supporting remote access via SSH).",
+      "optionExplanations": [
+        "Correct — resource efficiency is the stated reason in the notes.",
+        "Physical monitor connection is not the reason given; it's about resource usage and remote access.",
+        "CLI predates GUI historically; 'newer' is not accurate or the stated reason.",
+        "Automation capability is not the reason cited in the notes for this choice."
+      ],
+      "relatedConcepts": ["CLI", "GUI", "servers"],
+      "sourceTopic": "C.2 - CLI (Command Line Interface)",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-006",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "API request structure",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which of these is part of a typical API REQUEST, according to the notes?",
+      "code": null,
+      "options": [
+        "Status Code",
+        "URL/Endpoint, HTTP Method, Headers, and Body",
+        "Response Body only",
+        "Database schema"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes list an API request as containing: URL/Endpoint, Method (GET/POST/PUT/DELETE), Headers, and Body (for POST/PUT). The Status Code belongs to the response.",
+      "optionExplanations": [
+        "A Status Code (e.g., 200 OK) is part of the response, not the request.",
+        "Correct — these four elements make up a typical API request per the notes.",
+        "Response Body is part of the response, not the request, and a request has more than just a body.",
+        "Database schema is a design-phase concept, unrelated to a single API request's structure."
+      ],
+      "relatedConcepts": ["API", "HTTP request"],
+      "sourceTopic": "C.3.3. API Request & Response Structure",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-007",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Testing pyramid",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "In the testing pyramid shown in the notes, which test type should have the LARGEST number of tests (forms the base)?",
+      "code": null,
+      "options": [
+        "End-to-End (E2E) tests",
+        "Integration tests",
+        "Unit tests",
+        "Acceptance tests"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The testing pyramid places Unit Tests at the wide base, Integration tests in the middle, and E2E tests at the narrow top — meaning you should have the most unit tests and fewest E2E tests.",
+      "optionExplanations": [
+        "E2E tests sit at the narrow top of the pyramid — there should be the fewest of these.",
+        "Integration tests sit in the middle layer, more than E2E but fewer than unit tests.",
+        "Correct — Unit tests form the wide base of the pyramid, meaning the most tests should be unit tests.",
+        "Acceptance tests are a non-functional/validation category, not the pyramid's base layer."
+      ],
+      "relatedConcepts": ["testing pyramid", "unit testing", "integration testing"],
+      "sourceTopic": "4.Testing",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-008",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Maintenance types",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "A team updates their payment integration code because the external payment provider changed its API. What type of maintenance is this?",
+      "code": null,
+      "options": [
+        "Corrective Maintenance (fixing a bug)",
+        "Adaptive Maintenance (reacting to external changes)",
+        "Perfective Maintenance (making good code better)",
+        "Preventive Documentation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes define Adaptive Maintenance as reacting when 'everything outside your code changed,' specifically giving the example: 'The external payment provider changed their API, so you must update your integration.'",
+      "optionExplanations": [
+        "Corrective maintenance fixes bugs in your own code (e.g., 'payment sometimes fails'), not external API changes.",
+        "Correct — this exact scenario (external payment provider API change) is the example given for Adaptive Maintenance.",
+        "Perfective maintenance is about improving already-working code's performance or UX, not reacting to external changes.",
+        "'Preventive Documentation' is not a maintenance category defined in the notes."
+      ],
+      "relatedConcepts": ["adaptive maintenance", "maintenance types"],
+      "sourceTopic": "6.maintance",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-009",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Monitoring vs observability",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "Which statement correctly distinguishes Monitoring from Observability?",
+      "code": null,
+      "options": [
+        "Monitoring tells you 'is the system broken?' for expected problems; Observability helps you find and understand problems you never expected",
+        "Monitoring and Observability are identical concepts with different names",
+        "Monitoring requires logs, metrics, and traces; Observability only needs a dashboard",
+        "Observability is only used before deployment; Monitoring is only used after deployment"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state Monitoring answers 'Is the system broken?' using known thresholds (CPU > 90%?, Server Down?), while Observability answers 'Why is the system broken?' using detailed logs/metrics/traces, even for brand-new failure types.",
+      "optionExplanations": [
+        "Correct — this matches the 'expected problems' vs 'problems you never expected' distinction from the notes.",
+        "The notes explicitly separate these as answering different questions ('Is it broken?' vs 'Why is it broken?').",
+        "It's actually Observability that relies on logs, metrics, and traces for deep understanding; monitoring uses simpler threshold checks.",
+        "Both monitoring and observability are primarily post-deployment, production-time practices."
+      ],
+      "relatedConcepts": ["monitoring", "observability"],
+      "sourceTopic": "Monitoring vs Observability",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-010",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "SDLC models",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which SDLC model is described as linear and sequential, where each phase must be completed before the next begins?",
+      "code": null,
+      "options": [
+        "Agile",
+        "Waterfall",
+        "V-Model",
+        "Scrum sprints"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes describe Waterfall as 'a linear and sequential software development methodology where each phase must be completed before the next one begins.'",
+      "optionExplanations": [
+        "Agile is explicitly described as iterative and incremental, the opposite of strictly linear.",
+        "Correct — this is the literal definition of Waterfall given in the notes.",
+        "V-Model extends Waterfall with paired testing phases; it is not the model described by this basic linear definition alone.",
+        "Scrum sprints are an Agile implementation detail, not this strictly sequential model."
+      ],
+      "relatedConcepts": ["Waterfall model", "SDLC models"],
+      "sourceTopic": "Waterfall",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-011",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Design phase scope",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes distinguish 'Requirements' from 'Design' with the phrase 'Requirements = WHAT, Design = HOW.' What does this mean in practice?",
+      "code": null,
+      "options": [
+        "Requirements describe the architecture and database schema; Design describes user stories",
+        "Requirements describe what the system should do (e.g., 'user can log in'); Design describes how it will be built (e.g., architecture, database choice, APIs)",
+        "Requirements and Design happen simultaneously and cannot be separated",
+        "Design always comes before Requirements in the SDLC"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Requirements Analysis answers 'What should the system do?' while Design answers 'How will we implement it?' — covering architecture, database design, and UI/UX, as shown in the notes.",
+      "optionExplanations": [
+        "This reverses the definitions; architecture/schema belong to Design, and user stories belong to Requirements.",
+        "Correct — this matches the explicit WHAT vs HOW framing used in the notes.",
+        "The notes present them as sequential, distinct phases (Requirements then Design) in the SDLC flow.",
+        "The SDLC flow explicitly places Requirements before Design, not the reverse."
+      ],
+      "relatedConcepts": ["requirements analysis", "design phase"],
+      "sourceTopic": "1.c Phase 2 — Requirements Analysis",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-012",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Architecture trade-offs: caching",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes list caching as a design decision with both pros and cons. Which pairing correctly reflects the notes?",
+      "code": null,
+      "options": [
+        "Pro: better performance by skipping the database; Con: stale/expired data and cache invalidation complexity",
+        "Pro: guarantees data is always perfectly fresh; Con: it has no performance impact",
+        "Pro: eliminates the need for a database entirely; Con: increases network latency only",
+        "Pro: removes all complexity from the system; Con: it costs nothing"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes list caching's advantages as improved performance, reduced database load, and better UX, while disadvantages include complexity/overhead, stale data, cache invalidation difficulty, and memory cost.",
+      "optionExplanations": [
+        "Correct — this matches the documented pros (performance, reduced load) and cons (stale data, invalidation) of caching.",
+        "Incorrect — caching introduces the risk of stale data, it doesn't guarantee freshness, and it does improve performance.",
+        "Caching does not eliminate the database; it reduces trips to it, and the notes list memory cost, not just latency, as a con.",
+        "The notes explicitly list added complexity and memory cost as real downsides of caching."
+      ],
+      "relatedConcepts": ["caching", "architecture decisions", "trade-offs"],
+      "sourceTopic": "Architecture Decisions",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-013",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Microservices trade-offs",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Which of the following is listed as a DISADVANTAGE of a microservices architecture in the notes?",
+      "code": null,
+      "options": [
+        "Independent deployment of services",
+        "Easier scalability per service",
+        "Increased network complexity and distributed failures across many servers",
+        "Microservices eliminate the need for DevOps"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes list microservices disadvantages as network complexity (latency across servers), observability complexity, distributed/domino-effect failures, and DevOps overhead (managing many servers).",
+      "optionExplanations": [
+        "Independent deployment is listed as an advantage of microservices, not a disadvantage.",
+        "Scalability is listed as an advantage of microservices, not a disadvantage.",
+        "Correct — network complexity and distributed failures are explicitly listed as microservices disadvantages.",
+        "The notes list DevOps overhead ('babysitting for 20 servers') as increased, not eliminated, with microservices."
+      ],
+      "relatedConcepts": ["microservices", "architecture trade-offs"],
+      "sourceTopic": "Architecture Decisions",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-014",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "API style comparison",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Which API style is best matched with its description according to the notes' comparison table?",
+      "code": null,
+      "options": [
+        "REST — Pub/Sub style over TCP, best for IoT/sensors",
+        "gRPC — RPC style over HTTP/2 using Protocol Buffers, best for microservices",
+        "SOAP — JSON format, request-response style, best for web/mobile",
+        "WebSocket — Query-based style over HTTP, best for flexible data fetching"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The API style table maps: REST (HTTP/JSON/Request-Response, web/mobile), WebSocket (TCP/Text-Binary/Full-Duplex, real-time apps), GraphQL (HTTP/JSON/Query-based, flexible fetching), SOAP (HTTP-SOAP/XML/Contract-based, enterprise), MQTT (TCP/Binary/Pub-Sub, IoT), gRPC (HTTP/2/ProtoBuf/RPC, microservices).",
+      "optionExplanations": [
+        "REST is Request-Response over HTTP with JSON, not Pub/Sub over TCP — that describes MQTT.",
+        "Correct — gRPC is exactly described as RPC-style over HTTP/2 using Protocol Buffers, ideal for microservices.",
+        "SOAP uses XML, not JSON, and is contract-based for enterprise systems, not best for general web/mobile.",
+        "WebSocket is full-duplex over TCP, not a query-based HTTP style — that describes GraphQL."
+      ],
+      "relatedConcepts": ["REST", "gRPC", "API styles"],
+      "sourceTopic": "C.3.4. API Style",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-015",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "V-Model phase mapping",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "In the V-Model, which testing phase corresponds to the 'Requirement Analysis' development phase?",
+      "code": null,
+      "options": [
+        "Unit Testing",
+        "Integration Testing",
+        "System Testing",
+        "Acceptance Testing"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The V-Model pairs each development phase with a testing phase: Requirement Analysis ↔ Acceptance Testing, System Design ↔ System Testing, High-Level Design ↔ Integration Testing, Low-Level Design ↔ Unit Testing.",
+      "optionExplanations": [
+        "Unit Testing corresponds to Low-Level Design, not Requirement Analysis.",
+        "Integration Testing corresponds to High-Level Design, not Requirement Analysis.",
+        "System Testing corresponds to System Design, not Requirement Analysis.",
+        "Correct — Acceptance Testing is explicitly paired with Requirement Analysis in the V-Model table."
+      ],
+      "relatedConcepts": ["V-Model", "verification", "validation"],
+      "sourceTopic": "V-Model",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-016",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "CI vs CD",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "The notes include the joke 'Works on my machine 😂' under Continuous Integration. What point is this making?",
+      "code": null,
+      "options": [
+        "That CI is unnecessary if your own machine works fine",
+        "That if software only works on one developer's machine, it effectively doesn't work — CI exists to catch integration issues across environments early",
+        "That CI replaces the need for testing entirely",
+        "That CD and CI are unrelated to each other"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes follow the joke with 'If it only works on your machine, it doesn't work' — emphasizing CI's purpose: continuously merging and testing code so integration problems surface quickly rather than only on one person's setup.",
+      "optionExplanations": [
+        "This misses the point — the joke is a criticism of relying on one machine's behavior, not an endorsement.",
+        "Correct — this captures the stated moral: code must work beyond a single developer's environment, which is CI's purpose.",
+        "CI complements testing (via Commit → Build → Test → Package) rather than replacing it.",
+        "The notes present CI and CD together as a connected pipeline (Commit → Build → Test → Deploy), not as unrelated."
+      ],
+      "relatedConcepts": ["CI/CD", "continuous integration"],
+      "sourceTopic": "5.Deployment and production",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-017",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Observability example trace",
+      "difficulty": "medium",
+      "type": "practical-scenario",
+      "question": "A user reports 'Checkout is slow.' A trace shows API: 20ms, Order: 40ms, Payment: 3.8s, Database: 30ms. Which practice allowed the team to pinpoint the exact bottleneck?",
+      "code": null,
+      "options": [
+        "Monitoring alone, by checking if the server is down",
+        "Observability — using detailed logs, metrics, and distributed traces to see internal timing across each service",
+        "Guessing based on the overall page load time",
+        "Reading the source code line by line in production"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This exact example is used in the notes to illustrate Observability: logs, metrics, and a trace breaking down time spent in each service reveal that the Payment Service is the 3.8-second bottleneck — something simple uptime monitoring would not show.",
+      "optionExplanations": [
+        "Monitoring only answers 'is the system broken?' (e.g., CPU/disk/server status), not where the 3.8s is being spent.",
+        "Correct — this is precisely the example used to illustrate how observability (logs/metrics/traces) finds the root cause.",
+        "The example gives an exact, traced breakdown — it is not a guess.",
+        "Reading source code in production isn't how the bottleneck was found in this example; the trace data revealed it."
+      ],
+      "relatedConcepts": ["observability", "distributed tracing", "performance debugging"],
+      "sourceTopic": "Observability",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-018",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Why requirements must be testable",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes state: 'A requirement without acceptance criteria is open to interpretation.' Why does this matter for a team?",
+      "code": null,
+      "options": [
+        "Because without clear Given/When/Then criteria, different team members can disagree about whether a feature is 'done' or correct",
+        "Because acceptance criteria are only needed for non-functional requirements",
+        "Because requirements without acceptance criteria compile faster",
+        "Because acceptance criteria replace the need for a user story entirely"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Without concrete, testable acceptance criteria, a requirement is ambiguous — teams cannot objectively verify whether the implementation satisfies the original intent, leading to disputes and rework.",
+      "optionExplanations": [
+        "Correct — ambiguity about 'done' is exactly the problem that concrete acceptance criteria solve.",
+        "The notes apply this principle to requirements generally (user stories), not just NFRs.",
+        "This is a nonsensical, unrelated claim; requirements have no bearing on compilation.",
+        "Acceptance criteria complement the user story (Given/When/Then alongside As a/I want/So that), not replace it."
+      ],
+      "relatedConcepts": ["acceptance criteria", "requirements ambiguity"],
+      "sourceTopic": "1.c Phase 2 — Requirements Analysis",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-019",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Junior vs Senior mindset",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The summary table contrasts a Junior asking 'How do I code it?' with a Senior asking different questions. Which best reflects the Senior mindset described?",
+      "code": null,
+      "options": [
+        "A Senior focuses only on writing code faster than a Junior",
+        "A Senior asks why the project is being built, what the trade-offs are, how it will scale, what can fail, and how it will be maintained",
+        "A Senior never writes code, only attends meetings",
+        "A Senior and Junior have identical priorities, just different salaries"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly list the Senior's questions: 'WHY are we building it?', 'What are the TRADE-OFFS?', 'How will it SCALE?', 'What can FAIL?', 'How will we MAINTAIN it?' — a broader systems and lifecycle view beyond just coding.",
+      "optionExplanations": [
+        "Speed of coding is not the distinction being made; it's about scope of thinking (why, trade-offs, scaling, failure, maintenance).",
+        "Correct — this list matches the Senior's questions given verbatim in the notes' summary.",
+        "The notes don't claim Seniors stop coding; the point is about their broader questions, not role exclusivity.",
+        "The notes explicitly draw a distinction in mindset/priorities between Junior, Mid, and Senior levels."
+      ],
+      "relatedConcepts": ["engineering mindset", "SDLC summary"],
+      "sourceTopic": "SUMMARY",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-020",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Code review workflow",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "According to the documented Git/code-review workflow, what is the correct sequence of steps?",
+      "code": null,
+      "options": [
+        "Merge → Approve → Code Review → Pull Request → Push → Commit → Code",
+        "Code → Commit → Push → Pull Request → Code Review → Changes → Approve → Merge",
+        "Code → Merge → Commit → Push → Approve",
+        "Pull Request → Code → Commit → Merge → Push"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The documented workflow is: Code → Commit → Push → Pull Request → Code Review → Changes → Approve → Merge, reflecting the principle that 'code is written once, but read many times.'",
+      "optionExplanations": [
+        "This reverses the entire workflow; Merge must be the last step, not the first.",
+        "Correct — this matches the documented sequence exactly.",
+        "This skips Pull Request, Code Review, and Approve, which are essential steps shown in the notes.",
+        "A Pull Request requires committed and pushed code first; it cannot be the very first step."
+      ],
+      "relatedConcepts": ["code review", "version control", "pull request"],
+      "sourceTopic": "Code Review",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-021",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Choosing architecture under trade-offs",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A startup with 3 engineers is building an MVP under tight deadlines, expecting low traffic for the first year. Based on the documented trade-offs of caching and microservices, which approach best fits the documented engineering principle that 'every engineering decision is a trade-off'?",
+      "code": null,
+      "options": [
+        "Adopt a full microservices architecture immediately with aggressive caching everywhere, since advanced patterns always indicate better engineering",
+        "Favor a simpler architecture initially, since microservices add network/observability/DevOps overhead that doesn't pay off at low scale with a tiny team, and introduce caching only where its performance benefit clearly outweighs invalidation/complexity costs",
+        "Avoid any caching or service separation forever, since all trade-offs are negative",
+        "The choice doesn't matter because SDLC design decisions have no real-world cost"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes frame architecture decisions explicitly as trade-offs: microservices' overhead (network complexity, observability complexity, DevOps burden) is a poor fit for a 3-person team with low initial traffic, and caching should be adopted only when its performance gain outweighs its documented costs (complexity, stale data, invalidation, memory).",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly list real costs of microservices (network/observability/DevOps overhead) that a tiny team at low scale would struggle to pay for.",
+        "Correct — this reflects the notes' core message that decisions must weigh documented gains against documented costs, matched to actual team size and scale.",
+        "This overcorrects; caching and service separation have real documented benefits too, so 'never' is also wrong.",
+        "The notes explicitly frame architecture decisions as real trade-offs with gains and costs, not costless or inconsequential choices."
+      ],
+      "relatedConcepts": ["architecture trade-offs", "microservices", "caching", "scaling decisions"],
+      "sourceTopic": "Architecture Decisions",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-022",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Linking maintenance type to lifecycle stage",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "Six months after deployment, a company: (1) fixes a bug where payment sometimes fails, (2) updates code because the OS platform was upgraded, and (3) improves the UI to make checkout faster to use. Match each action to its correct maintenance type.",
+      "code": null,
+      "options": [
+        "(1) Corrective, (2) Adaptive, (3) Perfective",
+        "(1) Adaptive, (2) Perfective, (3) Corrective",
+        "(1) Perfective, (2) Corrective, (3) Adaptive",
+        "All three are the same type: Corrective Maintenance"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Corrective Maintenance fixes bugs (payment failing); Adaptive Maintenance responds to external/platform changes (OS upgrade); Perfective Maintenance improves already-working systems (better UX/performance) — exactly matching the notes' three definitions and examples.",
+      "optionExplanations": [
+        "Correct — this matches Corrective (bug fix), Adaptive (OS/platform change), and Perfective (UX improvement) definitions exactly.",
+        "This mismatches all three categories against their defining examples in the notes.",
+        "This mismatches all three categories; none of these pairings match the notes' definitions.",
+        "The notes clearly separate these into three distinct categories with different triggers (bugs vs external change vs improvement)."
+      ],
+      "relatedConcepts": ["corrective maintenance", "adaptive maintenance", "perfective maintenance"],
+      "sourceTopic": "6.maintance",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-sdlc-023",
+      "subject": "C++",
+      "topic": "Software Development Lifecycle",
+      "subtopic": "Choosing a model under changing requirements",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A client cannot fully specify requirements upfront and expects frequent changes and feedback throughout development. Based on the documented characteristics of Waterfall, V-Model, and Agile, which model best fits, and why?",
+      "code": null,
+      "options": [
+        "Waterfall, because each phase must be completed before the next, which handles changing requirements well",
+        "V-Model, because it only adds more testing phases on top of Waterfall's sequential, hard-to-change structure",
+        "Agile, because it is iterative/incremental, done in sprints, emphasizes flexibility and continuous customer feedback, allowing changes throughout development",
+        "None of these models can accommodate a client with evolving requirements"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes describe Agile as explicitly built for this scenario: 'iterative and incremental... emphasizes flexibility, collaboration, and customer feedback, allowing for changes throughout the development process' — unlike Waterfall/V-Model's strictly sequential, hard-to-revisit phases.",
+      "optionExplanations": [
+        "Incorrect — Waterfall's defining trait is that each phase is locked in before the next begins, which handles changing requirements poorly, not well.",
+        "Incorrect — V-Model inherits Waterfall's sequential rigidity (just paired with testing phases), so it shares the same weakness with evolving requirements.",
+        "Correct — Agile's documented strengths (iterative sprints, flexibility, continuous feedback) directly address this exact scenario.",
+        "Agile is explicitly documented as designed to accommodate evolving requirements through sprints and feedback loops."
+      ],
+      "relatedConcepts": ["Agile", "Waterfall", "V-Model", "SDLC model selection"],
+      "sourceTopic": "Agile",
+      "sourceFile": "0.2-Notes2026-SDCL.html",
+      "languageStandard": "N/A"
+    }
+  ]
+}

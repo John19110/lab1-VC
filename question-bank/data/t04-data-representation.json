@@ -1,0 +1,671 @@
+{
+  "topicId": "t04",
+  "topic": "Data Representation",
+  "subject": "C++",
+  "sourceFile": "1.2-Notes2026-Data and Memory.html",
+  "questions": [
+    {
+      "id": "cpp-datarep-001",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Units of information",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the smallest unit of data/information, according to the notes?",
+      "code": null,
+      "options": ["Byte", "Bit", "Nibble", "Word"],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'smallest unit of data -> bit [0 or 1]', and 8 bits make up 1 byte.",
+      "optionExplanations": [
+        "A byte is 8 bits — larger than the smallest unit.",
+        "Correct — a bit (a single 0 or 1) is explicitly named the smallest unit of data.",
+        "A nibble (4 bits) is not mentioned in these notes as the smallest unit.",
+        "A word is a CPU-register-sized grouping, much larger than a single bit."
+      ],
+      "relatedConcepts": ["bit", "byte", "units of information"],
+      "sourceTopic": "Type of Data?",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-002",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Byte/Kilobyte relationship",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "According to the notes' units table, how many bytes make up 1 KiloByte?",
+      "code": null,
+      "options": ["100 bytes", "1000 bytes", "1024 bytes", "8 bytes"],
+      "correctAnswer": 2,
+      "explanation": "The notes list: 8 bit → 1 Byte, and 1024 Byte → 1 KiloByte (binary/IEC-style convention used throughout the unit chain).",
+      "optionExplanations": [
+        "100 is not the conversion factor used in the notes.",
+        "1000 is the decimal/SI convention, but the notes explicitly use 1024 for each step.",
+        "Correct — the notes explicitly state 1024 Byte → KiloByte.",
+        "8 bytes is far too small; 8 bits make a byte, not 8 bytes a kilobyte."
+      ],
+      "relatedConcepts": ["byte", "kilobyte", "units of information"],
+      "sourceTopic": "Type of Data?",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-003",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Character encoding",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "According to the notes' ASCII table, what binary value represents the character 'A'?",
+      "code": null,
+      "options": ["00000000", "01000001", "11111111", "01100001"],
+      "correctAnswer": 1,
+      "explanation": "The notes show 'A' → 65 in decimal, which is 01000001 in binary (ASCII/Unicode encoding), matching the char storage example.",
+      "optionExplanations": [
+        "This is all zeros, representing decimal 0, not the character 'A'.",
+        "Correct — this is exactly the binary shown for 'A' (ASCII code 65) in the notes.",
+        "This is all ones (255), not the ASCII code for 'A'.",
+        "This value (97) is the ASCII code for lowercase 'a', not uppercase 'A'."
+      ],
+      "relatedConcepts": ["ASCII", "character encoding", "char type"],
+      "sourceTopic": "🔡 2. Text",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-004",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "C-string null terminator",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "According to the notes' example storing the string \"CAT\" in memory, what value terminates the character sequence?",
+      "code": null,
+      "options": [
+        "The character 'Z'",
+        "A null terminator with ASCII value 0 (00000000)",
+        "The number 255",
+        "There is no terminator; C-strings have a fixed length header instead"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show the memory layout for \"CAT\" as C(67), A(65), T(84), followed by '\\0' (null terminator) with value 0, stored at the address right after the last character.",
+      "optionExplanations": [
+        "'Z' is not used as a terminator in C-style strings.",
+        "Correct — the notes explicitly show the null terminator ('\\0', value 0) ending the character sequence.",
+        "255 is not the terminator value used; the terminator is 0.",
+        "C-strings in the notes use a null terminator, not a length-prefixed header."
+      ],
+      "relatedConcepts": ["C-string", "null terminator", "character arrays"],
+      "sourceTopic": "🔡 2. Text",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-005",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Integer storage size",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "According to the integer types table in the notes, what is the typical size of a C++ 'int'?",
+      "code": null,
+      "options": ["1 byte (8 bits)", "2 bytes (16 bits)", "4 bytes (32 bits)", "16 bytes (128 bits)"],
+      "correctAnswer": 2,
+      "explanation": "The notes' integer table lists 'int' as 4 bytes (32 bits) typical size, storing values like 25 in 2's complement for negatives.",
+      "optionExplanations": [
+        "1 byte is listed for 'char', not 'int'.",
+        "2 bytes is listed for 'short', not 'int'.",
+        "Correct — the notes list 'int' as 4 bytes (32 bits) typical size.",
+        "16 bytes is far larger than any standard integer type shown in the notes."
+      ],
+      "relatedConcepts": ["int", "integer size", "data types"],
+      "sourceTopic": "Integers type",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-006",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "IEEE 754 floating point",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What standard format does the notes say is used to store floating-point numbers like 'float' and 'double'?",
+      "code": null,
+      "options": [
+        "2's complement only",
+        "IEEE 754 (sign bit + exponent + mantissa)",
+        "ASCII encoding",
+        "RGB encoding"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state floating point numbers use 'IEEE 754 format: 1 sign bit, exponent, and mantissa,' with float using 8 exponent/23 mantissa bits and double using 11 exponent/52 mantissa bits.",
+      "optionExplanations": [
+        "2's complement is used for signed integers, not floating-point numbers.",
+        "Correct — IEEE 754 (sign, exponent, mantissa) is the exact format cited for float/double.",
+        "ASCII is a character encoding, unrelated to numeric floating-point storage.",
+        "RGB encoding is used for colors, not for storing floating-point numbers."
+      ],
+      "relatedConcepts": ["IEEE 754", "floating point", "float", "double"],
+      "sourceTopic": "🧮 1. Numbers",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-007",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "RGB color representation",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "According to the notes, how many bytes are needed to represent one pixel's color using standard RGB encoding?",
+      "code": null,
+      "options": ["1 byte", "2 bytes", "3 bytes (24 bits total — one byte per channel)", "8 bytes"],
+      "correctAnswer": 2,
+      "explanation": "The notes state: 'Each color channel is typically 1 byte (8 bits) -> total 24 bits per pixel. So, one pixel = 24 bits = 3 bytes' (one byte each for Red, Green, Blue).",
+      "optionExplanations": [
+        "1 byte can only represent one channel (0-255), not a full RGB color.",
+        "2 bytes is not enough to hold three 8-bit channels.",
+        "Correct — the notes explicitly state one pixel = 24 bits = 3 bytes (R, G, B channels).",
+        "8 bytes is far more than the documented 3-byte-per-pixel RGB requirement."
+      ],
+      "relatedConcepts": ["RGB", "pixel", "color representation"],
+      "sourceTopic": "🎨 3. Colors",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-008",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Images as pixel grids",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "How does the notes describe how a digital image is represented in memory?",
+      "code": null,
+      "options": [
+        "As a single large floating-point number",
+        "As a matrix/grid of pixels, where each pixel stores RGB color information",
+        "As plain ASCII text describing the scene",
+        "As a single byte regardless of resolution"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Images are made up of pixels, and each pixel stores color information (RGB)... Images ==> Matrix of Color ==> Binary,' with a worked example of a 100x100 image = 10,000 pixels x 3 bytes = 30,000 bytes.",
+      "optionExplanations": [
+        "Images are represented as grids of pixel color values, not a single float.",
+        "Correct — this matches the notes' description of images as a pixel matrix of RGB values.",
+        "Images are binary pixel data, not textual descriptions, in this storage model.",
+        "Image size scales with resolution (e.g., 30,000 bytes for a 100x100 image), not a fixed single byte."
+      ],
+      "relatedConcepts": ["image representation", "pixels", "RGB matrix"],
+      "sourceTopic": "🖼️ 4. Images",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-009",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Audio sample properties",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which two properties does the notes say determine the quality/size of digital audio?",
+      "code": null,
+      "options": [
+        "Sample Rate and Bit Depth",
+        "Frame rate and resolution",
+        "RGB depth and pixel count",
+        "File extension and codec name only"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes list audio properties as Sample Rate (samples per second, e.g., 44,100 Hz) and Bit Depth (bits per sample, e.g., 16-bit), plus Channels (mono/stereo).",
+      "optionExplanations": [
+        "Correct — Sample Rate and Bit Depth are explicitly listed as the key audio properties.",
+        "Frame rate and resolution describe video, not audio, in these notes.",
+        "RGB depth and pixel count describe images, not audio.",
+        "The notes describe audio using sample rate/bit depth/channels, not file extension."
+      ],
+      "relatedConcepts": ["audio encoding", "sample rate", "bit depth"],
+      "sourceTopic": "🎧 5. Audio",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-010",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Video as frames plus audio",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: According to the notes, a video file is fundamentally a sequence of image frames combined with an audio stream.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'A video = sequence of images (frames) + audio... Each frame is like an image (pixels), and they are shown quickly (e.g. 30 fps). Audio is stored alongside it.'",
+      "optionExplanations": [
+        "Correct — this is exactly how the notes define video data representation.",
+        "Incorrect — the notes explicitly define video as frames (images) plus an audio stream."
+      ],
+      "relatedConcepts": ["video representation", "frames", "audio stream"],
+      "sourceTopic": "6. Videos",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-011",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Decimal to binary conversion",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Following the repeated-division-by-2 method shown in the notes for converting decimal 127 to binary, what is the resulting binary value?",
+      "code": "127 / 2 = 63 remainder 1\n63  / 2 = 31 remainder 1\n31  / 2 = 15 remainder 1\n15  / 2 = 7  remainder 1\n7   / 2 = 3  remainder 1\n3   / 2 = 1  remainder 1\n1   / 2 = 0  remainder 1",
+      "options": [
+        "11111111",
+        "01111111",
+        "10000000",
+        "11111110"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Reading the remainders bottom-to-top gives 1111111 (seven 1s), and the notes show this padded as '0111 1111' for an 8-bit byte, representing decimal 127.",
+      "optionExplanations": [
+        "This would be 255 in decimal (eight 1s), not 127.",
+        "Correct — reversing the remainders gives 1111111, padded to 8 bits as 01111111, matching the notes' table (128 64 32 16 8 4 2 1 -> 0 1 1 1 1 1 1 1).",
+        "This would be 128 in decimal, not 127.",
+        "This would be 254, not 127, and doesn't match the remainder sequence."
+      ],
+      "relatedConcepts": ["decimal to binary", "number conversion"],
+      "sourceTopic": "Number Decimal to binary",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-012",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Hexadecimal digit mapping",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "According to the notes' hex-to-binary mapping, what 4-bit binary value corresponds to hexadecimal digit 'C'?",
+      "code": null,
+      "options": ["1010", "1100", "1111", "0011"],
+      "correctAnswer": 1,
+      "explanation": "The notes map hex digits directly: (A→1010), (B→1011), (C→1100), (D→1101), (E→1110), (F→1111). So 'C' maps to 1100.",
+      "optionExplanations": [
+        "1010 corresponds to hex 'A', not 'C'.",
+        "Correct — this matches the notes' explicit mapping of C → 1100.",
+        "1111 corresponds to hex 'F', not 'C'.",
+        "0011 corresponds to hex '3', not 'C'."
+      ],
+      "relatedConcepts": ["hexadecimal", "binary conversion"],
+      "sourceTopic": "Hex Decimal",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-013",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Why floats use IEEE 754 instead of plain binary",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Integers like 25 are stored as straightforward 2's-complement binary, but the notes show 12.5 stored as '0 10000010 10010000000000000000000' (sign, exponent, mantissa). Why do floating-point numbers need this more complex IEEE 754 structure instead of simple binary digits?",
+      "code": null,
+      "options": [
+        "Because floating-point numbers must represent a sign, a very wide range of magnitudes (via an exponent), and fractional precision (via a mantissa) within a fixed number of bits — something plain integer binary cannot do",
+        "Because IEEE 754 is only used for historical compatibility and has no technical purpose",
+        "Because floating-point numbers are actually stored as ASCII text internally",
+        "Because the exponent field stores the actual decimal point character"
+      ],
+      "correctAnswer": 0,
+      "explanation": "IEEE 754 splits bits into sign, exponent, and mantissa specifically so a fixed-width binary pattern can represent both very large/small magnitudes and fractional values — plain 2's-complement binary (fine for whole integers) cannot efficiently express fractions or a wide dynamic range.",
+      "optionExplanations": [
+        "Correct — the sign/exponent/mantissa structure exists precisely to encode magnitude range and fractional precision in fixed-width binary.",
+        "IEEE 754 is an active technical standard that enables consistent floating-point arithmetic across hardware, not just a legacy artifact.",
+        "The notes explicitly show binary digit storage (sign/exponent/mantissa bits), not ASCII text, for floats.",
+        "There is no literal decimal point character stored; the exponent scales the mantissa's binary point position instead."
+      ],
+      "relatedConcepts": ["IEEE 754", "floating point representation", "mantissa", "exponent"],
+      "sourceTopic": "🧮 1. Numbers",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-014",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Unicode multi-byte encoding",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "The notes show the Japanese character 'あ' encoded in UTF-8 as '11100011 10000010 10000010' — three separate 8-bit groups. What does this demonstrate about Unicode (UTF-8) compared to ASCII?",
+      "code": null,
+      "options": [
+        "That every character, including 'あ', always takes exactly 1 byte, same as ASCII",
+        "That some Unicode characters (outside the basic ASCII range) require multiple bytes to encode, unlike ASCII characters which fit in a single byte",
+        "That 'あ' cannot be represented digitally at all",
+        "That UTF-8 and ASCII are completely incompatible with each other"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes contrast 'A' → 65 → 01000001 (1 byte) with 'あ' (Japanese) → 11100011 10000010 10000010 (3 bytes), showing that UTF-8 uses variable-length encoding: ASCII characters stay 1 byte, while many non-Latin characters need multiple bytes.",
+      "optionExplanations": [
+        "Incorrect — the notes show 'あ' requires three 8-bit groups (3 bytes), not one, unlike ASCII's single-byte 'A'.",
+        "Correct — this illustrates UTF-8's variable-length property: ASCII-range characters fit in 1 byte, others may need more.",
+        "The example explicitly shows 'あ' being represented in binary, proving it can be digitally encoded.",
+        "UTF-8 is specifically designed to be backward-compatible with ASCII for the first 128 characters, not incompatible with it."
+      ],
+      "relatedConcepts": ["Unicode", "UTF-8", "variable-length encoding"],
+      "sourceTopic": "🔡 2. Text",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-015",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Calculating image storage size",
+      "difficulty": "medium",
+      "type": "practical-scenario",
+      "question": "Using the formula shown in the notes (pixels x 3 bytes per pixel), what is the approximate uncompressed storage size of a 100x100 pixel image?",
+      "code": null,
+      "options": [
+        "100 bytes",
+        "10,000 bytes",
+        "30,000 bytes (~30 KB)",
+        "300,000 bytes"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes compute exactly this: 'a 100x100 image = 10,000 pixels x 3 bytes per pixel = 30,000 bytes (~30 KB).'",
+      "optionExplanations": [
+        "This ignores both pixel count (10,000) and bytes per pixel (3).",
+        "This is the pixel count but forgets to multiply by 3 bytes per pixel.",
+        "Correct — this matches the notes' worked calculation exactly: 10,000 pixels × 3 bytes = 30,000 bytes.",
+        "This overshoots by 10x; the correct total is 30,000 bytes, not 300,000."
+      ],
+      "relatedConcepts": ["image size calculation", "pixel storage"],
+      "sourceTopic": "🖼️ 4. Images",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-016",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Why int, short, long differ",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "The notes list 'short' (2 bytes), 'int' (4 bytes), and 'long' (8 bytes) all storing the same decimal value 25. What is the practical consequence of these differing sizes?",
+      "code": null,
+      "options": [
+        "They all have identical range and precision; size has no effect",
+        "The larger the type's byte size, the larger the range of values it can represent, at the cost of using more memory per variable",
+        "Smaller types like 'short' can store larger numbers than 'long'",
+        "Byte size only affects how the value is displayed on screen, not how it's stored"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Even though 25 fits trivially in all three, the notes note 'short' has a 'Smaller range' and 'long' has a 'Larger range' — more bits means more possible representable values, trading memory usage for range.",
+      "optionExplanations": [
+        "The notes explicitly note different ranges ('Smaller range' for short, 'Larger range' for long) — size does matter for the values each type can hold.",
+        "Correct — this is the direct implication of the notes' size/range annotations for short/int/long.",
+        "This is backwards — larger byte sizes allow larger ranges, not smaller types.",
+        "Byte size determines how many bits are actually stored and what range is representable, not just display formatting."
+      ],
+      "relatedConcepts": ["int", "short", "long", "integer range"],
+      "sourceTopic": "Integers type",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-017",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Binary color mixing",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Based on the notes' RGB binary table (Red = 11111111 00000000 00000000), what RGB binary pattern would represent pure Green?",
+      "code": null,
+      "options": [
+        "11111111 00000000 00000000",
+        "00000000 11111111 00000000",
+        "00000000 00000000 11111111",
+        "11111111 11111111 11111111"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly list Green as (0, 255, 0) -> '00000000 11111111 00000000' — the middle 8-bit group (Green channel) is fully on, while Red and Blue channels are zero.",
+      "optionExplanations": [
+        "This pattern (first byte all 1s) represents Red, not Green.",
+        "Correct — this matches the notes' explicit binary representation for Green.",
+        "This pattern (last byte all 1s) represents Blue, not Green.",
+        "This pattern (all channels at max) represents White, not pure Green."
+      ],
+      "relatedConcepts": ["RGB", "color encoding", "binary representation"],
+      "sourceTopic": "🎨 3. Colors",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-018",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "wchar_t vs char",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "According to the notes' character types table, what is the key difference between 'char' and 'wchar_t'/'char16_t'?",
+      "code": null,
+      "options": [
+        "'char' is always larger than 'wchar_t'",
+        "'char' is 1 byte, typically ASCII/basic Unicode; 'wchar_t'/'char16_t' are 2-4 bytes, used for wide characters (e.g., UTF-16/UTF-32) to represent characters outside the basic Latin set",
+        "'wchar_t' cannot store any letters, only numbers",
+        "They are functionally identical in every way"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' table lists 'char' as 1 byte (8 bits) storing ASCII/Unicode values, while 'wchar_t'/'char16_t' are 2-4 bytes used for wide characters like 'あ' (Unicode UTF-16/UTF-32), explicitly noted as 'Used for wide characters.'",
+      "optionExplanations": [
+        "This is backwards — 'char' (1 byte) is smaller than the wide character types (2-4 bytes).",
+        "Correct — this matches the exact size and purpose distinction given in the character types table.",
+        "wchar_t can represent any Unicode character, including letters from many scripts, not just numbers.",
+        "The table explicitly lists different sizes and purposes for each; they are not identical."
+      ],
+      "relatedConcepts": ["char", "wchar_t", "wide characters"],
+      "sourceTopic": "Character Types (char)",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-019",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Audio data rate calculation",
+      "difficulty": "medium",
+      "type": "practical-scenario",
+      "question": "Using the CD-quality audio example from the notes (44,100 samples/sec x 16 bits/sample x 2 channels), what is the approximate resulting data rate?",
+      "code": null,
+      "options": [
+        "About 1.4 million bits/sec, roughly 176 KB/sec",
+        "Exactly 44,100 bits/sec",
+        "About 16 KB/sec",
+        "About 2 bits/sec"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes compute: 'CD-quality audio -> 44,100 samples/sec x 16 bits/sample x 2 channels = 1.4 million bits/sec ~ 176 KB/sec.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' worked calculation for CD-quality audio data rate.",
+        "This only accounts for the sample rate, ignoring bit depth and channel count entirely.",
+        "This underestimates the rate by roughly two orders of magnitude; it ignores sample rate and bit depth scaling.",
+        "This is far too small and not derived from the given formula at all."
+      ],
+      "relatedConcepts": ["audio data rate", "sample rate", "bit depth"],
+      "sourceTopic": "🎧 5. Audio",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-020",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Underlying unity: everything is binary",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes cover numbers, text, colors, images, audio, and video as very different-looking data. What single underlying fact unifies all of these representations, per the 'in Summary' section?",
+      "code": null,
+      "options": [
+        "Each data type uses a completely separate, unrelated storage mechanism with no common basis",
+        "Every piece of data is ultimately stored as binary (0s and 1s) in memory, just using different encoding schemes (2's complement/IEEE 754 for numbers, ASCII/Unicode for text, RGB bytes for color, pixel grids for images, amplitude samples for audio)",
+        "Only numeric data is stored in binary; text, color, and audio are stored as plain decimal digits",
+        "All data types are stored as hexadecimal strings, never binary"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' summary table and introduction reinforce that 'Every piece of data... is stored in binary form (0s and 1s) inside computer memory,' with each data type simply applying a different encoding scheme on top of that shared binary foundation.",
+      "optionExplanations": [
+        "Incorrect — the unifying theme of the entire chapter is that all these formats reduce to binary; they are not unrelated.",
+        "Correct — this is exactly the unifying principle stated at the start and reinforced in the summary table.",
+        "The notes explicitly state ALL data types (not just numbers) are stored in binary form.",
+        "Hexadecimal is just a human-readable shorthand for binary groupings; the actual underlying storage is binary, as stated throughout the notes."
+      ],
+      "relatedConcepts": ["binary representation", "data encoding", "unifying principle"],
+      "sourceTopic": "in Summary",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-021",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Reconstructing a float's components",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "The notes show float 12.5 broken into: Sign = 0 (positive), Exponent = 10000010, Mantissa = 10010000000000000000000, producing the full 32-bit pattern '0 10000010 10010000000000000000000'. What does the Sign bit segment specifically communicate, and why is it isolated as its own single bit rather than folded into the exponent or mantissa?",
+      "code": "Example (float 12.5):\nSign = 0 (positive)\nExponent = 10000010\nMantissa = 10010000000000000000000\nBinary = 0 10000010 10010000000000000000000",
+      "options": [
+        "The sign bit indicates whether the exponent is odd or even",
+        "The sign bit indicates positive (0) or negative (1) for the overall number, kept as a single separate bit so the sign can be checked/flipped in O(1) without touching the magnitude bits (exponent + mantissa) at all",
+        "The sign bit is part of the mantissa and only matters for very large numbers",
+        "The sign bit represents whether the number is an integer or a fraction"
+      ],
+      "correctAnswer": 1,
+      "explanation": "IEEE 754 isolates the sign as a single dedicated bit (0 = positive, as shown for +12.5) specifically so the number's sign is independent of its magnitude encoding (exponent/mantissa) — this lets hardware check or flip sign trivially and keeps magnitude comparison logic simpler, which is why the notes list it as a distinct field rather than merging it elsewhere.",
+      "optionExplanations": [
+        "The sign bit has nothing to do with exponent parity; it purely indicates positive/negative.",
+        "Correct — the sign bit is deliberately a separate single bit precisely so sign and magnitude can be manipulated/read independently.",
+        "The notes list the sign bit as a distinct field, separate from the mantissa, for all magnitudes, not just large numbers.",
+        "Integer vs fractional nature is expressed through the exponent/mantissa combination, not the sign bit."
+      ],
+      "relatedConcepts": ["IEEE 754", "sign bit", "floating point internals"],
+      "sourceTopic": "🧮 1. Numbers",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-022",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Cross-domain storage estimation",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A 30-frame-per-second, 10-second video clip uses 100x100 pixel RGB frames (no compression) and no audio. Using only the formulas given in the notes (3 bytes/pixel for images; frames x image data for video), approximately how much raw storage would the video frames require?",
+      "code": null,
+      "options": [
+        "30,000 bytes total, since one frame is 30,000 bytes",
+        "About 9,000,000 bytes (~9 MB): 30 fps x 10 sec = 300 frames, each frame = 10,000 pixels x 3 bytes = 30,000 bytes, so 300 x 30,000 = 9,000,000 bytes",
+        "About 300 bytes, since video frames are much smaller than images",
+        "This cannot be estimated using anything from the notes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Applying the notes' own two formulas together: frame count = 30 fps x 10 sec = 300 frames; each 100x100 frame = 10,000 pixels x 3 bytes/pixel = 30,000 bytes (as computed in the Images section); total = 300 x 30,000 = 9,000,000 bytes (~9 MB), consistent with the notes' statement that 'A video = sequence of images (frames) + audio.'",
+      "optionExplanations": [
+        "This only accounts for a single frame, ignoring that the video contains 300 frames over 10 seconds at 30 fps.",
+        "Correct — this correctly chains the notes' per-image formula (10,000 px × 3 bytes) across all 300 frames (30 fps × 10 s).",
+        "This drastically underestimates the result; it doesn't apply either formula correctly.",
+        "The notes provide exactly the building-block formulas (image size calculation + frames-per-second concept) needed to derive this estimate."
+      ],
+      "relatedConcepts": ["video storage estimation", "frame rate", "image size calculation"],
+      "sourceTopic": "6. Videos",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-023",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Binary padding and byte boundaries",
+      "difficulty": "hard",
+      "type": "conceptual",
+      "question": "The notes' decimal-to-binary example ends with a note showing '11 bit ==> 2Byte' and '0000 0XXX XXXX XXXX' as padding for an 11-bit value. Why must binary values be padded out to full byte (8-bit) boundaries like this in real memory, even though the mathematically significant bits are fewer?",
+      "code": "11 bit ===> 2Byte\n0000 0XXX XXXX XXXX",
+      "options": [
+        "Padding is purely cosmetic and has no real effect on memory or computation",
+        "Memory is addressable and allocated in whole byte units (and typically whole word sizes for a given type), so a value needing 11 significant bits must still occupy a full 16-bit (2-byte) storage slot, with the unused leading bits set to 0",
+        "Padding bits are used to store a secondary hidden value",
+        "Padding only applies to floating-point numbers, never to integers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Computer memory is organized and addressed in byte-sized (and typically fixed type-sized) units; a value that logically needs only 11 bits still must be stored in a container size the hardware/type system supports (here, 2 bytes = 16 bits), with the extra leading bits simply zero-padded to fill the slot.",
+      "optionExplanations": [
+        "Padding directly determines how many bytes of memory are reserved and how the value is interpreted; it is not purely cosmetic.",
+        "Correct — storage is allocated in fixed byte/word-sized units, so values are padded out to fit those fixed-size slots.",
+        "The leading zero-padding bits don't hold any secondary data; they are simply unused/zeroed to fill the container.",
+        "This same byte/word-boundary padding concept applies to integer types as shown in this exact example, not just floats."
+      ],
+      "relatedConcepts": ["memory alignment", "byte boundaries", "binary padding"],
+      "sourceTopic": "Number Decimal to binary",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-024",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Choosing the right data-type model for a scenario",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "You are asked to store a scoreboard value that must support negative numbers (point penalties), using the storage concepts from the notes. Which representation strategy is consistent with how the notes say integers are stored?",
+      "code": null,
+      "options": [
+        "Store it using IEEE 754 sign/exponent/mantissa, since all numbers use that format",
+        "Store it as a fixed-size binary integer using 2's complement, as shown for signed integer values like the 8-bit example '5 (8-bit) -> 11111011 (2's complement)'",
+        "Store it as an ASCII string of digits, since ASCII is used for all numeric data",
+        "Store it as an RGB triplet, since color encoding handles negative values"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly state integers (including negatives) are 'Stored directly as binary digits (2's complement for negatives)' and give the worked example '5 (8-bit) -> 11111011 (2's complement)' — this is the documented approach for signed integer storage, distinct from IEEE 754 (used only for floating-point).",
+      "optionExplanations": [
+        "IEEE 754 is specifically used for floating-point numbers (float/double) in the notes, not for plain integers.",
+        "Correct — this matches the notes' explicit statement and worked example of signed integers using 2's complement.",
+        "ASCII encodes characters/text, not the internal binary representation of a numeric integer value.",
+        "RGB encoding is for color channels (0-255 unsigned bytes), not a general mechanism for signed integer storage."
+      ],
+      "relatedConcepts": ["2's complement", "signed integers", "integer storage"],
+      "sourceTopic": "🧮 1. Numbers",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-datarep-025",
+      "subject": "C++",
+      "topic": "Data Representation",
+      "subtopic": "Hex as a binary shorthand",
+      "difficulty": "hard",
+      "type": "conceptual",
+      "question": "The notes map every hex digit to exactly a 4-bit binary group (e.g., F -> 1111). Why is hexadecimal specifically useful for humans reading or writing binary data (such as the hex color codes '#FF 00 00' shown for Red), rather than just using raw binary or plain decimal?",
+      "code": null,
+      "options": [
+        "Hexadecimal has no real benefit; it's used only out of tradition",
+        "Each hex digit maps cleanly to exactly 4 bits (a nibble), so two hex digits represent one full byte (e.g., FF = 11111111 = 255) — this makes hex far more compact than binary while converting more directly/losslessly to binary than decimal does",
+        "Hexadecimal is actually a base-2 system identical to binary",
+        "Hexadecimal is only valid for representing colors, not any other binary data"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Because 16 = 2^4, each hex digit exactly represents 4 bits, so two hex digits cleanly represent a full byte (as seen in '#FF 00 00' for Red = 11111111 00000000 00000000). This gives a compact, human-friendly shorthand for binary that avoids the awkward, lossy mental math required when converting between decimal and binary.",
+      "optionExplanations": [
+        "Hexadecimal has a concrete mathematical benefit (clean power-of-2 alignment with binary), not just tradition.",
+        "Correct — the 4-bits-per-digit property is exactly why hex is a convenient, compact stand-in for binary, as seen in the RGB hex codes.",
+        "Hexadecimal is base-16, distinct from binary (base-2), even though it maps cleanly onto it.",
+        "The notes use hex for RGB color codes, but hex itself is a general-purpose binary shorthand, not limited to colors."
+      ],
+      "relatedConcepts": ["hexadecimal", "binary shorthand", "nibble"],
+      "sourceTopic": "Hex Decimal",
+      "sourceFile": "1.2-Notes2026-Data and Memory.html",
+      "languageStandard": "N/A"
+    }
+  ]
+}

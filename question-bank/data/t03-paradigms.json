@@ -1,0 +1,701 @@
+{
+  "topicId": "t03",
+  "topic": "Paradigms, Typing & Memory Models",
+  "subject": "C++",
+  "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+  "questions": [
+    {
+      "id": "cpp-paradigms-001",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Static vs dynamic typing",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What does 'static typing' mean, as used to describe languages like C++ and Java?",
+      "code": null,
+      "options": [
+        "Types are checked at runtime, during execution",
+        "Types are checked at compile-time, before the program runs",
+        "Variables can freely change type while the program runs",
+        "The language has no concept of types at all"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes define static typing as types being checked at compile-time, e.g., 'int x = 5;' in C++ — the compiler verifies type correctness before the program ever runs.",
+      "optionExplanations": [
+        "This describes dynamic typing (e.g., Python), the opposite of static typing.",
+        "Correct — this is the exact definition of static typing given in the notes.",
+        "This describes dynamic typing's flexibility, not static typing's fixed types.",
+        "Static typing means types are strictly defined and enforced, not absent."
+      ],
+      "relatedConcepts": ["static typing", "compile-time checking"],
+      "sourceTopic": "Static vs dynamic and weak vs strong",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-002",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "C++ as a statically typed language",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What happens when the following C++ code is compiled?",
+      "code": "int x = 1;\nx = \"mina\"; // assigning a string literal to an int",
+      "options": [
+        "It compiles and runs, printing 'mina'",
+        "It fails to compile — a compiler error, because C++ is statically typed and 'x' cannot change type",
+        "It compiles but crashes at runtime with a segmentation fault",
+        "It silently converts the string to the integer 0"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show this exact example and label it '//Compiler Error' — because C++ variables are statically typed, once declared as int, 'x' cannot be reassigned a string.",
+      "optionExplanations": [
+        "This is not valid C++; it never reaches runtime because compilation fails.",
+        "Correct — the notes explicitly mark this as a compiler error due to static typing.",
+        "The failure happens at compile-time, not at runtime.",
+        "C++ does not silently coerce an incompatible string literal into an int this way; it simply fails to compile."
+      ],
+      "relatedConcepts": ["static typing", "C++ type safety"],
+      "sourceTopic": "Statically Typed Language Like {Rust, C, C++}",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-paradigms-003",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Strong vs weak typing",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "What is the key difference between a strongly typed language and a weakly (loosely) typed language?",
+      "code": null,
+      "options": [
+        "Strongly typed languages reject mixing incompatible types without explicit conversion; weakly typed languages allow implicit type coercion",
+        "Strongly typed languages are always faster at runtime; weak typing has no relation to conversions",
+        "Strongly typed languages have no variables; weakly typed ones do",
+        "Strong and weak typing refer to how many bytes a type uses"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes define strong typing as rejecting operations between incompatible types without explicit conversion (e.g., Python's TypeError on 'str' + int), while weak typing allows implicit coercion (e.g., JavaScript's '5' + 3 -> '53').",
+      "optionExplanations": [
+        "Correct — this is exactly the strong/weak distinction given with Python vs JavaScript examples.",
+        "Runtime speed is a separate axis (related to static/dynamic typing), not what defines strong vs weak typing.",
+        "Both strong and weak typed languages have variables; this has nothing to do with the distinction.",
+        "Byte size relates to data representation, not the strong/weak typing axis."
+      ],
+      "relatedConcepts": ["strong typing", "weak typing", "type coercion"],
+      "sourceTopic": "Strongly Vs Weakly(Loosely) Languages",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-004",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "C as weakly typed example",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "According to the notes' typing-category table, which language is classified as both Static AND Weak?",
+      "code": null,
+      "options": [
+        "Python",
+        "JavaScript",
+        "C",
+        "Java"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes' summary table lists C under both the 'Static' row (C, C++, Java) and the 'Weak' row (C, JavaScript) — meaning C is statically typed but allows permissive implicit conversions, making it weak.",
+      "optionExplanations": [
+        "Python is listed under Dynamic and Strong, not Static/Weak.",
+        "JavaScript is listed under Dynamic and Weak, not Static/Weak.",
+        "Correct — C appears in the Static row and the Weak row of the typing-category table.",
+        "Java is listed under Static and Strong, not Static/Weak."
+      ],
+      "relatedConcepts": ["static typing", "weak typing", "C language"],
+      "sourceTopic": "Strongly Vs Weakly(Loosely) Languages",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-005",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Manual memory management",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which languages are given as examples of low-level languages with manual memory management?",
+      "code": null,
+      "options": [
+        "Python, Java, JavaScript",
+        "Assembly, C, C++",
+        "Go, Swift, Kotlin",
+        "SQL, HTML, Prolog"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes list Assembly, C, and C++ under '1️⃣ Low-Level Languages (Manual Memory Management)', requiring explicit allocation (malloc/new) and deallocation (free/delete).",
+      "optionExplanations": [
+        "These are listed as high-level, automatic memory management (garbage-collected) languages.",
+        "Correct — these three are explicitly grouped as low-level, manually-managed languages.",
+        "These are grouped as mid-level/hybrid memory management languages (Rust, Go, Swift).",
+        "These are declarative/logic languages unrelated to the memory management classification."
+      ],
+      "relatedConcepts": ["manual memory management", "low-level languages"],
+      "sourceTopic": "1️⃣ Low-Level Languages (Manual Memory Management)",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-006",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Memory leak definition",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What is wrong with this C++ function with respect to memory management?",
+      "code": "void memoryLeak() {\n    int* ptr = new int(10);  // allocate on heap\n    // function ends here\n}",
+      "options": [
+        "Nothing is wrong; the memory is automatically freed when the function returns",
+        "The allocated memory is never freed with delete, so it leaks every time this function is called",
+        "'new' is invalid syntax in this context",
+        "The pointer should have been declared as a reference instead"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes present this exact example as a memory leak: 'the allocated memory (new int(10)) is never freed' because there's no matching 'delete ptr;' before the pointer goes out of scope.",
+      "optionExplanations": [
+        "Incorrect — unlike stack variables, heap memory from 'new' is NOT automatically freed when a pointer variable goes out of scope.",
+        "Correct — this is the exact memory-leak example from the notes; the fix is adding 'delete ptr;'.",
+        "'new int(10)' is valid, standard C++ syntax for heap allocation.",
+        "A reference cannot be used here in place of a pointer returned by 'new' in this way; the real issue is the missing delete."
+      ],
+      "relatedConcepts": ["memory leak", "new/delete", "heap allocation"],
+      "sourceTopic": "Memory Leak Problem in C++",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-paradigms-007",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Imperative vs declarative",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "What is the core difference between imperative and declarative programming?",
+      "code": null,
+      "options": [
+        "Imperative describes HOW to do something step-by-step; declarative describes WHAT the outcome should be",
+        "Imperative is always object-oriented; declarative is always functional",
+        "Imperative only works with numbers; declarative only works with text",
+        "There is no real difference; the terms are interchangeable"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'Imperative [Step-by-step instructions]' versus 'Declarative [What, not how]', with examples like C/Java/Python (imperative) versus SQL/HTML/Prolog (declarative).",
+      "optionExplanations": [
+        "Correct — this HOW vs WHAT framing is the exact definition given in the notes.",
+        "OOP and FP are separate paradigm categories; they are not synonyms for imperative/declarative.",
+        "This data-type restriction is not part of the actual distinction in the notes.",
+        "The notes treat these as clearly distinct paradigms with different focuses."
+      ],
+      "relatedConcepts": ["imperative programming", "declarative programming"],
+      "sourceTopic": "Paradigm",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-008",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "OOP paradigm basics",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which three concepts are highlighted as the key ideas of Object-Oriented Programming in the notes?",
+      "code": null,
+      "options": [
+        "Encapsulation, Inheritance, Polymorphism",
+        "Compilation, Linking, Loading",
+        "Fetch, Decode, Execute",
+        "Mutation, Recursion, Currying"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes repeatedly list OOP's key concepts as Encapsulation (data hiding), Inheritance (reuse via classes), and Polymorphism (same interface, different behavior).",
+      "optionExplanations": [
+        "Correct — these three are listed as OOP's defining key concepts throughout the notes.",
+        "This is the compilation pipeline, unrelated to OOP concepts.",
+        "This is the CPU's execution cycle, unrelated to OOP.",
+        "These are Functional Programming concepts, not OOP's defining traits."
+      ],
+      "relatedConcepts": ["OOP", "encapsulation", "inheritance", "polymorphism"],
+      "sourceTopic": "3. Object-Oriented Programming (OOP)",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-009",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Functional programming purity",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is a 'pure function' in the functional programming paradigm, according to the notes?",
+      "code": null,
+      "options": [
+        "A function that modifies global variables as a side effect",
+        "A function that produces the same output given the same input, without side effects",
+        "A function written only in assembly language",
+        "Any function that uses a loop instead of recursion"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes define pure functions as functions that 'produce the same output given the same input without side effects, making programs easier to predict and test.'",
+      "optionExplanations": [
+        "Modifying global variables is a side effect, which disqualifies a function from being pure.",
+        "Correct — this is the exact definition of a pure function given in the notes.",
+        "Purity is about behavior (no side effects, deterministic output), not the implementation language.",
+        "Functional programming favors recursion over loops, but using a loop doesn't define purity; side-effect-free determinism does."
+      ],
+      "relatedConcepts": ["functional programming", "pure functions"],
+      "sourceTopic": "4. Functional Programming",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-010",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "HTML is not a programming language",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: HTML is a programming language because it can run loops and conditionals.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "The notes clearly state HTML is NOT a programming language: it has no variables, logic, loops, functions, conditionals, or algorithms. It is declarative markup that only describes structure.",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly state HTML cannot run loops, conditionals, or any logic by itself.",
+        "Correct — HTML is a markup language; adding logic (loops, conditionals) requires a template engine layered on top of it."
+      ],
+      "relatedConcepts": ["HTML", "markup language", "template engine"],
+      "sourceTopic": "HTML NoT Programming Language vs Template Engine",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-011",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Why multiple languages exist",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "According to the notes, what is the primary reason that many different programming languages exist instead of just one universal language?",
+      "code": null,
+      "options": [
+        "Because companies want to create confusion for developers",
+        "Because no single language is a one-size-fits-all solution — different problems need different tools, driven by evolution, specialization, and human factors",
+        "Because computer hardware changes every single day",
+        "Because older languages are simply deleted and replaced each decade"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes list four reasons: 'No one-size-fits-all,' 'Evolution' (new challenges need new solutions), 'Specialization' (domain-specific optimizations), and 'Human factors' (different thinking styles/preferences).",
+      "optionExplanations": [
+        "This is not a reason given anywhere in the notes; it misrepresents the motivation.",
+        "Correct — this combines the four explicit reasons given in the notes' opening section.",
+        "Hardware change is not cited as the primary driver in the notes' explanation.",
+        "Older languages (like C, Fortran) continue to be used, not deleted, as shown in the evolution timeline."
+      ],
+      "relatedConcepts": ["language design", "why multiple languages exist"],
+      "sourceTopic": "Why Multiple Languages Exist",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-012",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Mid-level hybrid memory management",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "How does Rust achieve memory safety WITHOUT a traditional garbage collector, according to the notes?",
+      "code": null,
+      "options": [
+        "Rust uses the same malloc/free model as C",
+        "Rust uses an ownership model, enforced at compile time, so memory is automatically freed when a variable goes out of scope, without runtime GC",
+        "Rust relies entirely on manual delete calls like C++",
+        "Rust has no memory management model at all"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes describe Rust's ownership model: 'Manual memory control + compile-time checks' where ownership transfers (e.g., 'let s2 = s;') prevent leaks, and memory is automatically freed at the end of scope — without needing a garbage collector.",
+      "optionExplanations": [
+        "Rust is explicitly contrasted with C's manual malloc/free approach — it uses ownership instead.",
+        "Correct — this is exactly how the notes describe Rust's ownership-based memory safety model.",
+        "Rust specifically avoids manual delete calls via its compile-time ownership system, unlike raw C++.",
+        "Rust is explicitly listed with 'Ownership Model' as its memory management approach, not 'none'."
+      ],
+      "relatedConcepts": ["Rust", "ownership model", "mid-level languages"],
+      "sourceTopic": "3️⃣ Mid-Level Languages (Hybrid Approach)",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-013",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "C++ smart pointers",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What is the key benefit of using std::unique_ptr as shown in the notes' example: std::unique_ptr<int> ptr(new int(42));?",
+      "code": "std::unique_ptr<int> ptr(new int(42));  // Auto-deleted",
+      "options": [
+        "The programmer must still remember to call delete manually at the end",
+        "The memory is automatically deleted when 'ptr' goes out of scope, reducing the risk of memory leaks",
+        "It allocates the integer on the stack instead of the heap",
+        "It prevents the integer from ever being modified"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes annotate this line with '// Auto-deleted' — smart pointers like unique_ptr wrap raw pointers and automatically free the underlying memory when they go out of scope, avoiding the manual delete that's easy to forget.",
+      "optionExplanations": [
+        "This is precisely what smart pointers eliminate — manual delete() calls are no longer required.",
+        "Correct — the comment '// Auto-deleted' confirms the memory is freed automatically, which is the whole point of smart pointers.",
+        "The integer is still allocated on the heap via 'new int(42)'; unique_ptr just manages that heap memory's lifetime.",
+        "unique_ptr manages lifetime/ownership, not mutability; the pointed-to value can still be modified."
+      ],
+      "relatedConcepts": ["smart pointers", "unique_ptr", "RAII"],
+      "sourceTopic": "3️⃣ Mid-Level Languages (Hybrid Approach)",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-paradigms-014",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Weak typing pitfalls in JavaScript",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What will the following JavaScript snippet (as shown in the notes) print?",
+      "code": "let num = 10;\nlet text = \"20\";\nlet result = num + text;\nconsole.log(result);",
+      "options": [
+        "30 (numeric addition)",
+        "\"1020\" (the number is implicitly coerced to a string and concatenated)",
+        "A TypeError is thrown",
+        "undefined"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show this exact example with the comment '// \"1020\" (number coerced to string)' — because JavaScript is weakly typed, the '+' operator converts the number to a string and concatenates rather than adding numerically.",
+      "optionExplanations": [
+        "This would be the result in a strongly typed language that rejects the mix or in a language without coercion; JavaScript instead coerces to a string.",
+        "Correct — this matches the notes' annotated output exactly, demonstrating weak typing's implicit coercion.",
+        "JavaScript's weak typing means it coerces types instead of throwing a TypeError here (unlike Python).",
+        "The expression does produce a defined, concatenated string result, not undefined."
+      ],
+      "relatedConcepts": ["weak typing", "JavaScript coercion"],
+      "sourceTopic": "Loose Typing (or weak typing) Language",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-015",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Primitive vs reference types",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "According to the Primitive vs Non-Primitive types table, what is a key difference in how 'int x = 5;' and 'int* x = new int(5);' store their data?",
+      "code": null,
+      "options": [
+        "Both store the value directly in the same way",
+        "The primitive (int x = 5) stores the actual value directly in memory (commonly on the stack); the reference type (int* x = new int(5)) stores an address pointing to heap-allocated data",
+        "Primitives are always stored on the heap, and references are always on the stack",
+        "There is no practical difference between the two in C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' table states primitive types 'store the actual value directly in memory' and are 'typically stored on the stack,' while non-primitive/reference types 'store a reference (address)' and the data itself is 'stored on the heap (reference on the stack).'",
+      "optionExplanations": [
+        "Incorrect — the storage model is fundamentally different: direct value vs address-to-heap-data.",
+        "Correct — this matches the exact storage distinction given in the comparison table.",
+        "This reverses the typical placement described in the notes (primitives→stack, heap data behind a pointer).",
+        "The notes draw a clear, practical distinction with multiple rows comparing these two categories."
+      ],
+      "relatedConcepts": ["primitive types", "reference types", "stack", "heap"],
+      "sourceTopic": "Statically Typed Language Like {Rust, C, C++}",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-016",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Procedural vs OOP vs Functional",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "In the comparison of Procedural, OOP, and Functional paradigms, which statement correctly reflects how each handles data and behavior?",
+      "code": null,
+      "options": [
+        "Procedural: data and behavior are bundled together; OOP: data and behavior are separate; Functional: mutable shared state",
+        "Procedural: data and functions are separate; OOP: data and behavior are encapsulated together; Functional: emphasizes immutable data with pure functions",
+        "All three paradigms treat data and behavior identically",
+        "Functional programming requires classes, just like OOP"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The comparison table states: Procedural has 'Data and Behavior: Separate'; OOP has 'Encapsulated together'; Functional emphasizes 'pure functions and immutability' with data kept separate and unmodified.",
+      "optionExplanations": [
+        "This swaps Procedural and OOP's characteristics; it's OOP that bundles data+behavior, not Procedural.",
+        "Correct — this matches the comparison table's rows for Data and Behavior handling across the three paradigms.",
+        "The notes draw clear, explicit distinctions between how each paradigm treats data and behavior.",
+        "Functional programming emphasizes functions and immutability; it does not require classes, unlike OOP."
+      ],
+      "relatedConcepts": ["procedural programming", "OOP", "functional programming"],
+      "sourceTopic": "Comparison of Paradigms",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-017",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Hybrid/multi-paradigm languages",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "What does it mean for TypeScript to be described as a 'hybrid' or 'statically typed version of JavaScript'?",
+      "code": null,
+      "options": [
+        "TypeScript removes all of JavaScript's features",
+        "TypeScript adds optional static type checking (and tools like compile-time checks) on top of JavaScript's dynamic, weakly typed foundation",
+        "TypeScript can only run on servers, never in browsers",
+        "TypeScript replaces JavaScript's runtime entirely with a new VM"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes list TypeScript as a hybrid approach: 'A statically typed version of JavaScript,' similar to how 'Python (with type hints)' adds optional static checking via mypy — layering stricter typing onto an otherwise dynamic language.",
+      "optionExplanations": [
+        "TypeScript is a superset that adds to JavaScript, not a feature-stripped version.",
+        "Correct — this matches the notes' description of TypeScript as a hybrid, statically-typed layer over JavaScript.",
+        "This claim about deployment environments isn't part of the hybrid-typing discussion in the notes.",
+        "TypeScript compiles down to JavaScript and runs on the same engines; it doesn't introduce a separate VM."
+      ],
+      "relatedConcepts": ["TypeScript", "hybrid typing"],
+      "sourceTopic": "Hybrid Languages?",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-018",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Template engines vs HTML",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "What capability does a template engine (like Jinja2 or EJS) add on top of plain HTML, according to the notes?",
+      "code": null,
+      "options": [
+        "Nothing; template engines and HTML are functionally identical",
+        "Template engines add variables, loops, and conditional logic to generate dynamic HTML, which plain HTML cannot do by itself",
+        "Template engines remove the need for a backend server entirely",
+        "Template engines convert HTML into a compiled binary executable"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' comparison table shows template engines support variables, loops (for/each), and conditions (if/else) to generate dynamic content, while plain HTML supports none of these — it can only describe static structure.",
+      "optionExplanations": [
+        "The comparison table explicitly lists multiple capability differences (variables, loops, conditions) between the two.",
+        "Correct — this matches the documented comparison table exactly (Supports Variables/Loops/Conditions: HTML ❌, Template Engine ✔).",
+        "Template engines still run on a backend server (Node.js, Python, PHP, Java) to render HTML; they don't eliminate the backend.",
+        "Template engines render to HTML text, not to a compiled executable."
+      ],
+      "relatedConcepts": ["template engine", "HTML", "dynamic content"],
+      "sourceTopic": "HTML vs Template Engine (Markdown Table)",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-019",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Design goals by language",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "According to the 'Design Goals' section, which pairing of language and primary design goal is correct?",
+      "code": null,
+      "options": [
+        "Performance: C, C++; Safety: Rust, Haskell; Concurrency: Go, Erlang",
+        "Performance: Python, Ruby; Safety: C; Concurrency: HTML",
+        "Performance: Prolog; Safety: JavaScript; Concurrency: SQL",
+        "Performance: Rust; Safety: C; Concurrency: Python"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' Design Goals section lists: Performance → C, C++; Productivity → Python, Ruby; Safety → Rust, Haskell; Concurrency → Go, Erlang.",
+      "optionExplanations": [
+        "Correct — this matches the exact mapping given in the Design Goals list.",
+        "Python/Ruby are listed under Productivity, not Performance; C is not listed under Safety; HTML is unrelated to Concurrency.",
+        "Prolog, JavaScript, and SQL do not appear in this design-goals mapping at all.",
+        "Rust is listed under Safety (not solely Performance), and C is not the example given for Safety."
+      ],
+      "relatedConcepts": ["design goals", "language selection"],
+      "sourceTopic": "Design Goals",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-020",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Static typing performance trade-off",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Why does the notes' comparison table say static typing generally gives 'faster' performance than dynamic typing?",
+      "code": null,
+      "options": [
+        "Because static languages always use less RAM",
+        "Because type checking happens once at compile-time (optimized ahead of time), so there's no need to check types repeatedly at runtime as in dynamic typing",
+        "Because static languages don't have variables",
+        "Because dynamic languages cannot be compiled at all"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The comparison table states static typing is 'Faster (optimized at compile-time)' while dynamic typing is 'Slower (runtime type checks)' — the overhead of checking types during execution is what costs dynamic languages performance.",
+      "optionExplanations": [
+        "RAM usage is a separate concern not cited as the reason for the performance difference here.",
+        "Correct — this matches the notes' stated reasoning: compile-time optimization vs runtime type-checking overhead.",
+        "Static languages absolutely have variables; this is not the distinction being made.",
+        "Many dynamic languages (e.g., Python) do have bytecode compilation steps; the issue is runtime type checks, not an inability to compile."
+      ],
+      "relatedConcepts": ["static typing", "performance", "compile-time optimization"],
+      "sourceTopic": "Static vs. Dynamic vs. Hybrid Languages",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-021",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Choosing a paradigm for a real scenario",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A team is building a financial risk-calculation pipeline that must run heavy data transformations in parallel across many cores, with strong guarantees against accidental shared-state bugs. Based on the paradigm comparison table's 'Choose When' guidance, which paradigm fits best and why?",
+      "code": null,
+      "options": [
+        "Procedural, because it's simplest for one-off scripts",
+        "OOP, because it models real-world entities with clear hierarchies",
+        "Functional Programming, because it suits concurrent/parallel processing (no shared state = easy parallelism), data transformation pipelines, and high-reliability requirements like financial systems",
+        "None of the paradigms are suitable for this use case"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes' detailed comparison table explicitly lists Functional Programming's strengths as 'Parallel processing - No shared state = easy parallelism' and 'Choose When: Concurrent/parallel processing needs, Data transformation pipelines, High reliability requirements,' with 'Financial systems' as a named example use case.",
+      "optionExplanations": [
+        "Procedural is recommended for 'simple, linear tasks' and 'small scripts,' not heavy parallel financial pipelines.",
+        "OOP is recommended for modeling real-world entities and complex state management (e.g., GUIs, games), not for immutable parallel data pipelines.",
+        "Correct — this exact scenario (parallel processing, data pipelines, financial reliability) matches Functional Programming's documented 'Choose When' criteria and named example.",
+        "The notes explicitly recommend a best-fit paradigm (Functional) for exactly this kind of scenario; it is not unsupported."
+      ],
+      "relatedConcepts": ["functional programming", "concurrency", "paradigm selection"],
+      "sourceTopic": "Aspect | Procedural Programming (POP) | Object-Oriented Programming (OOP) | Functional Programming (FP)",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-022",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Memory error spectrum trade-off",
+      "difficulty": "hard",
+      "type": "conceptual",
+      "question": "The notes' 'Memory Error Spectrum' diagram links Low-Level control to 'Segfaults/Leaks', High-Level control to 'GC Overhead', and Rust to 'Control + Safety'. What underlying trade-off does this diagram summarize?",
+      "code": null,
+      "options": [
+        "That all memory models are equally safe and equally fast, so the choice doesn't matter",
+        "That manual memory management (C/C++) trades safety for raw performance and risks leaks/segfaults, automatic GC (Java/Python) trades some performance/control for safety, and ownership models (Rust) attempt to get both control and safety without a traditional GC",
+        "That only Rust is capable of allocating memory at all",
+        "That garbage collection eliminates 100% of all possible bugs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This synthesizes the notes' broader theme: low-level manual memory gives performance but risks leaks/dangling pointers/segfaults; high-level GC gives safety but incurs pause/overhead costs; Rust's ownership model is presented as the 'Ideal' middle path offering both control and safety without runtime GC.",
+      "optionExplanations": [
+        "The notes explicitly document real differences in safety and performance across memory models; they are not equivalent.",
+        "Correct — this synthesizes the documented trade-offs: performance vs safety, and Rust's ownership model as a way to get both.",
+        "All of C, C++, Java, Python, Go, and Swift can allocate memory; Rust is not uniquely capable of allocation.",
+        "The notes list GC's cons (pauses, memory overhead, less control), so it does not claim GC eliminates all bugs."
+      ],
+      "relatedConcepts": ["memory error spectrum", "garbage collection", "ownership model", "trade-offs"],
+      "sourceTopic": "Memory Error Spectrum",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-023",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Combining paradigms in one codebase",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A Python codebase defines a Rectangle class with a calculate_area() method, then uses map() with a lambda to compute the areas of a list of Rectangle objects: 'areas = list(map(lambda rect: rect.calculate_area(), rectangles))'. What does this demonstrate about modern language use, per the notes?",
+      "code": "class Rectangle:\n    def __init__(self, length, width):\n        self.length = length\n        self.width = width\n    def calculate_area(self):\n        return self.length * self.width\n\nrectangles = [Rectangle(5, 10), Rectangle(3, 7), Rectangle(4, 6)]\nareas = list(map(lambda rect: rect.calculate_area(), rectangles))\nprint(areas)",
+      "options": [
+        "That Python is a purely functional language with no support for OOP",
+        "That combining paradigms is valid and common: OOP structures the data/behavior (Rectangle class) while functional-style tools (map/lambda) process collections, matching modern multi-paradigm language use",
+        "That this code will fail to run because you cannot mix classes with map()",
+        "That areas will be an empty list because map() cannot call object methods"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly show this example under 'Combining Paradigms,' concluding: 'Python allows you to mix paradigms... you can use OOP for structuring your program and functional programming for data processing,' printing [50, 21, 24].",
+      "optionExplanations": [
+        "Python supports OOP fully (classes, inheritance) alongside functional-style tools; it is explicitly called multi-paradigm.",
+        "Correct — this matches the notes' 'Combining Paradigms' example and its stated conclusion about multi-paradigm flexibility.",
+        "This code is valid, standard Python and runs correctly, as shown in the notes' example output.",
+        "map() can call any callable, including bound methods via a lambda; the notes show the correct output as [50, 21, 24]."
+      ],
+      "relatedConcepts": ["multi-paradigm languages", "OOP", "functional programming", "Python"],
+      "sourceTopic": "Combining Paradigms",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-024",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Diagnosing a typing-category claim",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "A student claims: 'Since C++ is statically typed, it must also be strongly typed, because static and strong always go together.' What is the flaw in this reasoning, based on the notes' two-axis model?",
+      "code": null,
+      "options": [
+        "There is no flaw; static typing always implies strong typing",
+        "Static/dynamic and strong/weak are two independent axes — static describes WHEN types are checked (compile-time), while strong/weak describes HOW strictly conversions are enforced; the notes classify C as Static AND Weak, showing the axes are independent",
+        "C++ is actually dynamically typed, so the question is moot",
+        "Strong and weak typing only apply to scripting languages, not compiled languages"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly separate these as two different axes: 'static/dynamic axis describes when type checking occurs' while 'strong/weak axis describes how strictly types are enforced and converted.' The typing-category table proves independence by classifying C as Static + Weak, demonstrating that static typing does not guarantee strong typing.",
+      "optionExplanations": [
+        "Incorrect — the notes' own table disproves this by classifying C as Static yet Weak.",
+        "Correct — this correctly identifies the two independent axes and uses the C example from the notes to disprove the student's false assumption.",
+        "Incorrect — the notes explicitly classify C++ under the Static typing examples (C, C++, Java).",
+        "The notes apply strong/weak typing to compiled languages too (e.g., C is weak, Java is strong), so this restriction is false."
+      ],
+      "relatedConcepts": ["static typing", "weak typing", "typing axes"],
+      "sourceTopic": "Static vs dynamic and weak vs strong",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-paradigms-025",
+      "subject": "C++",
+      "topic": "Paradigms, Typing & Memory Models",
+      "subtopic": "Comparing C and C++ memory philosophies",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "Both C and C++ appear in the 'Manual Memory Control' column of the comparison table, yet C++ is also described elsewhere in the broader curriculum as offering RAII and smart pointers. How should a senior engineer reconcile these two facts?",
+      "code": null,
+      "options": [
+        "They are contradictory; C++ cannot be both manually managed and RAII-based",
+        "C++ still permits raw manual memory management (new/delete) like C, but it additionally offers opt-in automatic patterns such as smart pointers (std::unique_ptr) and RAII, giving the programmer a choice that C never offers",
+        "C++ removed all of C's manual memory features entirely",
+        "RAII means C++ has true garbage collection identical to Java"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The comparison table marks C++ as 'Manual (new/delete)' with 'Manual Memory Control? ✅ Yes (Smart Pointers)' — meaning C++ retains full manual control like C, but layers optional smart-pointer/RAII tooling on top, unlike plain C which has no such built-in abstraction.",
+      "optionExplanations": [
+        "These are not contradictory; C++ is a multi-paradigm language that supports both raw manual control and higher-level automatic patterns as options.",
+        "Correct — this reconciles the table's classification with C++'s added smart-pointer capabilities exactly as documented.",
+        "C++ is backward-compatible with C-style new/delete and malloc/free; it did not remove manual memory management.",
+        "The notes list C++'s memory management as 'Manual (new/delete)' with no GC support, which is explicitly different from Java's automatic garbage collection."
+      ],
+      "relatedConcepts": ["C++ memory management", "RAII", "smart pointers", "manual control"],
+      "sourceTopic": "Comparison Table: Memory Management in Different Languages",
+      "sourceFile": "1.1-Notes2026-Why Multiple Languages Exist.html",
+      "languageStandard": "C++11"
+    }
+  ]
+}

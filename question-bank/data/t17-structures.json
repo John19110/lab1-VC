@@ -1,0 +1,844 @@
+{
+  "topicId": "t17",
+  "topic": "Structures",
+  "subject": "C++",
+  "sourceFile": "3.7-Structures.html",
+  "questions": [
+    {
+      "id": "cpp-structures-001",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "C struct declaration basics",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "In plain C, what is true about the members of 'struct Point p;' declared without an initializer?",
+      "code": "struct Point {\n    double x;\n    double y;\n};\n\nstruct Point p;  /* p.x, p.y uninitialized (unless static) */",
+      "options": [
+        "p.x and p.y are automatically set to 0.0",
+        "p.x and p.y are uninitialized (contain garbage values) unless 'p' is a static or global variable",
+        "This is a compile error because the struct has no constructor",
+        "p.x and p.y are automatically initialized to the smallest representable double"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes comment this exact line: '/* p.x, p.y uninitialized (unless static) */' — in C, a plain struct declaration with no initializer leaves scalar members with indeterminate values unless the variable has static storage duration.",
+      "optionExplanations": [
+        "The notes explicitly state the members are uninitialized, not zero-initialized, for an ordinary (non-static) declaration.",
+        "Correct — this matches the notes' exact comment on this line.",
+        "C structs never have constructors at all (per the C/C++ struct comparison table: 'Constructors — No'), so lacking one is not an error.",
+        "There is no such automatic 'smallest value' initialization rule in C for uninitialized struct members."
+      ],
+      "relatedConcepts": ["struct declaration", "uninitialized memory", "C"],
+      "sourceTopic": "Declaration and members (C)",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-002",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Designated initializers (C99)",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What does this C99 struct initialization syntax do?",
+      "code": "struct Point q = { .x = 1.0, .y = 2.0 };  /* C99 designated init */",
+      "options": [
+        "It is invalid syntax in C",
+        "It initializes the named members explicitly by field name ('designated initializer'), setting q.x to 1.0 and q.y to 2.0",
+        "It declares two new local variables named x and y",
+        "It is only valid in C++, not in C"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes label this exact line '/* C99 designated init */' — designated initializers let you initialize struct members by name rather than positional order.",
+      "optionExplanations": [
+        "The notes explicitly present this as valid C99 syntax, not invalid.",
+        "Correct — this matches the notes' labeling of this exact line as a C99 designated initializer.",
+        "'.x' and '.y' refer to the existing members of 'struct Point', not new standalone variables.",
+        "The notes explicitly label this as '/* C99 designated init */', a C feature (also adopted later for aggregates in C++20 per the comparison table)."
+      ],
+      "relatedConcepts": ["designated initializers", "C99"],
+      "sourceTopic": "Declaration and members (C)",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-003",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "C struct vs C++ struct: default access",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "According to the notes' comparison table, how does default member access differ between a C struct and a C++ struct?",
+      "code": null,
+      "options": [
+        "C struct: all public (no access specifier). C++ struct: public (same default as C, but it's an explicit access level like class)",
+        "C struct: all private. C++ struct: all public",
+        "Both default to private",
+        "C struct has no concept of 'access' at all, while C++ struct defaults to protected"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' table states: 'Default member access | All public (no access specifier) | public (same as class but default public)' for C struct vs C++ struct respectively.",
+      "optionExplanations": [
+        "Correct — this matches the notes' table exactly: both are effectively 'public', though C has no formal access-control mechanism while C++ treats it as a real (overridable) default access level.",
+        "C has no 'private' concept for structs at all; everything is accessible, which the table calls 'All public (no access specifier)'.",
+        "Neither defaults to private; that is the default for a C++ class, not a struct in either language.",
+        "The notes' table lists 'public', not 'protected', as the C++ struct default."
+      ],
+      "relatedConcepts": ["struct vs struct", "default access", "C vs C++"],
+      "sourceTopic": "Structures in C++ — key differences",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-004",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "C struct vs C++ struct: member functions",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "Per the notes' comparison table, can a C struct contain functions, and can a C++ struct?",
+      "code": null,
+      "options": [
+        "Neither C nor C++ structs can contain functions",
+        "C struct: No — use free functions. C++ struct: Yes — member functions",
+        "Both can contain member functions identically",
+        "Only C structs can contain functions, via function pointers stored as members, while C++ structs cannot"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' table states: 'Functions inside type | No — use free functions | Yes — member functions' for C struct vs C++ struct.",
+      "optionExplanations": [
+        "The notes' table explicitly says C++ struct supports 'Yes — member functions'.",
+        "Correct — this matches the notes' table exactly.",
+        "C structs cannot have true member functions (only free functions operating on them), unlike C++ structs.",
+        "The notes separately mention C structs 'can simulate behavior using free functions or function pointers' as data members — this is different from having actual member functions, which only C++ structs support."
+      ],
+      "relatedConcepts": ["member functions", "C vs C++"],
+      "sourceTopic": "Structures in C++ — key differences",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-005",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "C++ struct with member functions and default initializers",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "Given this C++ struct, what does 'p.distFromOrigin()' return for 'Point p{3.0, 4.0};'?",
+      "code": "struct Point {\n    double x = 0.0;  // default member initializer (C++11)\n    double y = 0.0;\n    double distFromOrigin() const {\n        return std::sqrt(x * x + y * y);\n    }\n};\n\nPoint p{3.0, 4.0};  // uniform initialization\np.distFromOrigin();",
+      "options": [
+        "0.0, because member functions in structs always operate on default values",
+        "5.0, computed as sqrt(3.0*3.0 + 4.0*4.0) = sqrt(9 + 16) = sqrt(25)",
+        "7.0, treating it as x + y",
+        "Compile error: structs cannot have member functions"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The C++ struct here defines x=3.0, y=4.0 via uniform initialization, and distFromOrigin() computes sqrt(x*x + y*y) = sqrt(9+16) = sqrt(25) = 5.0, matching the classic 3-4-5 right triangle.",
+      "optionExplanations": [
+        "Uniform initialization 'Point p{3.0, 4.0};' overrides the default member initializers (0.0) with 3.0 and 4.0.",
+        "Correct — this is the standard Euclidean distance calculation using the actual assigned values 3.0 and 4.0.",
+        "distFromOrigin() computes the square root of the sum of squares, not a simple sum of x and y.",
+        "The notes explicitly show C++ structs CAN have member functions ('Functions inside type... Yes — member functions'), demonstrated by this exact distFromOrigin() example."
+      ],
+      "relatedConcepts": ["C++ struct", "member functions", "uniform initialization"],
+      "sourceTopic": "Structures in C++ — key differences",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-006",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Arrow operator equivalence",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Given 'Student *ptr;', which expression is exactly equivalent to 'ptr->gpa'?",
+      "code": "struct Student { int id; float gpa; };\nStudent *ptr = /* ... */;\n\nptr->gpa",
+      "options": [
+        "ptr.gpa",
+        "(*ptr).gpa",
+        "&ptr->gpa only",
+        "ptr++gpa"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' embedded quiz states: 'ptr->gpa is exactly (*ptr).gpa — the arrow is syntactic sugar for dereference then member access,' with the hint 'Arrow equals star-dot.'",
+      "optionExplanations": [
+        "'.' access requires an actual object, not a pointer; using '.' on a pointer like 'ptr' is a type error — you'd need '(*ptr).gpa' or 'ptr->gpa'.",
+        "Correct — this matches the notes' quiz answer and explanation exactly: the arrow operator is sugar for dereference-then-dot.",
+        "'&ptr->gpa' computes the ADDRESS of gpa, which is a different value than gpa itself.",
+        "'ptr++gpa' is not valid C++ syntax at all."
+      ],
+      "relatedConcepts": ["arrow operator", "pointer member access"],
+      "sourceTopic": "Pointers to structures and the arrow operator",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-007",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Passing structures by value",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "According to the notes, what is the trade-off of passing a struct 'by value' into a function?",
+      "code": "struct Point move(struct Point p, double dx, double dy) {\n    p.x += dx;\n    p.y += dy;\n    return p;\n}",
+      "options": [
+        "It never copies anything; the struct is always passed by its address internally",
+        "It copies the entire object — fine for small structs, but expensive for large ones",
+        "It always modifies the caller's original struct directly",
+        "It is only legal for structs with exactly two members"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state exactly: 'By value — Copies the entire object — fine for small structs; expensive for large ones.'",
+      "optionExplanations": [
+        "Pass by value in C/C++ does perform an actual copy of the struct's contents, not merely pass an address.",
+        "Correct — this matches the notes' exact wording on the By-value passing trade-off.",
+        "The notes show 'move' operates on 'p' (a local copy) and must explicitly 'return p;' to hand back the modified version — the caller's original is untouched unless reassigned from the return value.",
+        "There's no limit tied to member count; the trade-off is about copy cost relative to struct size/complexity."
+      ],
+      "relatedConcepts": ["pass by value", "struct copying"],
+      "sourceTopic": "Passing and returning structures — By value",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-008",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Pointer (C) vs reference (C++) parameter passing rule of thumb",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What rule of thumb do the notes give for choosing between passing structs by value versus by pointer/reference?",
+      "code": null,
+      "options": [
+        "Always pass by pointer, regardless of struct size",
+        "Small POD structs (few scalars): pass by value. Large or non-trivial types: pass by const pointer or reference",
+        "Always pass by value, since references and pointers are unsafe",
+        "Structs should never be passed to functions at all; only individual fields should be passed"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' 'Rule of thumb' callout states exactly: 'Small POD structs (few scalars): pass by value. Large or non-trivial types: pass by const pointer or reference.'",
+      "optionExplanations": [
+        "The notes recommend pass-by-value specifically for small POD structs, not universally for all structs.",
+        "Correct — this matches the notes' exact 'Rule of thumb' callout.",
+        "The notes don't claim pointers/references are inherently unsafe here; they are recommended for large/non-trivial types for efficiency.",
+        "The notes show numerous examples of passing whole structs to functions (by value, pointer, and reference), so this restriction doesn't match the notes."
+      ],
+      "relatedConcepts": ["pass by pointer", "pass by reference", "rule of thumb"],
+      "sourceTopic": "Passing and returning structures — By pointer (C) / reference (C++)",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-009",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Array of structures — contiguous memory",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What does '(iter + 1)->id' print in this code?",
+      "code": "#define MAX 3\nstruct Student roster[MAX] = {\n    {101, 3.5f},\n    {102, 3.8f},\n    {103, 3.2f}\n};\n\nstruct Student *iter = roster;\nprintf(\"%d\\n\", (iter + 1)->id);",
+      "options": [
+        "101",
+        "102",
+        "103",
+        "Undefined behavior: pointer arithmetic on arrays is never allowed"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact line '/* 102 */' — since array elements are stored contiguously ('[ Student₀ | Student₁ | Student₂ ]'), 'iter' points to roster[0] and 'iter + 1' points to roster[1], whose id is 102.",
+      "optionExplanations": [
+        "101 is roster[0].id, which is what 'iter' (not 'iter + 1') points to.",
+        "Correct — this matches the notes' exact comment '/* 102 */' for this line, since '(iter + 1)' points to roster[1] (id = 102) due to contiguous storage.",
+        "103 is roster[2].id, which would require 'iter + 2', not 'iter + 1'.",
+        "This pointer arithmetic stays within the bounds of the 3-element array (index 1 of 0..2), so it is well-defined, not undefined behavior."
+      ],
+      "relatedConcepts": ["array of structures", "pointer arithmetic", "contiguous memory"],
+      "sourceTopic": "Array of structures",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-010",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Manual struct allocation in C",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "In the C-style 'make_student' function below, why must 'id' and 'gpa' be set manually after the 'malloc' call?",
+      "code": "struct Student *make_student(int id, float gpa) {\n    struct Student *s = (struct Student *)malloc(sizeof *s);\n    if (!s) return NULL;\n    s->id = id;\n    s->gpa = gpa;\n    return s;\n}",
+      "options": [
+        "'malloc' automatically initializes all fields using the function's parameters",
+        "'malloc' only allocates raw, uninitialized memory of the requested size — it does not know about struct field semantics or run any initialization logic, so each member must be assigned explicitly",
+        "This pattern is a compile error; 'malloc' cannot be used with structs",
+        "'id' and 'gpa' are set automatically because the struct has a constructor"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This reflects the C-struct characteristics in the notes: 'No constructors/destructors' and 'C: malloc + manual init' — malloc merely reserves a block of memory; the function must manually copy the parameter values into the allocated struct's fields.",
+      "optionExplanations": [
+        "'malloc' has no awareness of struct layout semantics or parameter values; it purely allocates a raw byte block.",
+        "Correct — this matches the C allocation model described: malloc gives raw memory, and the fields must be set manually, which is exactly what this function does.",
+        "This is standard, valid C allocation syntax, explicitly shown as the correct pattern in the notes.",
+        "Plain C structs have 'No constructors/destructors' per the notes' comparison table — there's no constructor here to run automatically."
+      ],
+      "relatedConcepts": ["malloc", "manual initialization", "C struct allocation"],
+      "sourceTopic": "Dynamic allocation of structures — C: malloc + manual init",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-011",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Safest allocation for structs with non-trivial C++ members",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "When allocating a struct that has non-trivial C++ members (e.g., a std::string), which approach is the safest according to the notes' embedded quiz?",
+      "code": null,
+      "options": [
+        "'malloc(sizeof)' only, never initialize",
+        "'memcpy' from an uninitialized buffer",
+        "'new' (or placement new) so that constructors actually run",
+        "Cast stack garbage to the struct type"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes' embedded quiz explanation states: 'C has no constructors; calloc can zero bits but does not run C++ constructors. C++ new runs constructors,' with the correct answer being 'new (or placement new) so constructors run.'",
+      "optionExplanations": [
+        "Never initializing a struct with non-trivial members (like std::string, which manages a heap buffer) leaves it in an invalid state and is explicitly ruled out by the quiz.",
+        "Copying bytes from uninitialized memory does not run any constructor logic and can corrupt non-trivial members like std::string.",
+        "Correct — this matches the notes' quiz answer and explanation exactly: 'new' is required so C++ constructors actually execute.",
+        "Reinterpreting arbitrary stack garbage as a struct skips constructor execution entirely and is explicitly one of the unsafe distractor options in the quiz."
+      ],
+      "relatedConcepts": ["new vs malloc", "constructors", "non-trivial types"],
+      "sourceTopic": "Dynamic allocation of structures — C++: new / delete",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-012",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "struct vs class default access (course-level simplification)",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: In C++, a struct and a class differ only in default member access (for the level covered in these notes).",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' embedded true/false quiz gives the answer 'true' with the explanation: 'In C++, struct members are public by default; class members are private by default. Otherwise they are almost the same.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' quiz answer and explanation exactly, for this course's level of coverage.",
+        "The notes explicitly mark this statement 'True (for this course level)' rather than false."
+      ],
+      "relatedConcepts": ["struct vs class", "default access"],
+      "sourceTopic": "Embedded quiz — struct vs class default access",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-013",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Shallow copy danger with dynamic memory",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "This function is explicitly labeled 'WRONG' in the notes. What is the bug, and what danger does it cause?",
+      "code": "struct Buffer {\n    char *data;\n    size_t len;\n};\n\n/* WRONG: shallow copy duplicates pointer — double free */\nvoid bad_copy(struct Buffer dst, struct Buffer src) {\n    dst = src;  /* both .data point same address */\n}",
+      "options": [
+        "Nothing is wrong; this is a correct deep copy of the Buffer",
+        "'dst = src;' performs a shallow (member-wise) copy — both dst.data and src.data now point to the SAME heap address, so if both are later freed independently, it causes a double free",
+        "The bug is that 'dst' and 'src' are passed by value instead of by pointer, which is always incorrect",
+        "This code fails to compile because structs cannot be assigned with '='"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes label this exact function '/* WRONG: shallow copy duplicates pointer — double free */' and comment 'dst = src; /* both .data point same address */' — the default struct assignment copies the pointer value itself, not the pointed-to heap buffer, creating two owners of one allocation.",
+      "optionExplanations": [
+        "The notes explicitly label this function 'WRONG' due to the shallow-copy/double-free danger.",
+        "Correct — this matches the notes' exact labeling and comment explaining the shallow-copy double-free danger.",
+        "Passing by value here is not inherently the bug (the notes show plenty of valid by-value struct passing elsewhere); the specific issue is the shallow copy of the owned pointer.",
+        "Default struct assignment ('=') is valid, legal C/C++ syntax (performing a shallow/member-wise copy); the problem is what that shallow copy means for an owned pointer, not a compile error."
+      ],
+      "relatedConcepts": ["shallow copy", "double free", "ownership"],
+      "sourceTopic": "Structures containing dynamic memory",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-014",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Correct teardown order for owned heap memory",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Given 'struct Buffer { char *data; size_t len; };' allocated via 'buffer_create', what is the correct teardown sequence for 'buffer_destroy(struct Buffer *b)'?",
+      "code": null,
+      "options": [
+        "free(b->data); free(b);",
+        "free(b); (alone)",
+        "free(b->data); (alone)",
+        "free(&b);"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' embedded quiz explanation states: 'buffer_destroy must free b->data then b. Freeing only the struct leaks the inner allocation,' with the hint 'Inside-out freeing.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' quiz answer exactly: free the inner heap buffer first, then free the struct shell.",
+        "Freeing only 'b' without first freeing 'b->data' leaks the inner heap allocation, per the notes' explanation.",
+        "Freeing only 'b->data' without freeing 'b' leaks the struct shell itself.",
+        "'&b' is the address of the local pointer variable 'b' itself (likely a stack address), not a heap allocation — this would be invalid/undefined to pass to free."
+      ],
+      "relatedConcepts": ["memory teardown", "ownership", "free order"],
+      "sourceTopic": "Embedded quiz — Buffer teardown",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-015",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "RAII with std::string members",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "In this C++ struct, how is the heap memory owned by 'name' (a std::string) eventually freed?",
+      "code": "struct Record {\n    std::string name;  // manages its own heap\n    int id;\n};\n// Compiler-generated destructor frees string automatically",
+      "options": [
+        "The programmer must manually call 'free(record.name)' before the Record goes out of scope",
+        "The compiler-generated destructor of 'Record' automatically calls std::string's own destructor, which frees its internally-managed heap buffer — no manual 'free'/'delete' is needed",
+        "This leaks memory because 'Record' has no custom destructor defined",
+        "std::string never allocates heap memory, so there is nothing to free"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes comment this exact example: '// Compiler-generated destructor frees string automatically' — this is RAII: std::string manages its own heap buffer, and Record's implicitly-generated destructor automatically invokes each member's destructor, including name's.",
+      "optionExplanations": [
+        "std::string is a C++ class, not something managed via raw 'free'; it has its own destructor that handles deallocation automatically.",
+        "Correct — this matches the notes' exact comment: the compiler-generated destructor automatically frees the string's heap-managed buffer.",
+        "The notes explicitly state the destructor (even though implicitly/compiler-generated, not custom-written) still 'frees string automatically' — no leak occurs.",
+        "std::string commonly allocates heap memory for its character buffer (beyond small-string-optimization limits); this is exactly why RAII and automatic destruction matter here."
+      ],
+      "relatedConcepts": ["RAII", "std::string", "automatic destructor"],
+      "sourceTopic": "C++ with RAII (brief)",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-016",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Rule of Five — deleting the copy constructor",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Why does this C++ struct explicitly delete its copy constructor?",
+      "code": "struct Buffer {\n    char *data{};\n    size_t len{};\n    ~Buffer() { delete[] data; }\n    Buffer(const Buffer&) = delete; /* or implement deep copy */\n};",
+      "options": [
+        "Deleting the copy constructor is purely stylistic and has no functional effect here",
+        "Because 'Buffer' owns a raw heap pointer ('data') and its destructor frees it — if the default (shallow) copy constructor were used, copying a Buffer would duplicate the pointer, leading to a double 'delete[]' when both copies are destroyed; deleting it forbids that unsafe default, per the notes' 'Rule of Five' guidance",
+        "'delete[] data;' in the destructor requires the copy constructor to also be deleted by the C++ standard",
+        "This struct cannot be used in any program since it has no usable copy constructor"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Rule of Five: if you manage a resource, often define or delete copy/move/destructor' and comment the deletion with '/* or implement deep copy */' — directly connecting this to the earlier shallow-copy/double-free danger from 'bad_copy'.",
+      "optionExplanations": [
+        "Deleting the copy constructor has a real functional effect: it makes 'Buffer b2 = b1;' a compile error, preventing an unsafe shallow copy.",
+        "Correct — this matches the notes' explicit 'Rule of Five' guidance and ties directly to the earlier shallow-copy/double-free danger shown with 'bad_copy'.",
+        "There is no such standard-mandated coupling; the notes present deleting the copy constructor as a deliberate design choice ('or implement deep copy' being the alternative), not a compiler requirement.",
+        "The struct remains fully usable — it just cannot be copied via the (now-deleted) copy constructor; it can still be constructed, used, moved (if move is defined), and destroyed."
+      ],
+      "relatedConcepts": ["Rule of Five", "deleted copy constructor", "resource ownership"],
+      "sourceTopic": "Additional knowledge — constructors, copy, and move (C++)",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-017",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Nested structures",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "After this code runs, what is the value of 'r.top_left.x'?",
+      "code": "struct Point { double x; double y; };\nstruct Rect {\n    struct Point top_left;\n    struct Point bottom_right;\n};\n\nstruct Rect r = { {0, 0}, {10, 5} };\nr.top_left.x = 1;",
+      "options": [
+        "0 (the initial value is never actually changed)",
+        "1",
+        "10 (confused with bottom_right.x)",
+        "Compile error: nested structs cannot be accessed with chained dot notation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show this exact code: 'struct Rect r = { {0, 0}, {10, 5} }; r.top_left.x = 1;' — chained member access ('r.top_left.x') reaches into the nested Point struct and directly assigns it the value 1.",
+      "optionExplanations": [
+        "The assignment 'r.top_left.x = 1;' does take effect, directly mutating that nested member.",
+        "Correct — this matches the notes' exact example, where top_left.x is explicitly set to 1 after initialization.",
+        "'top_left' and 'bottom_right' are separate Point members; setting 'top_left.x' does not affect 'bottom_right.x' (which remains 10).",
+        "Chained dot access on nested structs ('r.top_left.x') is standard, valid C/C++ syntax, exactly as shown in the notes."
+      ],
+      "relatedConcepts": ["nested structures", "chained member access"],
+      "sourceTopic": "Nested structures and anonymous structs",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-018",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Linked list node pattern — double pointer",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "Why does 'push_front' take a 'struct Node **head' (pointer to pointer) rather than 'struct Node *head'?",
+      "code": "struct Node {\n    int value;\n    struct Node *next;\n};\n\nstruct Node *head = NULL;\n\nvoid push_front(struct Node **head, int v) {\n    struct Node *n = (struct Node *)malloc(sizeof *n);\n    if (!n) return;\n    n->value = v;\n    n->next = *head;\n    *head = n;\n}",
+      "options": [
+        "It's just a stylistic choice; a single pointer 'struct Node *head' would behave identically",
+        "The function needs to modify the CALLER's 'head' variable itself (to make it point to the new node) — since C passes arguments by value, the only way to let the function change the caller's pointer variable is to pass the address of that pointer ('Node**'), then write through it via '*head = n;'",
+        "'struct Node **head' is required because 'Node' contains a pointer member ('next')",
+        "This is a compile error; 'malloc' cannot be assigned to a 'struct Node **' parameter's dereferenced value"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Since C has no references, modifying the caller's 'head' pointer variable (so it points to the newly allocated front node) requires passing a pointer to that pointer. '*head = n;' writes the new node's address into the caller's actual 'head' variable through this double indirection — exactly what the code does.",
+      "optionExplanations": [
+        "With a single 'Node *head' parameter, the function would only modify its own local copy of the pointer; the caller's 'head' variable would remain unchanged (still pointing to the old front, or NULL) — '*head = n;' would not be possible.",
+        "Correct — this is the standard reason a 'push_front' that must update the caller's head pointer takes a 'Node**' in C, consistent with the function's actual code ('n->next = *head; *head = n;').",
+        "The presence of a pointer member inside 'Node' (its 'next' field) is unrelated to why 'head' itself needs double indirection; that's about updating the caller's own head variable.",
+        "'n->next = *head;' assigns a 'struct Node *' (the dereferenced head) to 'n->next' (also a 'struct Node *') — this is valid, type-correct C."
+      ],
+      "relatedConcepts": ["linked list", "pointer to pointer", "modifying caller's variable"],
+      "sourceTopic": "Linked list node (classic struct pattern)",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-019",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Default member access across C struct / C++ struct / C++ class",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "According to the OOP notes' three-way comparison table, what is the default member access for a C struct, a C++ struct, and a C++ class, respectively?",
+      "code": null,
+      "options": [
+        "C struct: (no control); C++ struct: public; C++ class: private",
+        "C struct: public; C++ struct: private; C++ class: public",
+        "All three default to private",
+        "All three default to public"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The table states: 'Default member access | C struct: (no control) | C++ struct: public | C++ class: private.' This matches the earlier stated rule: 'Default member access: public' for C++ struct and 'Default member access: private' for C++ class.",
+      "optionExplanations": [
+        "Correct — this matches the notes' three-way comparison table exactly.",
+        "This reverses the C++ struct and C++ class defaults; the notes state struct defaults to public and class defaults to private, not the other way around.",
+        "C struct is described as having 'no control' over access (everything is accessible) rather than a formal 'private' default, and C++ class defaults to private, not all three being private.",
+        "C struct has no formal access control concept at all (noted as '(no control)'), and C++ class defaults to private, so not all three default to public."
+      ],
+      "relatedConcepts": ["default access", "struct vs class", "C vs C++"],
+      "sourceTopic": "Class Vs struct in C Vs struct in C++ Vs class in C++",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-020",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Feature support: C struct vs C++ struct/class",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "According to the three-way comparison table, which features does a C struct support — methods, constructors/destructors, operator overloading, inheritance, virtual functions/polymorphism, encapsulation, templates?",
+      "code": null,
+      "options": [
+        "A C struct supports all of these features except templates",
+        "A C struct supports NONE of these features (all marked ❌); only designated initializers (C99+) are supported",
+        "A C struct supports methods and constructors, but not inheritance or virtual functions",
+        "A C struct supports everything a C++ class supports, just with different default access"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The table marks every one of these rows (Methods, Constructors/Destructors, Operator overloading, Inheritance, Virtual functions/polymorphism, Encapsulation, Templates) as ❌ for 'C struct', with only 'Designated initializers' marked ✅ (C99+) — while C++ struct and C++ class both get ✅ for all of them.",
+      "optionExplanations": [
+        "The table marks ALL of these feature rows as ❌ for C struct, not just templates.",
+        "Correct — this matches the table exactly: every listed OOP feature is ❌ for C struct, with 'Designated initializers (C99+)' being the one row where C struct gets a ✅.",
+        "The table marks methods, constructors/destructors, AND inheritance/virtual functions all as ❌ for C struct — none of these are supported, not just the inheritance-related ones.",
+        "A C struct is 'Data only... no member functions... No access control... No constructors/destructors... No inheritance or polymorphism' per the notes — it is fundamentally more limited than a C++ class."
+      ],
+      "relatedConcepts": ["C struct limitations", "comparison table"],
+      "sourceTopic": "Class Vs struct in C Vs struct in C++ Vs class in C++",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-021",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Simulating behavior in C structs",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Since a plain C struct cannot contain member functions, how do the notes say C code can still 'simulate' object-like behavior?",
+      "code": null,
+      "options": [
+        "By declaring the struct with the 'virtual' keyword",
+        "By using free functions that take the struct as a parameter, or by storing function pointers as struct members",
+        "C structs cannot simulate behavior in any way; data and logic are permanently separate",
+        "By inheriting from another struct using the ':' syntax"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state under 'struct in C' characteristics: 'Can simulate behavior using free functions or function pointers.'",
+      "optionExplanations": [
+        "'virtual' is a C++-only keyword and is not valid in C; C structs have no polymorphism support at all per the table ('Virtual functions/polymorphism: ❌').",
+        "Correct — this matches the notes' exact statement about simulating behavior via free functions or function pointers.",
+        "The notes explicitly describe a way C structs CAN simulate behavior-like patterns, even without true member functions.",
+        "C structs do not support inheritance at all (table: 'Inheritance: ❌'); there's no ':' base-class syntax for plain C structs."
+      ],
+      "relatedConcepts": ["C struct", "function pointers", "simulating OOP"],
+      "sourceTopic": "struct in C (C90/C99/C11)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-022",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Default inheritance access: struct vs class",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "The notes list a 'Default inheritance access' characteristic separately from 'Default member access'. What are the default inheritance access levels for a C++ struct versus a C++ class?",
+      "code": null,
+      "options": [
+        "C++ struct: public default inheritance; C++ class: private default inheritance",
+        "Both default to public inheritance",
+        "C++ struct: private default inheritance; C++ class: public default inheritance",
+        "Neither struct nor class has a concept of default inheritance access"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state for 'struct in C++': 'Default inheritance access: public' and for 'class in C++': 'Default inheritance access: private' — mirroring the member-access defaults.",
+      "optionExplanations": [
+        "Correct — this matches the notes' exact statements for both struct and class default inheritance access.",
+        "The notes explicitly give DIFFERENT defaults for struct (public) versus class (private) inheritance, not the same for both.",
+        "This reverses the notes' actual values: struct defaults to public inheritance, and class defaults to private inheritance, not the other way around.",
+        "The notes explicitly list 'Default inheritance access' as a characteristic for both struct and class in C++, with distinct documented values."
+      ],
+      "relatedConcepts": ["default inheritance access", "struct vs class"],
+      "sourceTopic": "struct in C++ / class in C++ characteristics",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-023",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Designated initializer support across the three types",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "According to the three-way comparison table, which of these three is the ONLY row where 'C struct' is marked ✅, and what is its exact scope compared to C++ struct/class?",
+      "code": null,
+      "options": [
+        "Operator overloading — C struct supports it exactly like C++ does",
+        "Designated initializers — C struct supports them (C99+), while C++ struct and C++ class support them only for aggregates, starting in C++20",
+        "Templates — C struct supports basic templates, just more limited than C++",
+        "Inheritance — C struct supports single inheritance only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The table's only ✅ row for 'C struct' is: 'Designated initializers | ✅ (C99+) | ✅ (C++20 for aggregates) | ✅ (C++20 for aggregates)' — every other feature row (methods, constructors, operator overloading, inheritance, virtual functions, encapsulation, templates) is ❌ for C struct.",
+      "optionExplanations": [
+        "The table marks 'Operator overloading' as ❌ for C struct — C has no operator overloading mechanism at all.",
+        "Correct — this is the single feature row where C struct gets a ✅, with the table explicitly noting the C99+ vs C++20-for-aggregates distinction in scope.",
+        "The table marks 'Templates' as ❌ for C struct — C has no template mechanism; generics aren't part of the C language.",
+        "The table marks 'Inheritance' as ❌ for C struct entirely — there is no inheritance support of any kind, single or otherwise."
+      ],
+      "relatedConcepts": ["designated initializers", "comparison table", "C99 vs C++20"],
+      "sourceTopic": "Class Vs struct in C Vs struct in C++ Vs class in C++",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++20"
+    },
+    {
+      "id": "cpp-structures-024",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Diagnosing and fixing the shallow-copy double-free bug",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A teammate's program crashes with a heap corruption error or double-free. They used the 'bad_copy' pattern below and then independently called 'buffer_destroy' on both the original and the 'copy'. Using the notes' guidance, what are the two valid fixes?",
+      "code": "struct Buffer { char *data; size_t len; };\n\n/* WRONG: shallow copy duplicates pointer — double free */\nvoid bad_copy(struct Buffer dst, struct Buffer src) {\n    dst = src;  /* both .data point same address */\n}",
+      "options": [
+        "Add more 'free()' calls to clean up both copies more thoroughly",
+        "Either implement a deep copy/move semantics (so each Buffer owns its own independent heap allocation), or forbid copying entirely and transfer ownership explicitly instead — exactly as the notes' 'Ownership' callout states",
+        "Change 'struct Buffer' to use 'int data;' instead of 'char *data;' to avoid the problem entirely",
+        "The bug cannot be fixed without rewriting the program in a garbage-collected language"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' 'Ownership' callout directly addresses this exact danger: 'Either implement deep copy / move semantics, or forbid copying and transfer ownership explicitly. Free inner members before freeing the struct shell.'",
+      "optionExplanations": [
+        "Adding more 'free()' calls on the same shared pointer makes a double-free MORE likely, not less — this does not address the root cause (two owners of one allocation).",
+        "Correct — this matches the notes' exact 'Ownership' callout, which gives these two valid strategies for solving the shallow-copy/double-free danger.",
+        "Changing the ownership model away from a heap-owning pointer sidesteps this specific use case rather than fixing the actual ownership/copy problem the notes are illustrating with 'char *data'.",
+        "The notes show concrete, standard C/C++ techniques (deep copy, move semantics, deleted copy constructor, explicit ownership transfer) to solve this entirely within C/C++, without needing garbage collection."
+      ],
+      "relatedConcepts": ["double free", "shallow copy", "ownership", "deep copy"],
+      "sourceTopic": "Structures containing dynamic memory — Ownership callout",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-025",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Array-of-structures pointer arithmetic beyond bounds",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Given the same 'roster' array of 3 Students, what is the status of evaluating '(iter + 3)->id' (note: index 3, one past the last valid element)?",
+      "code": "#define MAX 3\nstruct Student roster[MAX] = {\n    {101, 3.5f}, {102, 3.8f}, {103, 3.2f}\n};\nstruct Student *iter = roster;\n\n(iter + 3)->id;  // ???",
+      "options": [
+        "It safely returns 0, since C/C++ guarantees out-of-bounds reads return zero",
+        "'iter + 3' itself (one-past-the-end of the array) is a valid POINTER VALUE in C/C++, but dereferencing it via '->id' to actually read memory is undefined behavior, since it accesses memory beyond the array's last valid element",
+        "This is always a compile error, since arrays enforce bounds checking at compile time in C/C++",
+        "It always returns roster[0].id due to pointer wraparound"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Combining the notes' documented facts: the array has exactly 'MAX' (3) contiguous elements ('[ Student₀ | Student₁ | Student₂ ]'), and accessing beyond them is the same category of danger flagged elsewhere in the broader course notes as 'Incorrectly calculating indices or going out of bounds can lead to undefined behavior.' The C/C++ standard specifically permits forming a one-past-the-end pointer ('iter + 3') without it being UB by itself, but dereferencing it (via '->id') to read a member IS undefined behavior.",
+      "optionExplanations": [
+        "C/C++ provides no such safety guarantee; out-of-bounds dereferences do not reliably return zero — their behavior is undefined.",
+        "Correct — this precisely distinguishes the (standard-permitted) formation of a one-past-the-end pointer value from the (undefined) act of dereferencing it to read a struct member.",
+        "C/C++ arrays and raw pointers do not perform automatic bounds checking (unlike, e.g., checked containers); this is not a compile-time or even a guaranteed run-time error — it's silently undefined.",
+        "There is no 'wraparound to roster[0]' guarantee in C/C++ pointer arithmetic; the resulting behavior upon dereference is simply undefined, not a predictable fallback value."
+      ],
+      "relatedConcepts": ["out-of-bounds access", "one-past-the-end pointer", "undefined behavior"],
+      "sourceTopic": "Array of structures",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-026",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Which statement about the three-way comparison table is FALSE",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "A student summarizes the C struct / C++ struct / C++ class comparison table with these four claims. Which ONE claim is FALSE?",
+      "code": "(A) C++ struct and C++ class support identical capabilities (methods, constructors, operator overloading, inheritance, virtual functions, templates) — they only differ in default access.\n(B) A C struct has no member functions and no access control at all.\n(C) Designated initializers are available in C struct (C99+) and in C++ struct/class only for aggregates starting in C++20.\n(D) A C struct supports virtual functions, just without default dynamic dispatch enabled.",
+      "options": [
+        "(A) is false",
+        "(B) is false",
+        "(C) is false",
+        "(D) is false — a plain C struct does not support virtual functions at all (marked ❌ in the table); there is no 'opt-in' dynamic dispatch feature for C structs"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The table marks 'Virtual functions/polymorphism' as ❌ for C struct entirely — there is no partial or opt-in support. Claims (A), (B), and (C) all correctly reflect the table and accompanying characteristics text.",
+      "optionExplanations": [
+        "(A) is TRUE per the table: both C++ struct and C++ class have ✅ for every listed feature row (methods, constructors, operator overloading, inheritance, virtual functions, encapsulation, templates); the notes explicitly state class 'Same capabilities as struct in C++' aside from default access.",
+        "(B) is TRUE per the notes: 'Data only: stores fields; no member functions... No access control: everything is effectively public.'",
+        "(C) is TRUE per the table's 'Designated initializers' row: '✅ (C99+)' for C struct vs '✅ (C++20 for aggregates)' for both C++ struct and C++ class.",
+        "Correct — (D) is the false claim; the table unambiguously marks C struct's 'Virtual functions/polymorphism' row as ❌, with no partial support described anywhere in the notes."
+      ],
+      "relatedConcepts": ["comparison table", "virtual functions", "C struct limitations"],
+      "sourceTopic": "Class Vs struct in C Vs struct in C++ Vs class in C++",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-027",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Why malloc is dangerous for structs with RAII members",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A developer tries to allocate a 'Record' struct (which has a std::string member) using C-style 'malloc' instead of 'new'. Based on the notes' explanation of 'new' vs 'malloc' for non-trivial members, what specifically goes wrong?",
+      "code": "struct Record {\n    std::string name;  // manages its own heap\n    int id;\n};\n\n// Dangerous: using malloc instead of new\nRecord *r = (Record *)malloc(sizeof(Record));",
+      "options": [
+        "Nothing goes wrong; 'malloc' and 'new' are fully interchangeable for any C++ type",
+        "'malloc' only reserves raw bytes and does NOT run std::string's constructor — 'r->name' is left as uninitialized garbage bytes rather than a properly-constructed empty string, so any later use of 'r->name' (e.g., assignment, destruction) is undefined behavior; 'new Record' would correctly run the constructor, per the notes' 'C++ new runs constructors' explanation",
+        "'malloc' automatically detects that Record contains a std::string and calls its constructor for you",
+        "This only matters for structs larger than 1024 bytes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' embedded quiz explanation is explicit: 'C has no constructors; calloc can zero bits but does not run C++ constructors. C++ new runs constructors.' The same reasoning applies to 'malloc' — it produces raw, uninitialized memory, leaving a non-trivial member like std::string without a valid internal state, which the notes' safest-approach quiz answer ('new... so constructors run') is designed to avoid.",
+      "optionExplanations": [
+        "The notes directly contrast 'malloc'/raw allocation with 'new' specifically because they are NOT interchangeable for non-trivial C++ types — this is the entire point of the embedded quiz.",
+        "Correct — this matches the notes' exact reasoning: malloc doesn't run constructors, leaving non-trivial members like std::string improperly constructed and subsequent use undefined.",
+        "Neither 'malloc' nor 'calloc' has any special-case logic to detect embedded C++ class members and invoke their constructors; the notes explicitly state 'calloc can zero bits but does not run C++ constructors.'",
+        "The notes draw no size-based threshold for this danger; the issue is about whether a constructor runs at all, not the struct's byte size."
+      ],
+      "relatedConcepts": ["malloc vs new", "constructors", "RAII", "undefined behavior"],
+      "sourceTopic": "Dynamic allocation of structures — C++: new / delete",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-028",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Full buffer_create/buffer_destroy ownership lifecycle",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Trace the ownership lifecycle in this full 'Buffer' pair of functions. What specifically would go wrong if 'buffer_destroy' only called 'free(b);' (forgetting 'free(b->data);')?",
+      "code": "struct Buffer {\n    char *data;\n    size_t len;\n};\n\nstruct Buffer *buffer_create(const char *src) {\n    struct Buffer *b = (struct Buffer *)malloc(sizeof *b);\n    if (!b) return NULL;\n    b->len = strlen(src);\n    b->data = (char *)malloc(b->len + 1);\n    if (!b->data) { free(b); return NULL; }\n    memcpy(b->data, src, b->len + 1);\n    return b;\n}\n\nvoid buffer_destroy(struct Buffer *b) {\n    if (!b) return;\n    free(b);  // BUG: forgot free(b->data)\n}",
+      "options": [
+        "This would cause a double free, since 'b->data' would already be freed automatically by 'free(b)'",
+        "This causes a memory leak — the heap buffer pointed to by 'b->data' (allocated separately via its own 'malloc(b->len + 1)') is never released, since only the outer struct shell ('b') is freed; the notes explicitly warn 'Free inner members before freeing the struct shell'",
+        "This is a compile error, since 'struct Buffer' cannot be freed without first freeing all members",
+        "Nothing goes wrong; 'free(b)' automatically walks all pointer members and frees them recursively"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'b->data' was allocated with a SEPARATE 'malloc' call in buffer_create and is a completely independent heap allocation from 'b' itself. Freeing only 'b' releases the struct shell's memory but leaves the inner 'data' buffer allocated and unreachable — a classic memory leak, exactly what the notes' quiz and 'Ownership' callout ('Free inner members before freeing the struct shell') warn against.",
+      "optionExplanations": [
+        "'free()' in C/C++ does not automatically cascade to free pointers stored inside the freed block; 'b->data' remains allocated and simply becomes unreachable (leaked), not automatically freed.",
+        "Correct — this matches the notes' explicit teardown-order quiz and the 'Ownership' callout, both warning that inner heap members must be freed before the struct shell.",
+        "This is a runtime memory-management bug, not a compile-time error; the code compiles fine but leaks memory at run time.",
+        "C's 'free()' has no awareness of struct layout or embedded pointers; it only releases the single block it's given — it does NOT recursively free nested allocations."
+      ],
+      "relatedConcepts": ["memory leak", "ownership", "struct teardown order"],
+      "sourceTopic": "Structures containing dynamic memory",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-structures-029",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Effect of a deleted copy constructor",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Given this Buffer struct with a deleted copy constructor, what happens when a developer writes 'Buffer b2 = b1;' elsewhere in the program?",
+      "code": "struct Buffer {\n    char *data{};\n    size_t len{};\n    ~Buffer() { delete[] data; }\n    Buffer(const Buffer&) = delete; /* or implement deep copy */\n};\n\nBuffer b1;\nBuffer b2 = b1;  // ???",
+      "options": [
+        "It compiles and silently performs a shallow copy, just like a plain C struct would",
+        "It fails to compile — the compiler reports that the copy constructor is deleted, so 'Buffer b2 = b1;' (which requires copy-initialization) is a compile-time error, exactly preventing the shallow-copy/double-free danger shown earlier",
+        "It compiles, but 'b2' is left completely uninitialized",
+        "It compiles and performs a deep copy automatically, because 'delete' triggers automatic deep-copy generation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Marking 'Buffer(const Buffer&) = delete;' explicitly tells the compiler this function cannot be used — any code attempting to invoke it (including copy-initialization syntax like 'Buffer b2 = b1;') becomes a compile error. This is precisely the mechanism the notes' 'Rule of Five' guidance uses to forbid the unsafe default shallow copy.",
+      "optionExplanations": [
+        "A deleted copy constructor specifically prevents this default (shallow-copy) behavior from compiling at all — it does not silently fall back to it.",
+        "Correct — deleting the copy constructor causes any attempted copy (like this copy-initialization) to be rejected at compile time, which is exactly the protective mechanism the notes describe.",
+        "The code does not compile at all due to the deleted copy constructor, so no runtime state (initialized or otherwise) for 'b2' is ever reached.",
+        "'= delete' explicitly disables a function; it does not generate any alternative (deep-copy) implementation — the notes' comment '/* or implement deep copy */' presents that as a separate, alternative choice you would have to write yourself instead of deleting."
+      ],
+      "relatedConcepts": ["deleted copy constructor", "compile-time prevention", "Rule of Five"],
+      "sourceTopic": "Additional knowledge — constructors, copy, and move (C++)",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-structures-030",
+      "subject": "C++",
+      "topic": "Structures",
+      "subtopic": "Applying the pass-by-value vs pass-by-reference rule of thumb",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "You have 'struct Student { int id; float gpa; };' (a small POD type with two scalar fields) and a separate 'struct LargeRecord' containing several arrays and std::string fields. Applying the notes' rule of thumb, how should each be passed into a function that only reads (does not modify) them?",
+      "code": "struct Student {\n    int id;\n    float gpa;\n};",
+      "options": [
+        "Both should always be passed by non-const pointer, since pointers are universally 'the professional way'",
+        "Student (small POD, few scalars): pass by value is fine. LargeRecord (large/non-trivial type): pass by const reference (or const pointer) to avoid an expensive copy, per the notes' rule of thumb",
+        "Both should be passed by value in all cases, since C++ always optimizes copies away automatically regardless of size",
+        "Both should be passed by non-const reference so the function could theoretically modify them even though it doesn't need to"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This directly applies the notes' 'Rule of thumb' callout: 'Small POD structs (few scalars): pass by value. Large or non-trivial types: pass by const pointer or reference.' Student fits the first case; LargeRecord fits the second, and since the function doesn't modify the data, 'const' should be added to document and enforce read-only access.",
+      "optionExplanations": [
+        "The notes' rule of thumb explicitly recommends pass-by-value for small POD structs like Student — defaulting to pointers for everything contradicts the documented guidance.",
+        "Correct — this correctly applies the notes' exact rule of thumb to each case, with the added read-only requirement from the scenario justified by using 'const'.",
+        "The notes do not claim copies of large/non-trivial structs are automatically optimized away; this is precisely why they recommend const reference/pointer for such types instead of value passing.",
+        "Since the function 'only reads (does not modify)' the data, using a non-const reference would needlessly expose the ability to modify the caller's data, which the notes' later reference-passing guidance addresses with 'const Type &' specifically for read-only, no-copy access."
+      ],
+      "relatedConcepts": ["pass by value", "const reference", "rule of thumb", "POD types"],
+      "sourceTopic": "Passing and returning structures — Rule of thumb",
+      "sourceFile": "3.7-Structures.html",
+      "languageStandard": "C++11"
+    }
+  ]
+}

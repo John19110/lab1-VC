@@ -1,0 +1,995 @@
+{
+  "topicId": "t13",
+  "topic": "Pointers",
+  "subject": "Both",
+  "sourceFile": "3.4-Pointers.html",
+  "questions": [
+    {
+      "id": "cpp-pointers-001",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Definition",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What does a pointer variable actually store?",
+      "code": "int x = 42;\nint *p = &x;",
+      "options": [
+        "A copy of the value it points to",
+        "The memory address of another object (or function)",
+        "The name of the variable it points to",
+        "The type name of the pointee only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A pointer holds the address of another object or function. Dereferencing (*p) reads or writes the object at that address; address-of (&x) yields the address of x.",
+      "optionExplanations": [
+        "Incorrect — a pointer stores an address, not a copy of the pointee's value (that would just be a regular variable of the same type).",
+        "Correct — the pointer's value is the memory address of the thing it points to.",
+        "Incorrect — pointers have no concept of variable names at runtime; only addresses.",
+        "Incorrect — the pointer's static type tells the compiler how to interpret the pointee, but the pointer's stored value is an address, not a type descriptor."
+      ],
+      "relatedConcepts": ["address-of operator", "dereference operator"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-002",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Address-of and Dereference",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What is x after this sequence?",
+      "code": "int x = 42;\nint *p = &x;\n*p = 99;\nprintf(\"%d\", x);",
+      "options": ["42", "99", "The address of x", "Undefined behavior"],
+      "correctAnswer": 1,
+      "explanation": "'*p = 99' writes 99 to the address stored in p, which is &x. Since p points at x, this changes x's value to 99.",
+      "optionExplanations": [
+        "Incorrect — 42 was x's value before the write through the pointer; it has since been overwritten.",
+        "Correct — writing through p modifies x directly, since p holds x's address.",
+        "Incorrect — printf(\"%d\", x) prints x's int value, not its address.",
+        "Incorrect — this is well-defined: p was properly initialized to &x before the write."
+      ],
+      "relatedConcepts": ["write-through pointer", "dereference assignment"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-003",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pointer Size",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "On a typical 64-bit desktop system, what is sizeof(int*)?",
+      "code": "int* p;\nprintf(\"%zu\", sizeof(p));",
+      "options": ["2 bytes", "4 bytes", "8 bytes, regardless of what it points to", "Equal to sizeof(int)"],
+      "correctAnswer": 2,
+      "explanation": "On typical 64-bit desktops, sizeof(int*) == 8, regardless of what type the pointer points to. Pointer size depends on the platform's address width, not the pointee's type.",
+      "optionExplanations": [
+        "Incorrect — 2 bytes is far too small for a modern 64-bit address.",
+        "Incorrect — 4 bytes is typical for 32-bit systems, not 64-bit ones.",
+        "Correct — on 64-bit platforms, pointers are typically 8 bytes, independent of the pointee type.",
+        "Incorrect — pointer size depends on the platform's address width, not on sizeof of the pointee type; sizeof(int*) and sizeof(double*) are typically the same on a given platform."
+      ],
+      "relatedConcepts": ["pointer size", "platform address width"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-004",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Uninitialized Pointers",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or false: 'int* p;' without an assignment leaves p ready to safely dereference.",
+      "code": "int* p;\nprintf(\"%d\", *p);  // ?",
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "An uninitialized pointer has an indeterminate value (in practice, garbage). Dereferencing it is undefined behavior. Always initialize pointers: 'int* p = nullptr;' (C++11+), NULL/0 in C, or assign a valid address immediately.",
+      "optionExplanations": [
+        "Incorrect — an uninitialized pointer is not safe to dereference; its value is indeterminate garbage.",
+        "Correct — dereferencing an uninitialized pointer is undefined behavior; you must initialize it first."
+      ],
+      "relatedConcepts": ["uninitialized pointer", "undefined behavior"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-005",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Declaration Syntax",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "After 'int* p, q;', which statement is true?",
+      "code": "int* p, q;",
+      "options": [
+        "Both p and q are pointers to int",
+        "p is int*; q is a plain int",
+        "Both are plain ints",
+        "q is int* because * applies to the entire declaration line"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In C/C++ grammar, the * binds to the declarator name, not the base type shared across the line. So 'int* p, q;' declares one pointer (p) and one plain int (q) — read it as 'int* p; int q;'. Prefer 'int *p, *q;' or one declaration per line to avoid this trap.",
+      "optionExplanations": [
+        "Incorrect — only p receives the *; q is declared as plain int, a very common beginner mistake.",
+        "Correct — the * binds to p alone; q is an ordinary int.",
+        "Incorrect — p is definitely a pointer; only q is a plain int.",
+        "Incorrect — the * does not apply to the whole declaration line; it binds per-declarator."
+      ],
+      "relatedConcepts": ["pointer declaration syntax", "multiple declarators"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-006",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pointer Arithmetic Scaling",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "For a pointer of type T*, what does 'p + 1' actually do at the byte level?",
+      "code": "int arr[4] = {10, 20, 30, 40};\nint* p = arr;\nint* q = p + 1;  // ?",
+      "options": [
+        "Advances the address by exactly 1 byte, regardless of T",
+        "Advances the address by sizeof(T) bytes, placing q at the next T-sized element",
+        "Has no defined meaning for any pointer type",
+        "Always advances by 4 bytes, regardless of T"
+      ],
+      "correctAnswer": 1,
+      "explanation": "For type T*, 'p + 1' advances by sizeof(T) bytes, not one raw byte. This is the scaling rule that lets pointer arithmetic correctly step between consecutive array elements of any type.",
+      "optionExplanations": [
+        "Incorrect — pointer arithmetic is scaled by the pointee's size, not a fixed 1-byte step (except for char*, where sizeof(char) happens to be 1).",
+        "Correct — 'p + 1' moves forward by sizeof(T) bytes for a T* pointer.",
+        "Incorrect — pointer arithmetic on a typed pointer into a valid array is well-defined by the standard.",
+        "Incorrect — the byte advance equals sizeof(T), which is 4 only when T is a typical 4-byte int; it is not a universal constant for every type."
+      ],
+      "relatedConcepts": ["pointer arithmetic scaling rule"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-007",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pass by Address",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "Why does this swap function fail to swap the caller's variables?",
+      "code": "void swap(int a, int b) {\n    int t = a;\n    a = b;\n    b = t;\n}\n\nint main(void) {\n    int x = 1, y = 2;\n    swap(x, y);\n    printf(\"%d %d\", x, y);  // still 1 2\n}",
+      "options": [
+        "swap has a logic error in the three assignment lines",
+        "Parameters a and b are passed by value — local copies — so swapping them inside the function has no effect on the caller's x and y",
+        "printf is using the wrong format specifiers",
+        "C does not support swapping integers under any circumstances"
+      ],
+      "correctAnswer": 1,
+      "explanation": "C (and C++ without references) passes arguments by value: a and b are independent local copies of x and y. Swapping the copies does nothing to the originals. To actually swap the caller's variables, pass pointers (swap(int* a, int* b) with *a/*b) or, in C++, use references (swap(int& a, int& b)).",
+      "optionExplanations": [
+        "Incorrect — the swap logic itself (using a temporary) is correct; the issue is that it operates on copies, not the originals.",
+        "Correct — pass-by-value means a and b are local copies; the caller's x and y are untouched.",
+        "Incorrect — the format specifiers are fine for printing two ints; the issue is unrelated to printf.",
+        "Incorrect — swapping integers is certainly possible in C, just not via plain pass-by-value parameters; pointers or references are needed."
+      ],
+      "relatedConcepts": ["pass by value", "pass by address"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-008",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Null Pointers",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "Compare how C and C++ typically express a null pointer.",
+      "code": "// C\nint *p1 = NULL;\n\n// C++\nint *p2 = nullptr;",
+      "options": [
+        "C commonly uses NULL or 0 (often a macro expanding to an integer constant); C++ provides nullptr, a type-safe null pointer literal that cannot be implicitly confused with an integer",
+        "C++ does not support null pointers at all",
+        "NULL and nullptr are identical in every respect, including type safety, in both languages",
+        "Only C supports pointer initialization to a 'null' state"
+      ],
+      "correctAnswer": 0,
+      "explanation": "C traditionally uses NULL (often '((void*)0)' or simply 0) or the literal 0. C++11 introduced nullptr, which has its own type (std::nullptr_t) and avoids ambiguity with integer 0 in overload resolution — a type-safety improvement over NULL/0.",
+      "optionExplanations": [
+        "Correct — this captures the key distinction: C's NULL/0 convention versus C++'s type-safe nullptr.",
+        "Incorrect — both C and C++ fully support null pointers; they just use different idioms/keywords.",
+        "Incorrect — nullptr is specifically type-safe in a way that NULL (often just an integer constant) is not; they are not identical.",
+        "Incorrect — C++ supports null pointer initialization as well, via nullptr (or NULL/0 inherited from C)."
+      ],
+      "relatedConcepts": ["nullptr", "NULL macro", "type safety"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-009",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Void Pointers",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or false: a 'void*' can be dereferenced directly, without casting to a typed pointer first.",
+      "code": "void* vp = malloc(64);\n// *vp = 5;   // is this legal?",
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "void* is a generic address with no known pointee type; you cannot dereference it or do pointer arithmetic on it until you cast it to a complete, typed pointer (e.g., int* ip = (int*)vp;).",
+      "optionExplanations": [
+        "Incorrect — void* cannot be dereferenced; the compiler does not know the size or interpretation of the pointee.",
+        "Correct — you must cast void* to a concrete pointer type (like int*) before dereferencing it."
+      ],
+      "relatedConcepts": ["void pointer", "type casting"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-010",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Function Pointers",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What does this code print?",
+      "code": "int add(int a, int b) { return a + b; }\nint (*op)(int, int) = add;\nint z = op(2, 3);\nprintf(\"%d\", z);",
+      "options": ["5", "23", "A memory address", "Compile-time error"],
+      "correctAnswer": 0,
+      "explanation": "'op' is a function pointer initialized to point at add. Calling op(2, 3) invokes add(2, 3), which returns 2 + 3 = 5.",
+      "optionExplanations": [
+        "Correct — op(2, 3) calls add(2, 3), returning 5.",
+        "Incorrect — '23' would result from treating the arguments as concatenated strings, not from integer addition.",
+        "Incorrect — op(2, 3) invokes the function and returns its int result, not an address.",
+        "Incorrect — this is valid, standard function pointer syntax that compiles and runs correctly."
+      ],
+      "relatedConcepts": ["function pointers", "callback pattern"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-011",
+      "subject": "C++",
+      "topic": "Pointers",
+      "subtopic": "References vs Pointers",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "How do C++ references differ from pointers?",
+      "code": "int x = 10;\nint* p = &x;\nint& r = x;    // C++ only\n*p = 20;        // via pointer\nr = 30;         // via reference",
+      "options": [
+        "References can be null and reassigned, just like pointers",
+        "References must be bound at initialization, cannot be reassigned to refer elsewhere, and have no pointer-arithmetic equivalent; pointers can be null, reassigned, and support arithmetic",
+        "Pointers and references are two names for exactly the same language feature",
+        "References support arithmetic (r + 1) the same way pointers do"
+      ],
+      "correctAnswer": 1,
+      "explanation": "C++ references are aliases that must be bound to an object at initialization and cannot later be made to refer to a different object. They have no 'null reference' state in well-formed code and no pointer-arithmetic equivalent. Pointers, by contrast, can be null, reassigned to point elsewhere, and support arithmetic like p + 1.",
+      "optionExplanations": [
+        "Incorrect — well-formed references cannot be null and cannot be reassigned to a different object; that describes pointers, not references.",
+        "Correct — this captures the fundamental differences: binding permanence and lack of arithmetic/reseating for references, versus flexibility for pointers.",
+        "Incorrect — they are distinct language features with different semantics, even though references are often implemented using addresses under the hood.",
+        "Incorrect — references do not support pointer-style arithmetic; 'r + 1' would operate on the referenced value's type (e.g., int + 1), not move the reference."
+      ],
+      "relatedConcepts": ["C++ references", "pointer vs reference semantics"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-012",
+      "subject": "C++",
+      "topic": "Pointers",
+      "subtopic": "malloc in C++",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "Why must the result of malloc be explicitly cast when used in C++, unlike in C?",
+      "code": "void* vp = malloc(64);\nint* ip = (int*)vp;              // C++ requires an explicit cast\n// int* ip2 = static_cast<int*>(vp);  // preferred C++ style",
+      "options": [
+        "malloc does not exist in C++ at all",
+        "C++ does not allow implicit conversion from void* to a typed pointer (unlike C), so an explicit cast such as static_cast is required",
+        "The cast is purely stylistic and has no functional purpose in either language",
+        "C requires the cast, but C++ never does"
+      ],
+      "correctAnswer": 1,
+      "explanation": "C allows implicit conversion from void* to any object pointer type. C++'s stronger type system does not permit this implicit conversion, requiring an explicit cast (C-style or, preferably, static_cast) when assigning a void* (such as malloc's result) to a typed pointer.",
+      "optionExplanations": [
+        "Incorrect — malloc is available in C++ via <cstdlib>, even though new/delete are generally preferred.",
+        "Correct — C++ requires an explicit cast from void* to a typed pointer, whereas C allows the implicit conversion.",
+        "Incorrect — the cast is functionally required in C++ to satisfy its stricter type checking; it's not just a style choice there.",
+        "Incorrect — this reverses the rule: C allows the implicit conversion without a cast, while C++ requires an explicit cast."
+      ],
+      "relatedConcepts": ["void* conversion rules", "C vs C++ type strictness"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-013",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pointer Subtraction",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Given 'double a[5]' and 'double* end = a + 5', what does 'end - a' equal?",
+      "code": "double a[5];\ndouble* end = a + 5;\nptrdiff_t diff = end - a;\nprintf(\"%td\", diff);",
+      "options": ["5 * sizeof(double) bytes, interpreted as an integer", "Undefined behavior", "5", "40"],
+      "correctAnswer": 2,
+      "explanation": "Subtracting two pointers into the same array yields the element count between them (as ptrdiff_t), not a byte count. 'end' is one-past-the-end (a valid pointer value for comparison, though not for dereference), so end - a = 5 elements.",
+      "optionExplanations": [
+        "Incorrect — pointer subtraction yields an element count, not a raw byte distance; the scaling by sizeof(double) is already accounted for internally.",
+        "Incorrect — this is well-defined: 'end' points one past the last element of the SAME array 'a', which is explicitly allowed for pointer arithmetic and comparison purposes.",
+        "Correct — pointer subtraction within the same array gives the element distance, which is 5 here.",
+        "Incorrect — 40 would be a byte count (5 * sizeof(double) if double is 8 bytes); pointer subtraction does not return raw bytes."
+      ],
+      "relatedConcepts": ["pointer subtraction", "ptrdiff_t", "one-past-the-end"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-014",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pointer to Array vs Array of Pointers",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "What does 'int (*p)[10];' declare?",
+      "code": "int (*p)[10];",
+      "options": [
+        "An array of 10 pointers to int",
+        "A pointer to an array of 10 ints",
+        "An array of 10 ints",
+        "A plain pointer to int"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The parentheses bind * to p first, making p a pointer; then '[10]' says it points to an array of 10 ints. So 'int (*p)[10]' is a pointer to array of 10 ints — distinct from 'int* p[10]', which is an array of 10 int pointers.",
+      "optionExplanations": [
+        "Incorrect — that would be 'int* p[10];' (no parentheses), where [] binds tighter than * without the parentheses.",
+        "Correct — the parentheses force p to be a single pointer, pointing to an array of 10 ints.",
+        "Incorrect — p is a pointer, not the array itself; 'int p[10];' would be the plain array.",
+        "Incorrect — p points to an entire array of 10 ints, not to a single int."
+      ],
+      "relatedConcepts": ["pointer to array", "array of pointers", "declaration parsing"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-015",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "const Pointer Forms",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Given 'int x=1, y=2; int* const p = &x;', which operation is legal?",
+      "code": "int x = 1, y = 2;\nint* const p = &x;\n// *p = 5;   // ?\n// p = &y;    // ?",
+      "options": ["*p = 5;", "p = &y;", "Both *p = 5; and p = &y;", "Neither"],
+      "correctAnswer": 0,
+      "explanation": "'int* const p' is a const pointer to (non-const) int: the const applies to p itself (immediately to its right), not the pointee. So p cannot be reseated (p = &y; is illegal), but the pointee can be modified (*p = 5; is legal).",
+      "optionExplanations": [
+        "Correct — the const binds to p, not the pointee, so writing through p (*p = 5) is allowed.",
+        "Incorrect — p is declared const, so reassigning it to point elsewhere is illegal.",
+        "Incorrect — only *p = 5 is legal; p = &y is not, since p itself is const.",
+        "Incorrect — *p = 5 is legal; the pointee is not const in this declaration."
+      ],
+      "relatedConcepts": ["const pointer", "pointer to non-const data"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-016",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pointer to Array",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "What does this code do, and what is row[1] afterward?",
+      "code": "int row[3] = {1, 2, 3};\nint (*parr)[3] = &row;\n(*parr)[1] = 20;\nprintf(\"%d\", row[1]);",
+      "options": [
+        "parr points to row[0] only, not the whole array, and row[1] stays 2",
+        "parr is a pointer to the entire array object row; (*parr)[1] dereferences the whole-array pointer and indexes it, modifying row[1] to 20",
+        "This code fails to compile because &row is not a valid expression",
+        "parr and &row have incompatible types, causing undefined behavior"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'&row' has type int (*)[3] — pointer to the entire 3-int array object, matching parr's declared type. '(*parr)' dereferences back to the array itself, and indexing with [1] accesses row[1] directly, setting it to 20.",
+      "optionExplanations": [
+        "Incorrect — '&row' takes the address of the WHOLE array object (type int (*)[3]), not just its first element; parr correctly refers to all of row.",
+        "Correct — parr points to the whole array; (*parr)[1] = 20 modifies row[1] to 20.",
+        "Incorrect — '&row' is valid, well-formed C/C++ syntax for taking the address of an array object.",
+        "Incorrect — parr's declared type int (*)[3] exactly matches &row's type; there is no mismatch."
+      ],
+      "relatedConcepts": ["pointer to array", "&array vs &array[0]"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-017",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Array of Pointers",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "In 'const char* names[] = {\"Ada\", \"Bob\", \"Cue\"};', what does each element of 'names' actually store?",
+      "code": "const char* names[] = {\"Ada\", \"Bob\", \"Cue\"};",
+      "options": [
+        "Each element is a fixed-width char buffer containing the full text",
+        "Each element is a pointer, often referencing read-only string literal storage, rather than an inline copy of the text",
+        "The array stores the lengths of each string, not pointers",
+        "names is itself a single pointer to one giant string"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'names' is an array of const char* pointers. Each element holds the address of a separately stored string (typically a literal in read-only/static storage), not an inline copy of the characters.",
+      "optionExplanations": [
+        "Incorrect — this describes a 2D char array (like char names[3][20]), not an array of pointers; here each element is just an address.",
+        "Correct — each element is a pointer, usually referencing literal storage, not inline text data.",
+        "Incorrect — the elements hold addresses (pointers), not integer length values.",
+        "Incorrect — 'names' is an array with multiple elements, each independently pointing to its own string; it is not a single pointer."
+      ],
+      "relatedConcepts": ["array of pointers", "string literal storage"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-018",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pointer to Pointer",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What is x after this code runs?",
+      "code": "int x = 10;\nint* px = &x;\nint** ppx = &px;\n**ppx = 20;\nprintf(\"%d\", x);",
+      "options": ["10", "20", "The address of px", "Undefined behavior"],
+      "correctAnswer": 1,
+      "explanation": "ppx holds the address of px (double indirection). '**ppx' dereferences ppx to get px, then dereferences px to reach x itself. Assigning 20 through this chain sets x to 20.",
+      "optionExplanations": [
+        "Incorrect — 10 was x's original value, before being overwritten via the double-indirection write.",
+        "Correct — **ppx follows both levels of indirection down to x, and assigns it 20.",
+        "Incorrect — **ppx fully dereferences down to the int x, not to an intermediate address value.",
+        "Incorrect — this is a well-defined, correctly initialized chain of pointers; there is no undefined behavior here."
+      ],
+      "relatedConcepts": ["double indirection", "pointer to pointer"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-019",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Dangling Pointers",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this function, and what classification applies to using its result?",
+      "code": "int* bad() {\n    int x = 5;\n    return &x;   // address of a local variable\n}\n\nint main(void) {\n    int* p = bad();\n    printf(\"%d\", *p);  // ?\n}",
+      "options": [
+        "Nothing is wrong; local variable addresses remain valid indefinitely",
+        "bad() returns the address of a local (automatic) variable; once the function returns, that stack storage is invalid, making p dangling, and *p is undefined behavior",
+        "The code fails to compile since you cannot return &x from a function",
+        "This is safe as long as main() calls bad() only once"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'x' is a local variable with automatic storage duration tied to bad()'s stack frame. After bad() returns, that frame is popped and the memory may be reused. The returned pointer p is dangling, and dereferencing it (*p) is undefined behavior — regardless of how many times bad() is called.",
+      "optionExplanations": [
+        "Incorrect — local automatic variables' addresses become invalid as soon as the enclosing function returns.",
+        "Correct — this is the canonical dangling pointer bug: returning the address of a destroyed local.",
+        "Incorrect — 'return &x;' compiles fine syntactically; the problem is a lifetime/semantic issue, not a compile error.",
+        "Incorrect — the number of calls to bad() doesn't matter; each call's local x becomes invalid the moment that call returns."
+      ],
+      "relatedConcepts": ["dangling pointer", "automatic storage duration"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-020",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pointer Hazard Taxonomy",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Distinguish a dangling pointer, a wild pointer, and a null pointer.",
+      "code": "int* dangling;   // freed/returned-local address\nint* wild;        // never initialized\nint* nullp = nullptr;",
+      "options": [
+        "They are three names for the exact same bug",
+        "A dangling pointer once validly pointed somewhere but that storage was since freed/returned/expired; a wild pointer was never initialized and holds garbage; a null pointer deliberately holds no valid address and must be checked before use",
+        "A wild pointer is always more dangerous to dereference than a dangling one",
+        "Only a null pointer can cause undefined behavior if dereferenced"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dangling: previously valid, now points to freed heap memory, a returned local, or an expired temporary. Wild: never initialized at all, holding indeterminate/garbage bits. Null: explicitly set to 'points to nothing' (nullptr/NULL); dereferencing it is UB, but checking 'if (p)' before use is a standard, well-defined safety pattern.",
+      "optionExplanations": [
+        "Incorrect — they describe meaningfully different situations: expired validity, never-initialized garbage, and deliberate 'no address' state.",
+        "Correct — this correctly separates the three categories by cause and intent.",
+        "Incorrect — both dangling and wild pointer dereferences are undefined behavior; there's no standard ranking of 'more dangerous' between them.",
+        "Incorrect — dereferencing ANY of the three (dangling, wild, or null) pointers is undefined behavior; null is not uniquely dangerous — it's actually the easiest to guard against via an explicit check."
+      ],
+      "relatedConcepts": ["dangling pointer", "wild pointer", "null pointer"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-021",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "sizeof in Function Parameters",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is the bug in this function regarding the declared array bound?",
+      "code": "void g(int a[100]) {\n    printf(\"%zu\\n\", sizeof(a));\n}",
+      "options": [
+        "The compiler enforces that only a 100-element array may be passed",
+        "The '100' is purely decorative; the parameter is adjusted to plain int*, so sizeof(a) reports the pointer size (e.g., 8 on 64-bit), not 400",
+        "This fails to compile because function parameters cannot specify an array bound",
+        "sizeof(a) correctly reports 400 bytes because the bound is baked into the type"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'void g(int a[100])' is adjusted by the compiler to 'void g(int* a)'. The 100 is ignored for type purposes — it does not affect how many elements may be passed, nor does it make sizeof(a) report the full array size. sizeof(a) is simply the pointer's size.",
+      "optionExplanations": [
+        "Incorrect — there is no such enforcement; any int* (any underlying array length) can be passed to this parameter.",
+        "Correct — the bound is ignored by the compiler (parameter decays to int*), and sizeof(a) is pointer size, not 400.",
+        "Incorrect — this syntax is valid and commonly used (if misleading); it compiles without error.",
+        "Incorrect — this is exactly the sizeof trap: a decayed parameter has no memory of the original bound, so sizeof(a) does NOT report 400."
+      ],
+      "relatedConcepts": ["sizeof trap", "array parameter decay"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-022",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Decay Exceptions",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Given 'int arr[10];', which of these expressions does NOT treat arr as int*?",
+      "code": "int arr[10];\n// which expression keeps arr's array type instead of decaying?",
+      "options": ["arr + 1", "*arr", "int* p = arr;", "sizeof(arr)"],
+      "correctAnswer": 3,
+      "explanation": "Array decay happens in most expression contexts, but there are a few exceptions: sizeof(arr), unary &arr, and string literal initialization. sizeof(arr) treats arr as the whole array object (yielding the total byte size), not a decayed pointer.",
+      "optionExplanations": [
+        "Incorrect — 'arr + 1' is pointer arithmetic, which requires arr to have already decayed to int*.",
+        "Incorrect — '*arr' dereferences the decayed pointer form of arr to get the first element.",
+        "Incorrect — assigning arr to an int* variable requires arr to decay to a pointer value.",
+        "Correct — sizeof(arr) is one of the special exceptions where arr is treated as the whole array, not a decayed pointer."
+      ],
+      "relatedConcepts": ["array decay exceptions", "sizeof on arrays"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-023",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Unusual Syntax",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Why does the expression 'i[arr]' compile and behave identically to 'arr[i]'?",
+      "code": "int arr[5] = {10,20,30,40,50};\nint i = 2;\nprintf(\"%d\", i[arr]);  // legal but unreadable",
+      "options": [
+        "It does not compile; this is a trick question",
+        "Because a[b] is defined as *(a + b), and addition is commutative, so i[arr] expands to *(i + arr) which equals *(arr + i) — the same as arr[i]",
+        "Because the compiler silently rewrites i[arr] to arr[i] as a special case",
+        "It only works if i and arr have the same type"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The subscript operator a[b] is defined purely as *(a + b). Pointer/integer addition is commutative in value (a + b == b + a), so i[arr] becomes *(i + arr), which is the same address as *(arr + i) — exactly arr[i]. It is legal but considered unreadable and should be avoided in real code.",
+      "optionExplanations": [
+        "Incorrect — this is valid, standard-defined C/C++ code; it does compile.",
+        "Correct — this is exactly why it works: a[b] == *(a+b), and pointer+integer addition commutes.",
+        "Incorrect — there's no special-case rewriting; it's simply a direct consequence of the subscript operator's definition.",
+        "Incorrect — i (an int) and arr (an array, decaying to a pointer) are necessarily different types; that's fine because one side of the addition must be the pointer and the other the integer offset, in either order."
+      ],
+      "relatedConcepts": ["subscript operator definition", "commutativity of pointer arithmetic"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-024",
+      "subject": "C++",
+      "topic": "Pointers",
+      "subtopic": "const Correctness",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this code involving casting away const?",
+      "code": "void risky(const int* p) {\n    int* mutable_p = const_cast<int*>(p);\n    *mutable_p = 99;   // writing through the cast pointer\n}\n\nint main() {\n    const int x = 5;\n    risky(&x);   // x is genuinely const\n}",
+      "options": [
+        "const_cast is illegal syntax and will not compile",
+        "Casting away const and then writing through the pointer is undefined behavior when the original object (x) was declared const — the compiler may have placed it in read-only memory or assumed its value never changes",
+        "This is always perfectly safe in C++ as long as const_cast is used",
+        "The bug is unrelated to const; it is simply an uninitialized pointer issue"
+      ],
+      "correctAnswer": 1,
+      "explanation": "const_cast removes the const qualifier from the pointer's type, but it cannot change the fundamental constness of the original object. If the referenced object (here, x) was truly declared const, writing through the cast pointer is undefined behavior — compilers may have placed it in read-only memory, inlined its value elsewhere, or otherwise assumed it never changes.",
+      "optionExplanations": [
+        "Incorrect — const_cast is valid, standard C++ syntax for removing const/volatile qualifiers from a pointer or reference type.",
+        "Correct — writing through a const_cast'd pointer to a genuinely const object is undefined behavior, precisely because the original object was declared const.",
+        "Incorrect — const_cast is only 'safe' to write through when the underlying object was NOT originally declared const (e.g., it was accessed via a const pointer to otherwise-mutable data); here, x truly is const.",
+        "Incorrect — mutable_p is properly initialized via the cast; the issue is specifically about violating the real const-ness of the original object x, not an uninitialized pointer."
+      ],
+      "relatedConcepts": ["const_cast", "casting away const", "undefined behavior"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-025",
+      "subject": "C++",
+      "topic": "Pointers",
+      "subtopic": "String Literal Pointers",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Compare 'char* bad = \"text\";' with 'const char* good = \"text\";' in modern C++.",
+      "code": "char* bad = \"text\";          // deprecated / often rejected\nconst char* good = \"text\";    // correct, required for const-correctness",
+      "options": [
+        "Both are equally valid and recommended in modern C++",
+        "'bad' assigns a const char[] literal's address to a non-const char*, which is deprecated (often an outright compile error in modern compilers); 'good' correctly reflects that string literals are read-only",
+        "Only 'good' compiles at all; 'bad' is never legal in any C++ version",
+        "There is no difference between char* and const char* in C or C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "C++ string literals have type const char[N]. Assigning that address to a plain char* (as in 'bad') is a type mismatch that was long deprecated and is now rejected by most modern compilers in standard modes. 'good' correctly uses const char*, matching the literal's true type.",
+      "optionExplanations": [
+        "Incorrect — 'bad' is deprecated/often rejected precisely because it misrepresents the literal's const-qualified type.",
+        "Correct — this captures the historical deprecation of the char* form and the correctness of using const char* for literals.",
+        "Incorrect — older compilers or legacy/compatibility modes have historically permitted the char* form (with a warning), even though it's deprecated and discouraged.",
+        "Incorrect — C++ (and modern C) explicitly distinguish const char* (read-only through this pointer) from char* (writable through this pointer); they are not interchangeable, especially for string literals."
+      ],
+      "relatedConcepts": ["string literal type", "const-correctness", "deprecated conversions"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-026",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Use-After-Free",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "How should this code's behavior be classified?",
+      "code": "int* p = (int*)malloc(sizeof(int));\n*p = 10;\nfree(p);\n*p = 20;   // ?",
+      "options": [
+        "Well-defined: free() only marks memory as reusable later, so writing through p immediately after is always safe",
+        "Use-after-free: p becomes dangling the moment free(p) runs; writing through it afterward is undefined behavior, even though it may appear to 'work' sometimes",
+        "This is a compile-time error since the compiler tracks which pointers have been freed",
+        "This is safe specifically because p still holds the same numeric address value"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Once free(p) is called, the memory is returned to the allocator and p becomes a dangling pointer. Writing through it (*p = 20;) is undefined behavior — use-after-free — regardless of whether the bytes happen to still look intact afterward. Good practice is to set p = NULL; immediately after freeing.",
+      "optionExplanations": [
+        "Incorrect — writing through a freed pointer is undefined behavior immediately, not just 'eventually'; the allocator may reuse or unmap that memory at any time.",
+        "Correct — this is the textbook use-after-free bug: the pointer is dangling right after free(), and any further dereference is UB.",
+        "Incorrect — compilers generally cannot track dynamic free() calls at compile time (especially across function boundaries); this is a runtime concern.",
+        "Incorrect — retaining the same numeric address value does not make the memory valid again; the storage may have been reclaimed or reused by the allocator."
+      ],
+      "relatedConcepts": ["use-after-free", "dangling pointer after free"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-pointers-027",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Double Free",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "What is the problem with this code?",
+      "code": "int* p = (int*)malloc(sizeof(int));\nfree(p);\n// ... later, by mistake ...\nfree(p);   // freed again",
+      "options": [
+        "There is no problem — free() is idempotent and safe to call multiple times on the same pointer",
+        "Double free: calling free() twice on the same address is undefined behavior and can corrupt the heap allocator's internal bookkeeping, potentially crashing the program or creating security vulnerabilities",
+        "The second free(p) call is simply ignored by the runtime with no consequence",
+        "This only matters if p was allocated with calloc instead of malloc"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Calling free() a second time on the same already-freed pointer is a double free — undefined behavior. It can corrupt the heap allocator's metadata, leading to crashes, memory corruption, or (in security contexts) exploitable vulnerabilities. Setting p = NULL after the first free (and checking before freeing) helps avoid this.",
+      "optionExplanations": [
+        "Incorrect — free() is explicitly NOT safe to call twice on the same non-null pointer; this is one of the most common serious memory bugs.",
+        "Correct — double free is classic undefined behavior that can corrupt allocator state and lead to crashes or security issues.",
+        "Incorrect — there is no guarantee the second call is silently ignored; its effect is undefined and allocator-dependent.",
+        "Incorrect — the double-free hazard applies regardless of whether the memory was obtained via malloc, calloc, or realloc; it's about calling free twice on the same address, not about the specific allocator function used."
+      ],
+      "relatedConcepts": ["double free", "heap corruption", "undefined behavior"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-pointers-028",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Invalid Pointer Arithmetic",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "What is wrong with this comparison?",
+      "code": "int a[5] = {1,2,3,4,5};\nint b[5] = {6,7,8,9,10};\nint* pa = &a[2];\nint* pb = &b[3];\nptrdiff_t diff = pb - pa;  // ?",
+      "options": [
+        "This is perfectly well-defined and always yields exactly 1",
+        "Pointer subtraction (and most pointer arithmetic comparisons) is only well-defined for pointers into the SAME array object; pa and pb point into two different arrays (a and b), so 'pb - pa' is undefined behavior despite compiling",
+        "The code fails to compile because a and b have the same size",
+        "This is safe because both arrays contain int elements of the same type"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The standard only defines pointer subtraction (and relational comparisons like <, >) for pointers into the same array object (or one-past-its-end). pa points into array a, and pb points into a completely unrelated array b. Even though the code compiles and a numeric result may be produced, that result is undefined behavior — it has no guaranteed meaning and must not be relied upon.",
+      "optionExplanations": [
+        "Incorrect — nothing guarantees a specific or even meaningful result when subtracting pointers from two unrelated array objects; this is undefined behavior, not well-defined arithmetic.",
+        "Correct — pointer subtraction/comparison across unrelated objects is undefined behavior, regardless of the arrays' sizes or element types being the same.",
+        "Incorrect — this code compiles without error; the problem is a runtime semantic one (undefined behavior), not a compile-time failure.",
+        "Incorrect — having the same element type does not make cross-object pointer arithmetic valid; the rule is about being part of the SAME array object, not matching types."
+      ],
+      "relatedConcepts": ["pointer arithmetic across unrelated objects", "undefined behavior"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-029",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "One-Past-the-End",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Which statement correctly describes the rules for a 'one-past-the-end' pointer?",
+      "code": "int arr[4] = {10,20,30,40};\nint* end = arr + 4;   // one past the last element\n// *end;   // ?\nif (end == arr + 4) { /* ... */ }  // comparison",
+      "options": [
+        "Forming 'arr + 4' is itself undefined behavior, even without dereferencing it",
+        "Forming the one-past-the-end pointer and comparing it (e.g., in a loop condition) is well-defined; dereferencing it (*end) is undefined behavior",
+        "Dereferencing 'end' is guaranteed to safely return 0",
+        "One-past-the-end pointers do not exist in C or C++; only valid element pointers may ever be formed"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A pointer to the element one past the last valid element of an array may be legally formed (e.g., 'arr + n' for loop bounds) and used in comparisons. However, dereferencing it is undefined behavior, since it does not point to a real, accessible element. This is exactly how idiomatic C/C++ loops like 'for (p = arr; p != arr + n; ++p)' work safely — they form but never dereference the end pointer.",
+      "optionExplanations": [
+        "Incorrect — forming the one-past-the-end pointer value itself is explicitly permitted by the standard; it is only dereferencing it that is problematic.",
+        "Correct — this is exactly the one-past-the-end rule: valid to form/compare, invalid to dereference.",
+        "Incorrect — there is no guaranteed value from dereferencing 'end'; doing so is undefined behavior, not a guaranteed zero.",
+        "Incorrect — one-past-the-end pointers are a standard, well-defined concept specifically to support idiomatic loop patterns."
+      ],
+      "relatedConcepts": ["one-past-the-end pointer", "loop idiom safety"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-030",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Two-Pointer Algorithm",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Trace this in-place reversal for arr = {1,2,3,4} (first points at arr[0], last points one past the end, at &arr[4]). What is arr after the function completes?",
+      "code": "void reverse(int* first, int* last) {\n    while (first < last) {\n        --last;\n        int t = *first;\n        *first = *last;\n        *last = t;\n        ++first;\n    }\n}\n// called as reverse(arr, arr + 4) for arr = {1,2,3,4}",
+      "options": [
+        "{1,2,3,4} — unchanged",
+        "{4,3,2,1}",
+        "{4,2,3,1} only after one swap, since the loop runs exactly once",
+        "Undefined behavior, since 'last' starts one past the end"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Step by step: last is first decremented to &arr[3] (value 4); swap arr[0] and arr[3] → {4,2,3,1}; first becomes &arr[1], last becomes &arr[3], loop condition first<last still true; decrement last to &arr[2] (value 3); swap arr[1] and arr[2] → {4,3,2,1}; first becomes &arr[2], last becomes &arr[2], loop condition first<last is now false, stop. Final array: {4,3,2,1}. Forming 'arr+4' as the initial 'last' is explicitly valid (one-past-the-end, never dereferenced before being decremented first).",
+      "optionExplanations": [
+        "Incorrect — the swaps do take effect; the array is not left unchanged.",
+        "Correct — tracing the two-pointer swap-and-converge algorithm fully reverses the 4-element array to {4,3,2,1}.",
+        "Incorrect — the loop runs twice (first=0,last=4 then first=1,last=3) before first<last becomes false, not just once.",
+        "Incorrect — 'last' pointing one past the end is explicitly valid to form; the algorithm decrements it ('--last;') before ever dereferencing it, so no out-of-bounds access occurs."
+      ],
+      "relatedConcepts": ["two-pointer reversal", "one-past-the-end usage", "in-place algorithm"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-031",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Pointer-Walk String Length",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "What does str_len(\"abc\") return, and why is pointer subtraction used instead of a counter variable?",
+      "code": "size_t str_len(const char* s) {\n    const char* p = s;\n    while (*p) ++p;\n    return (size_t)(p - s);\n}\n// str_len(\"abc\") = ?",
+      "options": [
+        "4, because the null terminator is counted",
+        "3; the loop advances p past each non-null character until it reaches '\\0', and (p - s) gives the element distance traveled — equivalent to a length counter but expressed via pointer arithmetic",
+        "0, because p and s start at the same address so p - s is always 0",
+        "This is undefined behavior because p and s point into literal storage"
+      ],
+      "correctAnswer": 1,
+      "explanation": "p walks forward while *p is non-zero (truthy), stopping exactly at the '\\0'. For \"abc\", p advances 3 times (past 'a', 'b', 'c') before stopping at the terminator. (p - s) is valid pointer subtraction within the same array/string object, yielding the element distance traveled: 3. This mirrors strlen's behavior exactly.",
+      "optionExplanations": [
+        "Incorrect — the loop stops exactly AT '\\0' (the condition *p becomes false there), so p never advances past it; the terminator itself is not counted.",
+        "Correct — p advances exactly 3 times before hitting '\\0', and p - s correctly computes that distance as 3.",
+        "Incorrect — p only equals s before the loop runs; by the time the loop exits, p has advanced, so p - s reflects the actual distance traveled, not 0.",
+        "Incorrect — reading a properly null-terminated string literal (even through a non-owning const char* alias) and computing pointer subtraction within that same string object is well-defined, not UB."
+      ],
+      "relatedConcepts": ["pointer-walk algorithms", "pointer subtraction within one string"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-032",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Declaration Disambiguation",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Distinguish 'int* p[5];' from 'int (*p)[5];' in terms of what each actually is and how you would use each correctly.",
+      "code": "int* p1[5];     // ?\nint (*p2)[5];   // ?\n\nint x = 1;\np1[0] = &x;     // valid for which declaration?\n\nint arr[5] = {1,2,3,4,5};\np2 = &arr;      // valid for which declaration?",
+      "options": [
+        "Both declarations are identical; the parentheses are purely stylistic",
+        "'int* p1[5]' is an array of 5 pointers to int (so p1[0] = &x; is valid); 'int (*p2)[5]' is a single pointer to an array of 5 ints (so p2 = &arr; is valid, and p2 cannot hold an individual int's address)",
+        "'int* p1[5]' is a pointer to an array of 5 ints, and 'int (*p2)[5]' is an array of 5 pointers — the reverse of common intuition",
+        "Neither declaration is legal C/C++ syntax"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Without parentheses, [] binds tighter than *, so 'int* p1[5]' parses as 'array of 5 (int*)' — five independent int pointers, each of which can point to a different int (hence p1[0] = &x; is valid). With parentheses forcing * to bind to p first, 'int (*p2)[5]' is a single pointer to one array object of 5 ints (hence p2 = &arr; is valid, matching &arr's type int (*)[5]). Mixing these up is a classic exam trap explicitly called out in the notes.",
+      "optionExplanations": [
+        "Incorrect — the parentheses fundamentally change what is being declared (array-of-pointers vs. pointer-to-array); they are not stylistic.",
+        "Correct — this matches the exact distinction given in the notes: array of pointers vs. pointer to an array.",
+        "Incorrect — this reverses the actual mapping; it is p1 (no parens) that is the array of pointers, and p2 (with parens) that is the single pointer to an array.",
+        "Incorrect — both declarations are valid, standard C/C++ syntax, just declaring very different things."
+      ],
+      "relatedConcepts": ["array of pointers vs pointer to array", "declaration parsing precedence"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-033",
+      "subject": "C",
+      "topic": "Pointers",
+      "subtopic": "Dynamic 2D Array via Pointer-to-Pointer",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "This code builds a dynamic 2D array using int**. What must happen, in what order, to free it correctly without leaking memory?",
+      "code": "int** m = (int**)malloc(rows * sizeof(int*));\nfor (int i = 0; i < rows; ++i)\n    m[i] = (int*)malloc(cols * sizeof(int));\n\n// ... use m[i][j] ...\n\n// cleanup goes here",
+      "options": [
+        "Just call free(m); a single call automatically frees all the row allocations too",
+        "First free each row (free(m[i]) for every i from 0 to rows-1), and only after all rows are freed, call free(m) to release the array of row pointers itself — freeing m first would leak every row's memory",
+        "Call free(m) first, then free each m[i] afterward",
+        "No cleanup is needed since the OS reclaims all memory automatically on every platform"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Each row (m[i]) is a separate heap allocation; freeing m does not know about or release them. You must free every row individually first, then free the row-pointer array (m) itself last. Reversing the order (freeing m first) would lose the only references to the row blocks, leaking all of them — this mirrors the 'children before parent' rule explicitly stated in the notes.",
+      "optionExplanations": [
+        "Incorrect — free() only releases the single block it's given; it has no knowledge of the separately-allocated row blocks m[i] points to, so they'd leak.",
+        "Correct — rows must be freed first (children), then the row-pointer array itself (parent); this matches the notes' explicit ordering guidance.",
+        "Incorrect — freeing m first destroys your only means of reaching each m[i], making it impossible to free the rows afterward — guaranteed leaks.",
+        "Incorrect — heap memory from malloc is NOT automatically reclaimed while the process is still running; relying on process exit to reclaim it is not a substitute for correct cleanup, especially in long-running programs."
+      ],
+      "relatedConcepts": ["dynamic 2D array cleanup order", "memory leak prevention"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-pointers-034",
+      "subject": "C++",
+      "topic": "Pointers",
+      "subtopic": "Full const Pointer Table",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Given 'const int* const cpc = &a;', which operations are legal?",
+      "code": "int a = 1, b = 2;\nconst int* const cpc = &a;\n// cpc = &b;     // (1)\n// *cpc = 3;      // (2)\nint v = *cpc;     // (3) reading through cpc",
+      "options": [
+        "Both (1) and (2) are legal; only (3) is illegal",
+        "Neither (1) nor (2) is legal — cpc is both a const pointer (cannot be reseated) and a pointer to const int (cannot write through it); only (3), reading through cpc, is legal",
+        "(1) is legal, (2) is illegal",
+        "All three (1), (2), and (3) are illegal"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'const int* const cpc' is a const pointer to a const int: const appears both to the left of * (pointee is const) and to the right of * (pointer itself is const). So cpc cannot be reseated to point elsewhere (1 is illegal), and you cannot write through it (2 is illegal). However, reading the pointee through cpc (3) is perfectly legal — const only restricts writes, not reads.",
+      "optionExplanations": [
+        "Incorrect — both reassigning cpc and writing through it are illegal with this fully-const declaration.",
+        "Correct — this is the 'const pointer to const' case: no reseating, no writing through it, but reading is fine.",
+        "Incorrect — reseating cpc (operation 1) is also illegal, since cpc itself is declared const.",
+        "Incorrect — reading through cpc (operation 3) is legal; const only blocks writes/reseating, not reads."
+      ],
+      "relatedConcepts": ["const pointer to const", "read vs write restrictions"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-035",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Returning Pointers Safely",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "Which of these functions returns a pointer that is SAFE for the caller to use after the function returns?",
+      "code": "int* opt_a(void) {\n    int local = 5;\n    return &local;              // ?\n}\n\nint* opt_b(void) {\n    int* p = (int*)malloc(sizeof(int));\n    *p = 5;\n    return p;                    // ?\n}\n\nint* opt_c(void) {\n    static int cached = 5;\n    return &cached;              // ?\n}",
+      "options": [
+        "Only opt_a is safe, since local variables are always preserved",
+        "opt_b (returns heap memory the caller now owns and must free) and opt_c (returns the address of static storage, which lives for the program's duration) are both safe; opt_a is unsafe because it returns the address of a destroyed automatic local",
+        "Only opt_c is safe; opt_b always leaks memory and is therefore also unsafe",
+        "None of the three are safe to use in any circumstance"
+      ],
+      "correctAnswer": 1,
+      "explanation": "opt_a returns the address of 'local', an automatic variable destroyed when the function returns — a classic dangling pointer (unsafe). opt_b returns heap memory from malloc; this is safe to use as long as the caller eventually calls free() on it (ownership transfers to the caller). opt_c returns the address of a 'static' local, which has the same lifetime as the whole program, so the address remains valid indefinitely (though all calls share the same single cached object).",
+      "optionExplanations": [
+        "Incorrect — automatic local variables are specifically NOT preserved after their enclosing function returns; opt_a is the unsafe one.",
+        "Correct — heap memory (opt_b, with caller-managed ownership) and static storage (opt_c, program-lifetime) are both valid return patterns described in the notes, unlike returning an automatic local's address.",
+        "Incorrect — opt_b does not inherently leak; it is safe PROVIDED the caller calls free() on the returned pointer, which is a normal and expected usage pattern, not a guaranteed leak.",
+        "Incorrect — opt_b and opt_c are both legitimate, safe-to-use patterns as described in the notes (heap memory and static storage respectively); it is specifically opt_a that is unsafe."
+      ],
+      "relatedConcepts": ["returning heap memory", "returning static storage", "dangling local address"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-036",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "sizeof(pointer) vs sizeof(array) Confusion",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Why do these two functions report different values for 'count', even though they look like they should compute 'the same thing'?",
+      "code": "void count_in_caller() {\n    int arr[100];\n    size_t count = sizeof(arr) / sizeof(arr[0]);\n    printf(\"%zu\\n\", count);   // prints 100\n}\n\nvoid count_in_callee(int arr[100]) {\n    size_t count = sizeof(arr) / sizeof(arr[0]);\n    printf(\"%zu\\n\", count);   // prints something very different\n}",
+      "options": [
+        "They will always print the same value, because the parameter syntax 'int arr[100]' preserves the array's size information",
+        "In count_in_caller, 'arr' is a real array, so sizeof(arr) is the full 400 bytes, giving count = 100; in count_in_callee, 'arr' is actually an int* parameter (the [100] is ignored), so sizeof(arr) is the pointer's size, giving a much smaller, unrelated count",
+        "Both functions will fail to compile because arr is not properly sized",
+        "The difference only appears if the array is dynamically allocated"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This combines two notes rules: (1) sizeof on a genuine array object gives the total size, so in count_in_caller, sizeof(arr) = 400 bytes (100 ints * 4 bytes), and count = 400/4 = 100. (2) A function parameter written as 'int arr[100]' is adjusted to 'int* arr' — the bound is discarded — so in count_in_callee, sizeof(arr) is just the pointer size (e.g., 8 bytes on 64-bit), giving count = 8/4 = 2, completely unrelated to the real 100-element array passed in. This is the classic sizeof trap in function parameters.",
+      "optionExplanations": [
+        "Incorrect — this is precisely the misconception the notes warn against; parameter bracket notation does NOT preserve the original array size inside the function.",
+        "Correct — this combines the array-vs-parameter sizeof distinction correctly: 100 in the caller's own scope, but a tiny pointer-size-derived number inside the callee.",
+        "Incorrect — both are valid, compiling C/C++ functions; the issue is a semantic (sizeof) trap, not a compile error.",
+        "Incorrect — this sizeof trap applies to ANY array passed as a function parameter, whether declared on the stack or allocated dynamically; it's about parameter decay, not allocation method."
+      ],
+      "relatedConcepts": ["sizeof trap", "array parameter decay", "cross-function sizeof comparison"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-pointers-037",
+      "subject": "Both",
+      "topic": "Pointers",
+      "subtopic": "Comprehensive UB Classification",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "This snippet has multiple serious bugs. Identify all of the undefined-behavior issues present.",
+      "code": "int* make_and_break(void) {\n    int* p;                      // (A)\n    int local = 7;\n    p = &local;\n    int* q = (int*)malloc(sizeof(int));\n    free(q);\n    free(q);                      // (B)\n    return p;                      // (C)\n}\n\nint main(void) {\n    int* r = make_and_break();\n    printf(\"%d\\n\", *r);          // (D)\n}",
+      "options": [
+        "Only (D) is a problem; (A), (B), and (C) are all perfectly fine",
+        "(A) is initially a wild pointer before assignment (though it is assigned before use, so (A) alone causes no UB here); (B) is a double free (UB); (C) returns the address of a local variable about to be destroyed; (D) dereferences the resulting dangling pointer — both (B) and (C)/(D) are real undefined behavior",
+        "Only (B) is a bug; returning the address of a local variable is always safe in C",
+        "The code has no bugs because 'local' is used before the function returns"
+      ],
+      "correctAnswer": 1,
+      "explanation": "(A): p starts wild/uninitialized but is assigned '&local' before ever being used, so this particular declaration alone is not the active bug. (B): calling free(q) twice is a double free — undefined behavior that can corrupt the heap. (C): returning 'p', which holds the address of 'local' (an automatic variable about to be destroyed when the function returns), creates a dangling pointer. (D): dereferencing 'r' (which equals the dangling 'p') back in main is undefined behavior — using a pointer to destroyed stack storage. This snippet combines a double-free with a dangling-local-return bug.",
+      "optionExplanations": [
+        "Incorrect — (B) double free and (C)/(D) dangling-local-return-and-use are both real, serious undefined behavior, not just (D) alone.",
+        "Correct — this correctly identifies the double free (B) and the dangling pointer chain (C leading to the UB dereference at D), while noting (A) alone isn't the active problem since p is assigned before use.",
+        "Incorrect — returning the address of a local variable is never 'always safe'; it creates a dangling pointer the instant the function returns, and using it afterward (as in D) is undefined behavior.",
+        "Incorrect — 'local' being used (assigned to p) before the function returns does not make it safe to use its address AFTER the function returns; the local's storage duration ends at that point regardless."
+      ],
+      "relatedConcepts": ["double free", "dangling pointer", "combined undefined behavior"],
+      "sourceTopic": "Pointers",
+      "sourceFile": "3.4-Pointers.html",
+      "languageStandard": "C++17"
+    }
+  ]
+}

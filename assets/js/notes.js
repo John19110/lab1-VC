@@ -73,6 +73,7 @@
         <span class="progress-label" id="progressLabel">0%</span>
       </div>
       <button type="button" class="notes-btn" id="themeToggle">Dark</button>
+      <a class="notes-btn" href="question-bank.html">Question Bank</a>
       <a class="notes-btn" href="index.html">Index</a>
     `;
 

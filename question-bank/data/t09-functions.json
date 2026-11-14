@@ -1,0 +1,794 @@
+{
+  "topicId": "t09",
+  "topic": "Functions & Parameter Passing",
+  "subject": "Both",
+  "sourceFile": "3.1-Functions.html",
+  "questions": [
+    {
+      "id": "cpp-functions-001",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Declaration vs Definition vs Call",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which best describes a function DECLARATION (prototype)?",
+      "code": null,
+      "options": [
+        "The full implementation, including the function body",
+        "The name, return type, and parameter types, with no body — the body may live elsewhere",
+        "The expression at the call site that invokes the function",
+        "A copy of the function's local variables kept for debugging"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' table states a declaration tells the compiler: 'Name, return type, and parameter types exist; body may live elsewhere', e.g. `double area_circle(double radius);`.",
+      "optionExplanations": [
+        "Incorrect — this describes a definition, not a declaration.",
+        "Correct — this matches the notes' table entry for 'Declaration'.",
+        "Incorrect — this describes a call, not a declaration.",
+        "Incorrect — this is not a real concept described in the notes."
+      ],
+      "relatedConcepts": ["function declaration", "prototype"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-002",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Parameters vs Arguments",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "In `int add(int a, int b) { return a + b; }`, what are `a` and `b` called?",
+      "code": null,
+      "options": ["Arguments", "Parameters", "Operands", "Literals"],
+      "correctAnswer": 1,
+      "explanation": "The notes define: 'Parameter — identifier in the function definition/declaration.' `a` and `b` appear in the function's own signature, so they are parameters.",
+      "optionExplanations": [
+        "Incorrect — arguments are the expressions supplied at the call site, not the names in the function's own signature.",
+        "Correct — identifiers named in the function's signature/definition are parameters.",
+        "Incorrect — 'operand' is a general term for values used by operators, not the specific vocabulary term used here.",
+        "Incorrect — a and b are identifiers (names), not literal constant values."
+      ],
+      "relatedConcepts": ["parameters", "function signature", "vocabulary"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-003",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Parameters vs Arguments",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "In the call `add(3, 5);`, what are `3` and `5` called?",
+      "code": null,
+      "options": ["Parameters", "Arguments", "Declarations", "Prototypes"],
+      "correctAnswer": 1,
+      "explanation": "The notes define: 'Argument — expression passed at the call site.' `3` and `5` are the literal expressions supplied when `add` is called.",
+      "optionExplanations": [
+        "Incorrect — parameters are the identifiers named in the function's own signature, not the values passed at the call site.",
+        "Correct — values/expressions supplied at a call site are arguments, per the notes' vocabulary definition.",
+        "Incorrect — a declaration is a compiler-facing statement about a function's signature, not a value passed to a call.",
+        "Incorrect — a prototype is another term for a function declaration, not a passed value."
+      ],
+      "relatedConcepts": ["arguments", "function call", "vocabulary"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-004",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Linkage Rule",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: A function that is called must have exactly one definition across the linked program, but it may have multiple (consistent) declarations.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'Every function that is called must have exactly one definition in the linked program (across all translation units). Declarations can appear many times; definitions must not duplicate.'",
+      "optionExplanations": [
+        "Correct — this is precisely the 'Link-time rule' stated in the notes.",
+        "Incorrect — the notes explicitly state this rule as true."
+      ],
+      "relatedConcepts": ["linkage", "one-definition rule", "declarations vs definitions"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-005",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pass by Value",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "In pass-by-value, what does the callee's parameter contain?",
+      "code": null,
+      "options": [
+        "A copy of the argument's value",
+        "The memory address of the argument",
+        "An alias (another name) for the caller's variable",
+        "Nothing, until the caller explicitly assigns it"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' table states pass-by-value means the callee receives 'A copy' of the value, and 'Can modify caller's variable? No (only the copy changes)'.",
+      "optionExplanations": [
+        "Correct — this matches the notes' table entry for pass by value: the callee receives a copy.",
+        "Incorrect — receiving an address describes pass-by-address (pointers), not pass-by-value.",
+        "Incorrect — receiving an alias describes pass-by-reference (C++), not pass-by-value.",
+        "Incorrect — the parameter is initialized from the argument's value at the moment of the call."
+      ],
+      "relatedConcepts": ["pass by value", "parameter passing styles"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-006",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pass by Value",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What does this program print?",
+      "code": "#include <stdio.h>\nvoid bump(int n) {\n    n = n + 1;\n}\nint main(void) {\n    int x = 10;\n    bump(x);\n    printf(\"x = %d\\n\", x);\n    return 0;\n}",
+      "options": ["x = 10", "x = 11", "x = 0", "Compile error"],
+      "correctAnswer": 0,
+      "explanation": "The notes' pass-by-value example shows exactly this pattern: 'inside bump: n = 11 / after bump: x = 10' — because `n` is a separate copy, modifying it inside `bump` never affects the caller's `x`.",
+      "optionExplanations": [
+        "Correct — bump's parameter n is a local copy; x in main is untouched, matching the notes' output.",
+        "Incorrect — this would only happen if bump modified x directly, e.g. via a pointer or reference, which it does not here.",
+        "Incorrect — x was explicitly initialized to 10 and is never reset to 0.",
+        "Incorrect — this is valid, well-formed C code that compiles and runs."
+      ],
+      "relatedConcepts": ["pass by value", "local copy"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-007",
+      "subject": "C",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pass by Address",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "To let a C function modify a caller's `int` variable through a parameter, what must the parameter's type be?",
+      "code": null,
+      "options": ["int", "int*", "int&", "const int"],
+      "correctAnswer": 1,
+      "explanation": "The notes show `void bump_ptr(int *p) { if (p) *p = *p + 1; }` called as `bump_ptr(&x);` — the parameter must be a pointer type (`int*`) so dereferencing it can write through to the caller's object. `int&` is not valid standard C.",
+      "optionExplanations": [
+        "Incorrect — a plain int parameter only receives a copy (pass by value); it cannot modify the caller's variable.",
+        "Correct — a pointer parameter holds the address of the caller's variable, enabling modification via dereference.",
+        "Incorrect — `int&` is a C++ reference syntax; standard C has no reference types at all.",
+        "Incorrect — `const int` (even as a pointer target) would prevent modification, and as a plain value type it's still pass-by-value."
+      ],
+      "relatedConcepts": ["pass by address", "pointer parameters"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-008",
+      "subject": "C",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pass by Reference (C++ only)",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: Standard (ISO) C supports reference parameters, such as `int &x`, just like C++.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "The notes state plainly: 'C has no reference type. Code like void f(int &x) is C++' — and the quiz in the notes confirms this with the explanation 'Standard C does not have reference parameters. Use pointers for by-address passing.'",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly state C has no reference type at all.",
+        "Correct — ISO C has no reference parameters; `int &x` syntax is C++-only, per the notes."
+      ],
+      "relatedConcepts": ["C vs C++", "reference parameters"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-009",
+      "subject": "C++",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pass by Reference",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "In C++, given `void bump_ref(int &r);`, how is the call site written when passing a variable `x`?",
+      "code": null,
+      "options": ["bump_ref(&x);", "bump_ref(*x);", "bump_ref(x);  // no special syntax needed", "bump_ref(ref x);"],
+      "correctAnswer": 2,
+      "explanation": "The notes' example shows `bump_ref(x);  // no & needed at call site` — unlike pointers, C++ references require no special syntax at the call site; the binding to the caller's object happens automatically.",
+      "optionExplanations": [
+        "Incorrect — `&x` (address-of) is the pointer-passing call style, not the reference-passing style.",
+        "Incorrect — `*x` would attempt to dereference x, which doesn't apply to a plain int at a call site.",
+        "Correct — the notes explicitly comment 'no & needed at call site' for reference parameters.",
+        "Incorrect — `ref` is not a C++ keyword or syntax used for passing by reference."
+      ],
+      "relatedConcepts": ["pass by reference", "C++ references"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-functions-010",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Return Values",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "At most how many values can a C function return directly via a single `return` statement?",
+      "code": null,
+      "options": ["0", "1", "2", "Unlimited"],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'A C function returns at most one value directly via return.' To convey multiple results, the notes describe out-parameters, aggregate (struct) returns, or return codes plus output pointers.",
+      "optionExplanations": [
+        "Incorrect — a function can return exactly one value via return (or none, if declared void); 0 undersells this.",
+        "Correct — the notes explicitly state 'at most one value directly via return'.",
+        "Incorrect — returning two values directly via a single return statement is not supported in C.",
+        "Incorrect — a single return statement cannot return an unlimited number of discrete values directly."
+      ],
+      "relatedConcepts": ["return values", "function return"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-011",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "const Correctness",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What does declaring a parameter as `const char *s` promise about the function's behavior?",
+      "code": null,
+      "options": [
+        "The function will not modify the pointer `s` itself",
+        "The function will not modify the data pointed to by `s`",
+        "`s` must always be null",
+        "`s` is always a fixed-size array"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes use `const char *s` in `str_len` and `print_twice` to 'promise not to modify through pointer' — the const applies to the pointed-to data, meaning the function cannot write through `s` to change the caller's string.",
+      "optionExplanations": [
+        "Incorrect — `const char *s` allows reassigning `s` itself to point elsewhere; it's the pointed-to char data that's protected. (That would instead be `char * const s`.)",
+        "Correct — this is exactly the const-correctness promise the notes describe for `const char *` parameters.",
+        "Incorrect — const has nothing to do with requiring a null value.",
+        "Incorrect — const does not fix the size of any array; it only restricts modification through the pointer."
+      ],
+      "relatedConcepts": ["const correctness", "pointer parameters"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-012",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Function Overloading (C vs C++)",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Does standard C support function overloading (same function name, different parameter types)?",
+      "code": null,
+      "options": [
+        "Yes, in both C and C++",
+        "No in C; Yes in C++",
+        "No in either language",
+        "Yes in C; No in C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' 'C vs C++ quick reference' table lists 'Function overloading: No' for C11 and 'Yes' for C++17.",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly mark overloading as unsupported in C.",
+        "Correct — this matches the notes' quick-reference table exactly.",
+        "Incorrect — the notes explicitly mark overloading as supported in C++.",
+        "Incorrect — this reverses the notes' table entries."
+      ],
+      "relatedConcepts": ["function overloading", "C vs C++"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11 / C++17"
+    },
+    {
+      "id": "cpp-functions-013",
+      "subject": "C",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pass by Address",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What does this program print?",
+      "code": "#include <stdio.h>\nvoid bump_ptr(int *p) {\n    if (p) *p = *p + 1;\n}\nint main(void) {\n    int x = 10;\n    bump_ptr(&x);\n    printf(\"x = %d\\n\", x);\n    return 0;\n}",
+      "options": ["x = 10", "x = 11", "x = 0", "Segmentation fault"],
+      "correctAnswer": 1,
+      "explanation": "The notes' pass-by-address example produces exactly this: '/* Output: x = 11 */' — the pointer `p` holds the address of `x`, so `*p = *p + 1` writes through to modify the caller's variable directly.",
+      "optionExplanations": [
+        "Incorrect — unlike pass-by-value, pass-by-address DOES let the callee modify the caller's variable.",
+        "Correct — dereferencing the pointer writes directly to x's storage, incrementing it to 11, exactly as the notes show.",
+        "Incorrect — x was initialized to 10, not reset to 0 anywhere in this code.",
+        "Incorrect — `&x` is a valid address and `p` is checked for null before use; there's no crash here."
+      ],
+      "relatedConcepts": ["pass by address", "pointer dereference"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-014",
+      "subject": "C",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pass by Address",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What does this program print?",
+      "code": "#include <stdio.h>\nvoid swap_int(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\nint main(void) {\n    int i = 1, j = 2;\n    swap_int(&i, &j);\n    printf(\"i=%d j=%d\\n\", i, j);\n    return 0;\n}",
+      "options": ["i=1 j=2", "i=2 j=1", "i=0 j=0", "Compile error"],
+      "correctAnswer": 1,
+      "explanation": "The notes' swap example states '/* Output: i=2 j=1 */'. Passing the addresses of `i` and `j` lets `swap_int` dereference and exchange their actual stored values.",
+      "optionExplanations": [
+        "Incorrect — this would be the result only if swap_int failed to actually swap the values.",
+        "Correct — the pointers let swap_int exchange i and j's real values, matching the notes' documented output.",
+        "Incorrect — neither i nor j is ever set to 0 in this code.",
+        "Incorrect — this is the notes' canonical 'swap classic pattern' example, which compiles and runs correctly."
+      ],
+      "relatedConcepts": ["pass by address", "swap pattern"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-015",
+      "subject": "C",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Forgetting Address-of Operator",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this call to `swap_int`?",
+      "code": "void swap_int(int *a, int *b) {\n    int t = *a; *a = *b; *b = t;\n}\nint main(void) {\n    int i = 1, j = 2;\n    swap_int(i, j);   /* call site */\n    return 0;\n}",
+      "options": [
+        "Nothing is wrong; it swaps i and j as expected",
+        "`swap_int` expects `int*` parameters, but `i` and `j` (plain ints) are passed instead of their addresses — this is a type mismatch; the call should be `swap_int(&i, &j);`",
+        "`swap_int` is missing a return statement",
+        "The function definition itself is invalid"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state 'Forgetting & when a function expects int *' as a common mistake. `swap_int(int*, int*)` requires addresses; passing `i` and `j` directly mismatches the pointer parameter types and will not compile (or, in permissive/legacy settings, is undefined behavior) — the correct call is `swap_int(&i, &j);`.",
+      "optionExplanations": [
+        "Incorrect — passing int values where int* is expected is a type mismatch, not a valid working call.",
+        "Correct — this is exactly the 'forgetting &' mistake described in the notes; the fix is `swap_int(&i, &j);`.",
+        "Incorrect — swap_int is declared void and correctly has no return statement; that is not the issue.",
+        "Incorrect — the function definition itself (taking int* a, int* b) is correct; the bug is at the call site."
+      ],
+      "relatedConcepts": ["address-of operator", "pointer parameter mismatch"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-016",
+      "subject": "C++",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pointer vs Reference Parameters",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Which statement about `T*` pointer parameters vs `T&` reference parameters (C++) is correct, per the notes' side-by-side comparison table?",
+      "code": null,
+      "options": [
+        "A pointer parameter can be null; a reference parameter must always bind to a valid object and cannot be null",
+        "Both pointer and reference parameters can be null",
+        "Neither pointer nor reference parameters can ever be reseated",
+        "Reference parameters are usable in standard C, just like pointers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' comparison table lists: 'Null allowed? Pointer param T*: Yes (NULL/nullptr); Reference param T& (C++): No—must bind to valid object'.",
+      "optionExplanations": [
+        "Correct — this matches the notes' table entry exactly: pointers may be null, references may not.",
+        "Incorrect — the notes explicitly state references must bind to a valid object and cannot be null.",
+        "Incorrect — the table shows pointers CAN be reseated (`p = &other`); only references cannot be reseated.",
+        "Incorrect — the notes state references are 'C++ only', not usable in standard C."
+      ],
+      "relatedConcepts": ["pointer parameters", "reference parameters", "nullability"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-functions-017",
+      "subject": "C++",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Pointer vs Reference Parameters",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Can a C++ reference parameter be 'reseated' to refer to a different object after it is first bound, the way a pointer can be reassigned?",
+      "code": null,
+      "options": [
+        "Yes, references can be reseated freely at any time",
+        "No — once bound, a reference cannot be made to refer to a different object, unlike a pointer which can be reassigned (e.g., `p = &other;`)",
+        "Only in C++20 and later",
+        "Only if the reference is declared `const`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' comparison table states: 'Reseat to different object? Pointer param T*: Yes (p = &other); Reference param T& (C++): No'.",
+      "optionExplanations": [
+        "Incorrect — this is precisely the opposite of what the notes' table states about references.",
+        "Correct — this matches the notes' table: references cannot be reseated, while pointers can.",
+        "Incorrect — this has been true of C++ references since their introduction, not something added in C++20.",
+        "Incorrect — const has no bearing on this; no reference of any const-qualification can be reseated."
+      ],
+      "relatedConcepts": ["reference reseating", "pointer reassignment"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-functions-018",
+      "subject": "C",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Out-Parameters",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "Why does this function check `!out_q || !out_r` before dereferencing them?",
+      "code": "bool divmod(long a, long b, long *out_q, long *out_r) {\n    if (!out_q || !out_r || b == 0)\n        return false;\n    *out_q = a / b;\n    *out_r = a % b;\n    return true;\n}",
+      "options": [
+        "To improve the function's runtime performance",
+        "To avoid dereferencing a null pointer, which would be undefined behavior (e.g., a crash)",
+        "It is required boilerplate syntax with no functional purpose",
+        "To satisfy the compiler's type checker, which otherwise rejects pointer parameters"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes present this exact `divmod` function using out-parameters, and the common-mistakes list warns: 'Not checking null before dereferencing pointer out-parameters from untrusted callers.' The null checks here guard against that exact bug before writing through `out_q`/`out_r`.",
+      "optionExplanations": [
+        "Incorrect — the check is about safety/correctness, not performance; it has negligible performance cost.",
+        "Correct — dereferencing a null out-parameter pointer is undefined behavior, and the notes explicitly warn against this exact mistake.",
+        "Incorrect — this check has real functional purpose (safety); it is not meaningless boilerplate.",
+        "Incorrect — the type checker doesn't require runtime null checks; this is a defensive-programming practice, not a compiler requirement."
+      ],
+      "relatedConcepts": ["out-parameters", "null pointer checks", "undefined behavior"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-019",
+      "subject": "C++",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Struct Return",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Besides out-parameters, what is one C++ way to return multiple logical values from a function, shown in the notes?",
+      "code": null,
+      "options": [
+        "Return a struct by value containing multiple fields",
+        "Execute multiple `return` statements together in sequence",
+        "Declare the function `void` and rely only on global variables",
+        "It is impossible to return more than one value in C++"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes show `struct MinMax { int min; int max; }; MinMax range(int a, int b, int c) { ... return r; }` as 'Aggregate return — struct by value' to deliver multiple fields back to the caller in one return.",
+      "optionExplanations": [
+        "Correct — the notes demonstrate exactly this pattern with the `MinMax` struct example.",
+        "Incorrect — a function executes only ONE return statement per call (the first one reached ends the function); you cannot run several in sequence.",
+        "Incorrect — relying solely on globals is not the technique demonstrated in the notes for this purpose, and it harms encapsulation/reentrancy.",
+        "Incorrect — the notes explicitly list multiple valid techniques, including out-parameters and struct returns."
+      ],
+      "relatedConcepts": ["struct return", "aggregate return", "multiple return values"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-functions-020",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Dangling Pointer to Local",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this function?",
+      "code": "int* bad(void) {\n    int x = 1;\n    return &x;\n}",
+      "options": [
+        "Nothing; it correctly returns a pointer that the caller can safely use",
+        "It returns the address of a local variable `x`; once `bad` returns, that stack storage is destroyed, so the returned pointer is dangling — using it is undefined behavior",
+        "It fails to compile because local variables cannot have their address taken",
+        "It will always print `1` when dereferenced by the caller"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly flag this exact pattern: 'Never return pointer to local... int* bad(void) { int x=1; return &x; } — undefined behavior. The stack slot dies when bad returns.'",
+      "optionExplanations": [
+        "Incorrect — this is precisely the 'never return pointer to local' bug the notes warn against; it is not safe to use.",
+        "Correct — this matches the notes' explicit warning about returning a pointer to a destroyed local variable.",
+        "Incorrect — taking the address of a local variable with `&x` is perfectly legal syntax; the problem is what happens to that address after the function returns.",
+        "Incorrect — because the behavior is undefined, there is no guarantee the dereferenced value will be 1; it could be anything."
+      ],
+      "relatedConcepts": ["dangling pointer", "undefined behavior", "local variable lifetime"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-021",
+      "subject": "C++",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "const Reference Parameter",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Why would a C++ function prefer `void print_twice(const std::string &msg)` over `void print_twice(std::string msg)` for a potentially large string?",
+      "code": null,
+      "options": [
+        "It avoids copying the string (no copy overhead) while `const` still prevents the function from modifying it",
+        "const references are always faster to access than non-const references",
+        "It is a mandatory compiler requirement for all string parameters",
+        "There is no meaningful difference; both behave identically at runtime"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Passing by `const T&` binds a reference to the caller's existing object (no copy is made), while still enforcing read-only access via `const` — ideal for large objects like `std::string` that would be expensive to copy by value, as the notes' const-correctness section emphasizes with its `const char*` and reference examples.",
+      "optionExplanations": [
+        "Correct — avoiding the copy while enforcing read-only access is exactly the benefit of a const reference parameter for large objects.",
+        "Incorrect — the notes make no claim that const references are inherently faster to ACCESS than non-const ones; the win here is avoiding a COPY.",
+        "Incorrect — passing by value is legal C++ for strings; it's simply less efficient for large objects, not disallowed.",
+        "Incorrect — passing by value incurs a full copy of the string's contents; passing by const reference does not."
+      ],
+      "relatedConcepts": ["const reference parameter", "avoiding copies"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-functions-022",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Prototype Requirement",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Why should `int foo(int x);` appear before `main` if `foo`'s full definition appears after `main` in the same file?",
+      "code": null,
+      "options": [
+        "So the compiler knows foo's signature before it is called, enabling type checking at the call site",
+        "It makes the compiled program run faster",
+        "main must always be the textually last function in a C/C++ file",
+        "Prototypes are a C++-only requirement; C never needs them"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'code that calls a function must have seen a declaration first (or the definition above the call). Without a prototype, old C assumed int parameters — avoid that.' This is exactly what the quiz in the notes confirms: 'So the compiler knows foo's type before the call.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' explanation and its embedded quiz answer exactly.",
+        "Incorrect — a prototype has no effect on runtime execution speed; it only affects compile-time checking.",
+        "Incorrect — C/C++ impose no such rule about main's position in the file.",
+        "Incorrect — the notes show this exact scenario using C (not C++), so prototypes matter in C too, not only C++."
+      ],
+      "relatedConcepts": ["function prototype", "forward declaration"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-023",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "C vs C++ Default Arguments",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Which correctly differentiates C and C++ regarding default function arguments (e.g., `void f(int x = 5);`)?",
+      "code": null,
+      "options": [
+        "Both C and C++ support default arguments identically",
+        "Standard C functions do not support default arguments; C++ allows them in declarations",
+        "Only C supports default arguments; C++ does not",
+        "Default arguments were deprecated and removed in C++17"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' quick-reference table lists 'Default arguments: C11 — Not in standard C functions*; C++17 — Allowed in declarations', with a footnote: '*C has no default parameters; emulate with multiple named functions or macros.'",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly distinguish the two languages here; they are not identical.",
+        "Correct — this matches the notes' quick-reference table and footnote exactly.",
+        "Incorrect — this reverses the actual support: C lacks default arguments, C++ supports them.",
+        "Incorrect — the notes list default arguments as 'Allowed in declarations' for C++17, not deprecated."
+      ],
+      "relatedConcepts": ["default arguments", "C vs C++"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11 / C++17"
+    },
+    {
+      "id": "cpp-functions-024",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "nullptr vs NULL",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Per the notes' C vs C++ quick reference, what is the idiomatic null-pointer literal in each language?",
+      "code": null,
+      "options": [
+        "C uses `nullptr`; C++ uses `NULL`",
+        "C uses `NULL` (or `((void*)0)`); C++17 uses `nullptr`",
+        "Both languages always use `NULL` exclusively",
+        "Both languages always use `nullptr` exclusively"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' quick-reference table lists: 'nullptr: C11 — Use NULL (or ((void*)0)); C++17 — nullptr'.",
+      "optionExplanations": [
+        "Incorrect — this reverses the notes' table entries.",
+        "Correct — this matches the notes' quick-reference table exactly.",
+        "Incorrect — the notes show C++17 preferring `nullptr`, not NULL exclusively.",
+        "Incorrect — `nullptr` is a C++11+ keyword; standard C has no `nullptr` keyword, per the notes."
+      ],
+      "relatedConcepts": ["nullptr", "NULL", "C vs C++"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11 / C++17"
+    },
+    {
+      "id": "cpp-functions-025",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Dangling Out-Parameter",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "A function stores the address of one of its OWN local variables into a caller-supplied out-parameter (`int **outPtr`) so the caller can use it after the function returns. What is the problem?",
+      "code": null,
+      "options": [
+        "No problem, as long as the caller checks the pointer for null before using it",
+        "The local variable's storage is destroyed once the function returns, so the caller's pointer becomes dangling — dereferencing it afterward is undefined behavior",
+        "This is only a problem in C, not in C++",
+        "This is only a problem if the local variable happens to be declared `static`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This generalizes the notes' explicit warning: 'Never return pointer to local... the stack slot dies when bad returns. Out-parameters must point to caller-owned storage (or heap you document).' Storing a local's address into an out-parameter has exactly the same dangling-pointer danger as returning it directly.",
+      "optionExplanations": [
+        "Incorrect — a null check cannot detect a dangling (non-null but invalid) pointer; the pointer looks valid but points to destroyed storage.",
+        "Correct — this is the same class of bug the notes warn about for returning pointers to locals, just delivered via an out-parameter instead of a return value.",
+        "Incorrect — local variable lifetime rules and the resulting dangling-pointer danger apply equally in C and C++.",
+        "Incorrect — if the variable were declared `static`, its storage would actually persist across calls, avoiding this specific problem; the danger described is for ordinary (automatic-storage) locals."
+      ],
+      "relatedConcepts": ["dangling pointer", "out-parameters", "variable lifetime"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-026",
+      "subject": "C++",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Struct Return Mechanism",
+      "difficulty": "hard",
+      "type": "conceptual",
+      "question": "In `MinMax range(int a, int b, int c) {...}` with `MinMax mm = range(3, 9, -1);`, how is the `MinMax` struct delivered back to the caller in C++?",
+      "code": null,
+      "options": [
+        "Via an out-parameter pointer that the programmer must manually add",
+        "The struct is returned BY VALUE — conceptually copied or moved back to the caller, though the compiler may elide the copy entirely",
+        "Via a hidden global variable the runtime manages internally",
+        "It requires explicit dynamic allocation with `new` inside `range`"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes present `MinMax range(...)` as 'Aggregate return — struct by value' — the function signature returns `MinMax` directly, so the language handles delivering the whole struct back to the caller (historically via copy/move, with modern compilers typically eliding the copy under return value optimization), with no manual out-parameter or dynamic allocation needed.",
+      "optionExplanations": [
+        "Incorrect — the notes' example uses a plain by-value return (`MinMax range(...)`), with no out-parameter pointer in the signature.",
+        "Correct — returning a struct by value is handled by the language/compiler; no manual plumbing is required from the programmer.",
+        "Incorrect — there is no hidden global variable involved in a by-value struct return; each call gets its own independent result.",
+        "Incorrect — the notes' `range` function builds `MinMax r;` as a plain local variable and returns it by value; no `new`/dynamic allocation is used."
+      ],
+      "relatedConcepts": ["struct return", "return value optimization", "aggregate types"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-functions-027",
+      "subject": "C",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Missing Prototype in Legacy C",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "In legacy C, calling a function before any declaration or definition has been seen can cause the compiler to assume something about that function's signature. What does classic C assume, and why is this dangerous?",
+      "code": null,
+      "options": [
+        "It assumes `void` return and no parameters, which is dangerous because it silently discards any return value",
+        "It assumes `int` return and unspecified parameter types, which is dangerous because a mismatch with the function's real signature can go undetected and cause type errors or crashes at the call site",
+        "The compiler always rejects the call outright with a hard error, so there is no real danger",
+        "C requires every function to be written as an inline lambda, so declarations are never needed"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes warn: 'Without a prototype, old C assumed int parameters — avoid that.' Historically (pre-C99 implicit-int rules), calling an undeclared function let the compiler assume an `int`-returning function with unspecified parameter types, silently permitting mismatches that modern prototypes are designed to catch at compile time.",
+      "optionExplanations": [
+        "Incorrect — the legacy assumption was `int` return, not `void`; the notes specifically call out the 'old C assumed int parameters' danger.",
+        "Correct — this matches the notes' explicit warning about old C's implicit-int assumption and the risk of undetected signature mismatches.",
+        "Incorrect — the whole danger the notes describe is that this situation can compile WITHOUT an error under old/permissive C rules, hiding real bugs.",
+        "Incorrect — lambdas are not a C language feature at all; C functions are always named top-level definitions/declarations."
+      ],
+      "relatedConcepts": ["implicit function declaration", "legacy C", "prototype safety"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-028",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Aliasing Bugs",
+      "difficulty": "hard",
+      "type": "multiple-choice",
+      "question": "The notes list 'aliasing bugs — overlapping inputs where order of evaluation matters' as an advanced mistake. Which scenario best illustrates this risk with pointer parameters?",
+      "code": null,
+      "options": [
+        "Calling `swap_int(&i, &j)` where `i` and `j` are distinct variables — no aliasing risk here",
+        "Calling a function like `void f(int *a, int *b)` with both arguments pointing to the SAME variable, when the function's internal logic assumes `a` and `b` refer to distinct memory locations",
+        "Passing two separate `const int*` pointers that happen to have different values",
+        "Passing `nullptr` for both pointer parameters"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Aliasing bugs occur when a function's logic implicitly assumes two pointer parameters refer to different objects, but a caller passes the SAME address for both. Any writes through one parameter then unexpectedly affect reads/writes through the other, producing subtle, order-dependent bugs — exactly the risk flagged by the notes' 'overlapping inputs where order of evaluation matters' warning.",
+      "optionExplanations": [
+        "Incorrect — swap_int with two genuinely distinct variables i and j is the safe, intended usage shown in the notes; there is no aliasing here.",
+        "Correct — passing the same address for both parameters when the function assumes distinct storage is the classic aliasing bug scenario.",
+        "Incorrect — two distinct const pointers with different values present no aliasing risk, since neither is written through and they don't overlap.",
+        "Incorrect — passing null for both avoids any memory access at all (assuming proper null checks); it does not create an aliasing bug."
+      ],
+      "relatedConcepts": ["aliasing bugs", "pointer parameters", "overlapping memory"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-functions-029",
+      "subject": "C++",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Optional Output Parameter Design",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "A function needs an optional output parameter that the caller may choose not to supply (passing 'no object'/null is a valid choice). Based on the notes' pointer-vs-reference comparison table, which parameter type correctly supports this requirement, and why?",
+      "code": null,
+      "options": [
+        "A reference parameter `T&`, because references are considered more 'modern' C++ style",
+        "A pointer parameter `T*`, because pointers can be null (`nullptr`), while a C++ reference must always bind to a valid object",
+        "Either type works identically for this purpose",
+        "Neither supports optional parameters; only `std::optional` can ever be used for this"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' comparison table shows pointer parameters allow null ('Yes (NULL/nullptr)'), while reference parameters explicitly do not ('No—must bind to valid object'). For a genuinely optional output (where 'no object' is valid caller input), a pointer parameter is the mechanism the notes' table supports; a reference cannot represent 'no object'.",
+      "optionExplanations": [
+        "Incorrect — 'modern style' is not the deciding factor; references fundamentally CANNOT be null, which disqualifies them for a genuinely optional parameter.",
+        "Correct — only pointers can be null per the notes' table, making them the appropriate choice when 'no object provided' must be representable.",
+        "Incorrect — the notes' table draws an explicit distinction on nullability between the two parameter kinds; they do not behave identically here.",
+        "Incorrect — while std::optional is mentioned by the notes as a modern alternative in the 'Additional knowledge' section, a plain pointer parameter (as covered in the main lesson) also correctly supports this optionality."
+      ],
+      "relatedConcepts": ["optional parameters", "nullable pointers", "reference limitations"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-functions-030",
+      "subject": "Both",
+      "topic": "Functions & Parameter Passing",
+      "subtopic": "Overload Resolution Preview (C vs C++)",
+      "difficulty": "hard",
+      "type": "multiple-choice",
+      "question": "Why can't legacy C have two functions both named `area` — one taking `(double radius)` and another taking `(double length, double width)` — while C++ allows this via function overloading?",
+      "code": null,
+      "options": [
+        "C restricts every source file to defining only one function in total",
+        "C has no mechanism to distinguish same-named functions by their parameter-type signatures at link time; C++ compilers encode parameter types into the linker symbol (name mangling), enabling multiple functions to share a name",
+        "C doesn't support functions that take more than one parameter",
+        "Both languages actually forbid two functions from sharing the same name"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' quick-reference table lists 'Function overloading: C11 — No; C++17 — Yes' and the interview-style questions prompt: 'Can you overload functions in C? In C++? (Preview: C no, C++ yes with different signatures.)' The underlying reason is that C++ compilers mangle parameter-type information into each function's linker symbol name, allowing the linker to distinguish overloads; C's simpler linkage model has no such mechanism, so a single plain name can only map to one function.",
+      "optionExplanations": [
+        "Incorrect — C source files routinely define many functions; there's no such one-function-per-file restriction.",
+        "Correct — this matches the notes' overloading comparison and explains the underlying linkage/name-mangling reason C++ allows this and C does not.",
+        "Incorrect — C fully supports multi-parameter functions (e.g., `int add(int a, int b)` appears in the notes); that's not the limitation here.",
+        "Incorrect — the notes explicitly confirm C++ DOES allow this via overloading; only C forbids it."
+      ],
+      "relatedConcepts": ["function overloading", "name mangling", "C vs C++ linkage"],
+      "sourceTopic": "Functions & Parameter Passing",
+      "sourceFile": "3.1-Functions.html",
+      "languageStandard": "C11 / C++17"
+    }
+  ]
+}

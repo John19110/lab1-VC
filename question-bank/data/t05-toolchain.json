@@ -1,0 +1,698 @@
+{
+  "topicId": "t05",
+  "topic": "C++ Toolchain",
+  "subject": "C++",
+  "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+  "questions": [
+    {
+      "id": "cpp-toolchain-001",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "What is C++",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Who created C++, and what was it originally called?",
+      "code": null,
+      "options": [
+        "Dennis Ritchie; called 'New C'",
+        "Bjarne Stroustrup (1979, Bell Labs); called 'C with Classes'",
+        "James Gosling; called 'Oak'",
+        "Guido van Rossum; called 'C Plus'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'C++ is a compiled, statically-typed, multi-paradigm programming language created by Bjarne Stroustrup (1979, Bell Labs) as \"C with Classes.\"'",
+      "optionExplanations": [
+        "Dennis Ritchie created C, not C++, and 'New C' is not the original name mentioned.",
+        "Correct — this matches the notes exactly, including the creator, year, and original name.",
+        "James Gosling created Java ('Oak' was Java's original name), not C++.",
+        "Guido van Rossum created Python, and 'C Plus' is not C++'s original name."
+      ],
+      "relatedConcepts": ["C++ history", "Bjarne Stroustrup"],
+      "sourceTopic": "What is C++?",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-002",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Zero-cost abstractions",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What does the phrase 'zero-cost abstractions' mean, as used to describe C++?",
+      "code": null,
+      "options": [
+        "C++ abstractions literally cost nothing to write and require no learning",
+        "You don't pay (in runtime performance) for abstractions you don't use",
+        "All C++ libraries are free of charge",
+        "Abstractions in C++ always run slower than hand-written assembly"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes list 'Zero-cost abstractions — you don't pay for what you don't use' as a core C++ characteristic, meaning high-level features shouldn't impose runtime overhead if unused.",
+      "optionExplanations": [
+        "This is about runtime performance cost, not the learning effort of writing code.",
+        "Correct — this is the exact definition given in the notes.",
+        "This is about licensing cost, unrelated to the technical meaning of 'zero-cost abstraction'.",
+        "Well-designed zero-cost abstractions aim to match hand-written performance, not be slower."
+      ],
+      "relatedConcepts": ["zero-cost abstraction", "C++ philosophy"],
+      "sourceTopic": "What is C++?",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-003",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Compilation pipeline stages",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the correct order of the four main compilation pipeline stages for 'hello.cpp'?",
+      "code": null,
+      "options": [
+        "Compiler → Preprocessor → Linker → Assembler",
+        "Preprocessor → Compiler → Assembler → Linker",
+        "Linker → Assembler → Compiler → Preprocessor",
+        "Assembler → Linker → Preprocessor → Compiler"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The pipeline diagram shows: hello.cpp -> [Preprocessor] -> hello.i -> [Compiler] -> hello.s -> [Assembler] -> hello.o -> [Linker + libs] -> hello (executable).",
+      "optionExplanations": [
+        "This order is scrambled; Preprocessor must run first, and Linker must run last.",
+        "Correct — this matches the documented pipeline exactly: Preprocessor, Compiler, Assembler, Linker.",
+        "This reverses the entire pipeline; Linker is the last stage, not the first.",
+        "This order doesn't match the dependency chain shown in the notes at all."
+      ],
+      "relatedConcepts": ["compilation pipeline", "preprocessor", "compiler", "assembler", "linker"],
+      "sourceTopic": "Chapter 1 — The Compilation Pipeline",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-004",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Preprocessor directives",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which flag is used with g++ to stop after the preprocessing stage and produce the expanded source file (.i)?",
+      "code": null,
+      "options": ["-c", "-S", "-E", "-o"],
+      "correctAnswer": 2,
+      "explanation": "The notes show: 'g++ -E hello.cpp -o hello.i' to run only the preprocessor, producing the expanded .i file (with #include and #define expanded).",
+      "optionExplanations": [
+        "-c produces an object file (.o) by stopping after assembly, not just preprocessing.",
+        "-S produces assembly (.s) by stopping after compilation, not just preprocessing.",
+        "Correct — -E is the documented flag for invoking only the preprocessor stage.",
+        "-o simply specifies the output file name; it doesn't control which stage to stop at."
+      ],
+      "relatedConcepts": ["preprocessor", "g++ flags"],
+      "sourceTopic": "Stage 1 — Preprocessor",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-005",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Object file contents",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "According to the notes, what does an object file (.o) contain?",
+      "code": null,
+      "options": [
+        "Only human-readable C++ source code",
+        "Code section (.text), data sections (.data/.bss), and a symbol table",
+        "Only the final executable machine code with all addresses fully resolved",
+        "Only comments and documentation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state an object file contains: 'Code section (.text), Data section (.data, .bss), Symbol table (names of functions/variables — some defined, some referenced).'",
+      "optionExplanations": [
+        "Object files contain machine code and metadata, not human-readable source text.",
+        "Correct — this matches the exact contents listed for an object file in the notes.",
+        "Object files have unresolved references (undefined symbols) until the linker runs; they are not the final executable.",
+        "Comments are typically stripped by this stage; the object file holds code, data, and symbol information."
+      ],
+      "relatedConcepts": ["object file", "symbol table"],
+      "sourceTopic": "Stage 3 — Assembler",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-006",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Static vs dynamic linking",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "What is the key difference between static and dynamic linking, according to the notes?",
+      "code": null,
+      "options": [
+        "Static linking copies library code into the binary at link time (bigger, self-contained); dynamic linking references the library, loaded at runtime (smaller binary, needs the .so/.dll present)",
+        "Static linking only works with C, and dynamic linking only works with C++",
+        "Static and dynamic linking produce identical binaries",
+        "Dynamic linking happens at compile time; static linking happens at runtime"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' table states: Static (.a) linking happens at 'Link time' with the effect 'Library code copied into binary — bigger but self-contained,' while Dynamic (.so/.dll) linking happens at 'Runtime' with the effect 'Binary references library; loader loads it at startup.'",
+      "optionExplanations": [
+        "Correct — this matches the exact static vs dynamic linking table from the notes.",
+        "Linking type is unrelated to which language (C vs C++) is used; both languages can use either linking approach.",
+        "The notes explicitly show different effects (bigger/self-contained vs smaller/dependent) for the two linking types.",
+        "This reverses the timing — static linking happens at link time (build time); dynamic linking is resolved at runtime (program startup)."
+      ],
+      "relatedConcepts": ["static linking", "dynamic linking"],
+      "sourceTopic": "Stage 4 — Linker",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-007",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Makefile basics",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What tool reads a Makefile and builds targets based on their declared dependencies?",
+      "code": null,
+      "options": ["cmake", "make", "g++ alone", "gdb"],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'make reads a Makefile and builds targets based on dependencies.'",
+      "optionExplanations": [
+        "cmake is a meta-build system that generates Makefiles (or other build files); 'make' is what actually reads and executes a Makefile.",
+        "Correct — 'make' is explicitly named as the tool that reads a Makefile and resolves dependency-based builds.",
+        "g++ alone is just the compiler/linker driver; it doesn't understand Makefile dependency graphs by itself.",
+        "gdb is the debugger, unrelated to reading Makefiles."
+      ],
+      "relatedConcepts": ["make", "Makefile"],
+      "sourceTopic": "make and Makefile",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-008",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "CMake purpose",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What role does CMake play, according to the notes?",
+      "code": null,
+      "options": [
+        "CMake is a compiler that replaces g++ entirely",
+        "CMake is a meta-build system: it reads CMakeLists.txt and generates build files (Makefiles, Ninja, Xcode, or Visual Studio projects)",
+        "CMake is a debugger used instead of gdb",
+        "CMake directly runs the final executable without any build step"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'CMake is a meta-build system: it reads CMakeLists.txt and generates Makefiles (or Ninja, or Xcode, or VS).' It doesn't compile code itself — it generates project files for other build tools.",
+      "optionExplanations": [
+        "CMake does not compile code itself; it generates build configuration for underlying tools that eventually invoke a compiler like g++.",
+        "Correct — this matches the notes' definition of CMake as a meta-build system generating platform-specific build files.",
+        "CMake is unrelated to debugging; gdb remains the debugger in this toolchain.",
+        "CMake configures and generates build files; it does not run the compiled executable itself."
+      ],
+      "relatedConcepts": ["CMake", "meta-build system"],
+      "sourceTopic": "CMake — the modern standard",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-009",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Common linker error",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "You get the error 'undefined reference to foo()' when linking. What does this typically mean, according to the notes?",
+      "code": null,
+      "options": [
+        "The function name 'foo' contains invalid characters",
+        "You declared foo() but never defined it, or forgot to link the .o file/library that contains its definition",
+        "The preprocessor could not find <iostream>",
+        "The CPU does not support the function being called"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explain: 'undefined reference to foo() — Meaning: you declared foo but never defined it, or you forgot to link the .o / library.'",
+      "optionExplanations": [
+        "This error is about an unresolved symbol reference, not invalid syntax in the function name.",
+        "Correct — this matches the notes' exact explanation of this common linker error.",
+        "A missing header would typically cause a different kind of compiler error (undeclared identifier), not this specific linker message.",
+        "This is a software linking issue, not a hardware/CPU compatibility issue."
+      ],
+      "relatedConcepts": ["linker errors", "undefined reference"],
+      "sourceTopic": "Stage 4 — Linker",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-010",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Why C++ is compiled ahead-of-time",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "Per the notes' 'Interview Point,' why is C++ described as a compiled (not interpreted) language?",
+      "code": null,
+      "options": [
+        "Because C++ code cannot run on more than one type of CPU",
+        "Because the compiler translates the whole program to machine code ahead of time (AOT), giving predictable performance with no runtime interpreter overhead",
+        "Because C++ has no preprocessor",
+        "Because C++ programs must always be run inside a virtual machine"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Because the compiler translates the whole program to machine code ahead of time (AOT), giving predictable performance and no runtime interpreter overhead.'",
+      "optionExplanations": [
+        "C++ can be compiled for various target architectures; portability of the source isn't the point being made about compilation.",
+        "Correct — this is the exact 'Interview Point' explanation given in the notes.",
+        "C++ does have a preprocessor stage, as shown in Stage 1 of the pipeline.",
+        "Compiled C++ programs run as native machine code directly on the OS, not inside a VM (unlike Java's JVM, mentioned for contrast)."
+      ],
+      "relatedConcepts": ["ahead-of-time compilation", "interpreted vs compiled"],
+      "sourceTopic": "Stage 2 — Compiler",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-011",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Macro pitfalls",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Given the macro definition '#define SQUARE(x) x*x' (without parentheses), what does the notes say the call SQUARE(2+3) expands to and evaluates as?",
+      "code": "#define SQUARE(x) x*x\nSQUARE(2+3)  // text-substitutes to:",
+      "options": [
+        "25, because the preprocessor understands math and computes (2+3)*(2+3)",
+        "2+3*2+3, which evaluates to 11, not 25 — because the preprocessor does pure text substitution with no parentheses protection",
+        "A compile-time error is raised immediately",
+        "SQUARE(2+3) stays literally unexpanded in the compiled binary"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show exactly this trap: 'SQUARE(2+3) // -> 2+3*2+3 = 11, not 25!' because the preprocessor is a dumb text replacer with no understanding of operator precedence or grouping — hence the advice to always parenthesize macro parameters.",
+      "optionExplanations": [
+        "The preprocessor does NOT understand math; it performs blind text substitution, which is exactly the danger illustrated.",
+        "Correct — this matches the notes' explicit example and warning about unparenthesized macros.",
+        "This is a silent logic bug, not a compile-time error — the code compiles fine but produces the wrong numeric result.",
+        "Macros are expanded by the preprocessor before compilation; the substituted text does appear in the compiled code."
+      ],
+      "relatedConcepts": ["macros", "preprocessor pitfalls", "#define"],
+      "sourceTopic": "Stage 1 — Preprocessor",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-012",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "What the compiler stage actually does",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Which sequence of internal steps does the notes say happens during Stage 2 (Compiler)?",
+      "code": null,
+      "options": [
+        "Linking → Loading → Execution",
+        "Lexing → Parsing → Semantic analysis → Optimization → Code generation",
+        "Preprocessing → Assembling → Linking",
+        "Fetch → Decode → Execute"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes list the compiler's internal steps as: 'Lexing → tokens, Parsing → AST, Semantic analysis → type checking, Optimization → -O0, -O2, -O3, Code generation → assembly.'",
+      "optionExplanations": [
+        "Linking and loading happen in separate, later stages (the linker and the OS loader), not inside the compiler stage.",
+        "Correct — this matches the exact list of internal compiler steps given in the notes.",
+        "This describes the overall pipeline order across different tools, not what happens internally during compilation alone.",
+        "This is the CPU's runtime fetch-decode-execute cycle, unrelated to what the C++ compiler does at build time."
+      ],
+      "relatedConcepts": ["compiler internals", "lexing", "parsing", "AST"],
+      "sourceTopic": "Stage 2 — Compiler",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-013",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "The One Definition Rule and linking",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes give a 'Senior Insight' about the One Definition Rule (ODR) at the linker stage. What danger does it describe?",
+      "code": null,
+      "options": [
+        "If two .cpp files define the same non-inline function with different bodies, this can cause a silent link-time mismatch with no error, using the wrong function at runtime",
+        "ODR prevents any program from having more than one function total",
+        "ODR violations always cause a clear, loud compiler error that's easy to find",
+        "ODR only applies to variable names, never to functions"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'The ODR (One Definition Rule) lives here. If two .cpp files define the same non-inline function with different bodies, you can get a silent link-time mismatch — no error, wrong function used at runtime. Keep definitions in .cpp, declarations in .h.'",
+      "optionExplanations": [
+        "Correct — this is precisely the ODR danger described as a 'Senior Insight' in the notes.",
+        "ODR governs having exactly one definition per entity across the whole program, not a total limit on how many distinct functions can exist.",
+        "The notes specifically warn this can be a SILENT mismatch with no compiler/linker error, which is what makes it dangerous.",
+        "ODR applies broadly to functions, classes, templates, and more — not just variables."
+      ],
+      "relatedConcepts": ["One Definition Rule", "ODR", "linker"],
+      "sourceTopic": "Stage 4 — Linker",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-014",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "nm symbol table reading",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "Running 'nm hello.o' on an object file shows:\n  U std::cout\n  T main\nWhat do the 'U' and 'T' markers mean, per the notes?",
+      "code": "nm hello.o\n# U std::cout      <- U = undefined (imported)\n# T main           <- T = defined in .text",
+      "options": [
+        "U means 'unused'; T means 'temporary'",
+        "U means the symbol is undefined/imported (expected to come from elsewhere, like a library); T means the symbol is defined in this object file's .text (code) section",
+        "U and T both mean the program has a compile error",
+        "U means the symbol is a user-defined type; T means it's a template"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes annotate this exact output: '# U std::cout <- U = undefined (imported)' and '# T main <- T = defined in .text' — U marks symbols referenced but not defined here (to be resolved by the linker), and T marks symbols actually implemented in this object file.",
+      "optionExplanations": [
+        "'Unused'/'temporary' are not the meanings given in the notes for these symbol-table markers.",
+        "Correct — this matches the notes' exact annotation of the nm output.",
+        "This is a normal, successful nm output showing a valid object file, not an error indicator.",
+        "These are standard nm symbol-type codes unrelated to templates or custom types specifically."
+      ],
+      "relatedConcepts": ["nm", "symbol table", "object files"],
+      "sourceTopic": "Stage 3 — Assembler",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-015",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Makefile automatic variables",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "In the recursive-build Makefile example, what do the automatic variables $@ and $< represent in the rule below?",
+      "code": "$(OBJECT_DIR)/%.o: $(ASSEMBLY_DIR)/%.s\n\t@mkdir -p $(dir $@)\n\t@echo \"Assembling: $<\"\n\t$(CXX) $(CXXFLAGS) -c $< -o $@",
+      "options": [
+        "$@ is the compiler name; $< is the output flag",
+        "$@ is the target file (the output, e.g., main.o); $< is the first prerequisite/input file (e.g., main.s)",
+        "$@ and $< are both equal to the CXXFLAGS variable",
+        "$@ represents all prerequisites; $< represents only the target"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly comment this usage elsewhere: '$@ = OUTPUT ===> Target File' and '$< = INPUT ===> Source File [The first dependency / input file]' — here $@ is the .o target and $< is the .s source.",
+      "optionExplanations": [
+        "Neither symbol represents the compiler name or an output flag; those come from $(CXX) and -o respectively.",
+        "Correct — this matches the notes' explicit documentation of $@ (target/output) and $< (first input/prerequisite).",
+        "CXXFLAGS is a separate user-defined variable, unrelated to the built-in $@ / $< automatic variables.",
+        "This reverses their actual meanings — $@ is the target, and $< is the (first) prerequisite, not the other way around."
+      ],
+      "relatedConcepts": ["Makefile automatic variables", "pattern rules"],
+      "sourceTopic": "Build Systems: make, Makefile, CMake, Bash",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-016",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "= vs := in Makefiles",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "The notes explain two Makefile assignment operators, '=' (lazy/deferred) and ':=' (immediate/simply expanded). Which statement correctly captures the practical trade-off?",
+      "code": null,
+      "options": [
+        "'=' re-evaluates the expression every time the variable is used (e.g., repeatedly re-running wildcard searches, which is slower in large projects); ':=' computes the value once when read and is the generally preferred, faster, more stable choice",
+        "':=' is slower because it computes the value multiple times",
+        "'=' and ':=' are functionally identical in every build scenario",
+        "':=' can only be used for string variables, never for file lists"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes explain '=' is lazily evaluated — if a variable depends on something like wildcard, Make will keep re-searching files every time that variable is referenced, slowing large projects — while ':=' evaluates once immediately when the Makefile is read, making it faster and more predictable, hence the recommended best practice.",
+      "optionExplanations": [
+        "Correct — this matches the notes' Arabic explanation translated: '=' is deferred/re-evaluated each use (slow for wildcard-based variables), while ':=' is computed once (fast, best practice).",
+        "This reverses the actual performance trade-off described; ':=' is the faster, single-evaluation option.",
+        "The notes explicitly describe different evaluation timing and performance behavior between the two operators.",
+        "':=' is used throughout the notes for file-list variables like SRCS, OBJECTS, and PREPROCESSED, not just strings."
+      ],
+      "relatedConcepts": ["Makefile variables", "lazy vs immediate evaluation"],
+      "sourceTopic": "Build Systems: make, Makefile, CMake, Bash",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-017",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "CXXFLAGS meaning",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "What does the Makefile line 'CXXFLAGS = -Wall -Wextra -std=c++17 -g' configure, according to the notes' inline comments?",
+      "code": "CXX      = g++\nCXXFLAGS = -Wall -Wextra -std=c++17 -g\n#-Wall -> Enable common warnings\n#-Wextra -> Enable additional warnings\n#-g -> Generate debugging information (gdb ./app)",
+      "options": [
+        "It sets the name of the final executable",
+        "It enables common and extra compiler warnings, targets the C++17 standard, and includes debug information for use with gdb",
+        "It specifies which header files to include",
+        "It configures the linker's output format only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes annotate: '-Wall -> Enable common warnings', '-Wextra -> Enable additional warnings', '-g -> Generate debugging information (gdb ./app)', and '-std=c++17' sets the language standard — summarized as 'help me find problems, use C++17, make the program debuggable.'",
+      "optionExplanations": [
+        "The executable name is set by a separate variable like TARGET, not CXXFLAGS.",
+        "Correct — this matches the notes' exact inline explanation of each flag's purpose.",
+        "Header include paths are set separately (e.g., via CPPFLAGS/-I), not through these specific flags.",
+        "These flags affect the compiler (warnings, standard, debug info), not specifically the linker's output format."
+      ],
+      "relatedConcepts": ["CXXFLAGS", "compiler flags", "g++"],
+      "sourceTopic": "make and Makefile",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-toolchain-018",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Why CMake over raw Makefiles",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes list limitations of hand-written Makefiles for big projects. Which of these is explicitly listed as a Makefile weakness that CMake addresses?",
+      "code": null,
+      "options": [
+        "Makefiles cannot compile any C++ code at all",
+        "You must write the whole dependency graph by hand, it's platform-specific, and there's no built-in package management",
+        "Makefiles automatically generate cross-platform IDE projects on their own",
+        "Makefiles are impossible to use with g++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes list: 'Hard to express compile all .cpp in this folder', 'Platform-specific', 'You write the whole dependency graph by hand', and 'No built-in package management' as reasons 'Makefiles aren't enough for big projects' — motivating CMake's existence.",
+      "optionExplanations": [
+        "Makefiles are explicitly shown compiling and linking C++ throughout the notes; this claim is false.",
+        "Correct — these are the exact limitations listed as motivation for using CMake instead of hand-written Makefiles.",
+        "Generating cross-platform IDE projects (Visual Studio, Xcode) is specifically what CMake adds on top of Makefiles, not something plain Makefiles do automatically.",
+        "The notes show extensive, working Makefile examples using g++; they are fully usable together."
+      ],
+      "relatedConcepts": ["Makefile limitations", "CMake motivation"],
+      "sourceTopic": "Why Makefiles aren't enough for big projects",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-019",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "CMakeLists.txt basic structure",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "In the sample CMakeLists.txt, what does the line 'set(CMAKE_CXX_STANDARD_REQUIRED ON)' accomplish, combined with 'set(CMAKE_CXX_STANDARD 17)'?",
+      "code": "project(test VERSION 1.0 LANGUAGES CXX)\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)",
+      "options": [
+        "It makes C++17 optional, falling back silently to an older standard if unsupported",
+        "It requires the project to be compiled with C++17 specifically, and the build will fail rather than silently fall back to an older standard",
+        "It sets the project's version number to 17",
+        "It disables all compiler warnings"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes comment this exact pair: 'C++17 Not optional it is requirement... Do not silently fall back to an older C++ standard' — CMAKE_CXX_STANDARD sets the target standard, and _REQUIRED ON enforces it strictly.",
+      "optionExplanations": [
+        "This is the opposite of what _REQUIRED ON does — the notes state it explicitly prevents silent fallback.",
+        "Correct — this matches the notes' explicit comments about enforcing C++17 as a hard requirement.",
+        "The version is set separately via 'VERSION 1.0' in the project() call, unrelated to CMAKE_CXX_STANDARD.",
+        "These lines control the language standard requirement, not compiler warning flags."
+      ],
+      "relatedConcepts": ["CMakeLists.txt", "CMAKE_CXX_STANDARD"],
+      "sourceTopic": "CMake — the modern standard",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-toolchain-020",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "file(GLOB_RECURSE ... CONFIGURE_DEPENDS)",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "What practical benefit does 'file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS \"src/*.cpp\")' provide, according to the Arabic explanation translated in the notes?",
+      "code": "file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS \"src/*.cpp\")\nadd_executable(${PROJECT_NAME} ${SOURCES})",
+      "options": [
+        "It manually requires every new .cpp file to be added one-by-one to CMakeLists.txt",
+        "It automatically finds all .cpp files recursively, and with CONFIGURE_DEPENDS, CMake detects newly added .cpp/.hpp files automatically without manually editing the config file every time",
+        "It deletes all .cpp files that are not referenced yet",
+        "It only works for a single, flat folder with no subdirectories"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explain: 'GLOB_RECURSE searches recursively for files matching a pattern' and the Arabic explanation clarifies that with CONFIGURE_DEPENDS, any new .cpp/.hpp file added to src/ or include/ is automatically picked up by CMake without manual edits.",
+      "optionExplanations": [
+        "This is exactly what GLOB_RECURSE avoids — it eliminates the need to manually list every source file.",
+        "Correct — this matches the exact benefit described in the notes' Arabic explanation of CONFIGURE_DEPENDS.",
+        "This command only searches for and lists files; it does not delete anything.",
+        "GLOB_RECURSE explicitly searches recursively through subdirectories, not just a single flat folder."
+      ],
+      "relatedConcepts": ["CMake GLOB_RECURSE", "CONFIGURE_DEPENDS"],
+      "sourceTopic": "CMake — the modern standard",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-021",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Tracing a full build failure across stages",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "You run 'g++ -Wall -Wextra hello.cpp -o hello' and get the error 'undefined reference to someFunc()', even though 'someFunc' is declared in a header you included and its body is implemented in another file, helper.cpp, which you forgot to pass to g++. Which stage of the pipeline is actually failing, and why?",
+      "code": "g++ -Wall -Wextra hello.cpp -o hello\n// error: undefined reference to `someFunc()'",
+      "options": [
+        "The preprocessor stage fails because the header wasn't found",
+        "The compiler stage fails because someFunc's declaration has a syntax error",
+        "The linker stage fails: compilation of hello.cpp succeeds (the declaration is enough to compile), but since helper.o (containing someFunc's definition) was never provided to the link step, the linker cannot resolve the symbol",
+        "The assembler stage fails because .s files are missing"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A declaration (prototype) is sufficient for the compiler to generate code that calls someFunc() — it only needs the full definition at link time. Since helper.cpp (and thus its object code) was never included in the g++ command, the linker cannot find a definition for the referenced symbol, producing exactly the 'undefined reference' error the notes describe as a linker-stage problem.",
+      "optionExplanations": [
+        "The header was found and processed fine (otherwise you'd see a missing-declaration/compiler error, not an undefined-reference linker error).",
+        "A declaration alone compiles fine; the compiler doesn't need the function body to generate a call instruction, so there's no compiler-stage syntax failure here.",
+        "Correct — this matches the notes' explanation that 'undefined reference' means a declared-but-undefined (or unlinked) symbol, exactly this missing-object-file scenario.",
+        "The compiler automatically handles producing .s/.o internally when invoked this way; the failure described is specifically about symbol resolution, which is the linker's job."
+      ],
+      "relatedConcepts": ["linker errors", "declaration vs definition", "multi-file builds"],
+      "sourceTopic": "Stage 4 — Linker",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-022",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "ODR violation symptom",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "Two .cpp files in the same project both define a non-inline free function 'int square(int x)', but with different bodies (one returns x*x, the other returns x+x). Neither is declared 'static' or placed in an anonymous namespace. What is the MOST likely and dangerous outcome, based on the notes' ODR discussion?",
+      "code": "// file_a.cpp\nint square(int x) { return x * x; }\n\n// file_b.cpp\nint square(int x) { return x + x; }",
+      "options": [
+        "The compiler will always catch this immediately with a clear 'duplicate definition' error during compilation of each file individually",
+        "This may link successfully with no error at all, silently choosing one definition over the other, so part of the program may use the wrong 'square' implementation at runtime — a classic ODR violation",
+        "Both definitions will be merged automatically into one correct combined function",
+        "This situation is impossible to create in C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Each .cpp file compiles independently without seeing the other's definition, so there's no per-file compile error. At link time, this is exactly the 'Senior Insight' scenario from the notes: 'If two .cpp files define the same non-inline function with different bodies, you can get a silent link-time mismatch — no error, wrong function used at runtime.'",
+      "optionExplanations": [
+        "The compiler processes each .cpp file (translation unit) independently and has no visibility into the other file's definition, so it cannot catch this at compile time.",
+        "Correct — this is exactly the dangerous, silent ODR violation scenario described as a 'Senior Insight' in the notes.",
+        "C++ does not merge differing function bodies; the linker picks one definition (often depending on link order), and other translation units may end up calling the wrong one.",
+        "The notes explicitly warn this situation is real and dangerous precisely because it is possible and easy to create accidentally in multi-file projects."
+      ],
+      "relatedConcepts": ["One Definition Rule", "ODR violation", "multi-file linking"],
+      "sourceTopic": "Stage 4 — Linker",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-023",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Choosing between static and dynamic linking",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "You are shipping a small CLI tool to customers who may not have your exact runtime libraries installed, and you want the tool to just work without extra installation steps, even if the resulting binary is larger. Based on the notes' static vs dynamic linking table, which approach fits, and why?",
+      "code": null,
+      "options": [
+        "Dynamic linking, because the binary stays smaller and that's the only consideration that matters",
+        "Static linking ('g++ main.o -static -o app'), because it copies library code into the binary, making it bigger but self-contained — the customer doesn't need the matching .so/.dll installed at runtime",
+        "Neither; linking type has no effect on deployment",
+        "Dynamic linking, because static linking cannot produce a runnable executable"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' table shows static linking's effect is 'Library code copied into binary — bigger but self-contained,' which directly solves the stated problem (customers without matching runtime libraries), at the acknowledged cost of a larger binary — exactly the trade-off being accepted in this scenario.",
+      "optionExplanations": [
+        "Dynamic linking requires the matching .so/.dll to be present on the customer's machine at startup — the opposite of what's needed when you can't guarantee that environment.",
+        "Correct — this matches the notes' documented static-linking trade-off (bigger, self-contained) which is exactly what's needed for easy, dependency-free deployment.",
+        "The notes explicitly document that static vs dynamic linking changes binary size and runtime dependency behavior — it has real deployment consequences.",
+        "Static linking produces a fully valid, runnable executable, just with library code embedded instead of referenced externally."
+      ],
+      "relatedConcepts": ["static linking", "deployment", "dependency management"],
+      "sourceTopic": "Stage 4 — Linker",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-024",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Designing a recursive project Makefile",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "In the recursive project structure shown in the notes (src/, include/, build/{preprocessed,assembly,objects}), the Makefile uses 'SRCS := $(shell find $(SRC_DIR) -type f -name \"*.cpp\")' combined with 'patsubst' to build PREPROCESSED/ASSEMBLY/OBJECTS lists. What is the purpose of using 'patsubst' here instead of hardcoding each output filename?",
+      "code": "SRCS := $(shell find $(SRC_DIR) -type f -name \"*.cpp\")\nPREPROCESSED := $(patsubst $(SRC_DIR)/%.cpp,$(PREPROCESS_DIR)/%.i,$(SRCS))\nASSEMBLY := $(patsubst $(SRC_DIR)/%.cpp,$(ASSEMBLY_DIR)/%.s,$(SRCS))\nOBJECTS := $(patsubst $(SRC_DIR)/%.cpp,$(OBJECT_DIR)/%.o,$(SRCS))",
+      "options": [
+        "patsubst deletes files that don't match the pattern",
+        "patsubst automatically transforms every discovered source path (e.g., src/utils/calculator.cpp) into the corresponding output path in a different directory with a different extension (e.g., build/objects/utils/calculator.o), without manually listing every file",
+        "patsubst compiles the files directly, replacing the need for $(CXX)",
+        "patsubst only works on a single file at a time and cannot process a list"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes describe patsubst as 'Pattern Substitution (Find files matching a pattern and replace them with another pattern.)' operating on Pattern + Replacement + Text (a list). Combined with the recursive 'find' for SRCS, this lets the Makefile automatically derive consistent, mirrored output paths for every discovered source file across nested subdirectories, without hand-maintaining file lists.",
+      "optionExplanations": [
+        "patsubst performs text substitution on filenames/strings; it does not delete any files from disk.",
+        "Correct — this is exactly how the notes use patsubst: transforming each found .cpp path into corresponding .i/.s/.o paths automatically, supporting the recursive build structure.",
+        "patsubst only manipulates text/path strings; the actual compilation is still performed by $(CXX) invocations in separate rules.",
+        "The notes explicitly describe patsubst's third argument as 'Text -> الملفات اللي هنطبق عليها' (the files list it applies to), meaning it processes a whole list at once."
+      ],
+      "relatedConcepts": ["Makefile patsubst", "recursive project structure"],
+      "sourceTopic": "recursive project structure.",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    },
+    {
+      "id": "cpp-toolchain-025",
+      "subject": "C++",
+      "topic": "C++ Toolchain",
+      "subtopic": "Full pipeline debugging scenario",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A teammate says: 'I changed a #define macro value in a shared header, rebuilt with g++, and my program still behaves like the old value.' Using the full pipeline mental model (Preprocessor -> Compiler -> Assembler -> Linker), what is the most likely root cause and correct diagnostic step?",
+      "code": null,
+      "options": [
+        "The CPU cached the old macro value in a register permanently",
+        "Some .cpp files that use that macro were not recompiled (e.g., stale .o files were reused by the linker), because the preprocessor only re-expands macros when a source file is actually recompiled; running 'g++ -E file.cpp -o file.i' on the suspect file and inspecting the expansion, or doing a clean rebuild, would confirm this",
+        "The linker secretly reverts #define values after preprocessing",
+        "#define macros cannot be changed once a project has been built once"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The macro substitution happens during the preprocessor stage, which only runs again when a given .cpp is actually recompiled. If a build system (or a one-off 'g++ somefile.cpp' instead of a full project rebuild) reuses stale .o files for translation units that include that header, the old macro value remains baked into those untouched object files. Using '-E' to inspect the preprocessed output (as shown in the notes) is the documented way to verify what a macro actually expands to.",
+      "optionExplanations": [
+        "The CPU has no role in preprocessing or macro substitution; macros are purely a compile-time/preprocessor-stage text-replacement phenomenon.",
+        "Correct — this correctly applies the pipeline model (macro expansion happens per-recompilation at the preprocessor stage) and the notes' own diagnostic technique ('g++ -E ... -o hello.i') to find the real cause: stale object files.",
+        "The linker only combines already-compiled object code; it has no mechanism to alter or revert preprocessor macro values.",
+        "#define macros can be changed freely between builds; the issue here is simply that a full rebuild (reprocessing every affected file) didn't happen."
+      ],
+      "relatedConcepts": ["preprocessor", "stale object files", "build pipeline debugging"],
+      "sourceTopic": "Stage 1 — Preprocessor",
+      "sourceFile": "1.3-What is C++ - Toolchaing-MakeFile-Cmake .html",
+      "languageStandard": "N/A"
+    }
+  ]
+}

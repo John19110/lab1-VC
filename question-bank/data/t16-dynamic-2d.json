@@ -1,0 +1,689 @@
+{
+  "topicId": "t16",
+  "topic": "Dynamic 2D Arrays",
+  "subject": "Both",
+  "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+  "questions": [
+    {
+      "id": "cpp-dyn2d-001",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Technique 1 Overview",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "In Technique 1 (one pointer, flat allocation), what pointer type represents a dynamically allocated rows×cols matrix?",
+      "code": "int *m = (int *)malloc(rows * cols * sizeof(int));",
+      "options": [
+        "int** — a pointer to a pointer",
+        "int* — a single pointer to the first element of a flat array of length rows*cols",
+        "int (*)[rows] — a pointer to an array of 'rows' ints",
+        "A struct containing rows separate pointers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Technique 1 uses a single int* pointing to one contiguous block of rows*cols elements. There is no native [row][col] syntax; access requires manual index math.",
+      "optionExplanations": [
+        "Incorrect — int** describes Technique 3/4 (array of row pointers), not the flat single-block approach.",
+        "Correct — Technique 1 is exactly one T* pointer to a flat, contiguous block of rows*cols elements.",
+        "Incorrect — that describes Technique 2 (pointer to array, fixed column count), not Technique 1.",
+        "Incorrect — Technique 1 uses a single pointer and a single allocation, not multiple row pointers."
+      ],
+      "relatedConcepts": ["flat contiguous allocation", "Technique 1"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-002",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Flat Index Formula",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "For Technique 1 with cols=5, what is the flat index of the element at row 2, column 1?",
+      "code": "// cols = 5\n// index of element at row=2, col=1 ?",
+      "options": ["2 + 1 * 5", "2 * 5 + 1", "2 * 5 * sizeof(int) + 1", "m[2][1] always works directly on int*"],
+      "correctAnswer": 1,
+      "explanation": "Row-major layout stores row 0 entirely, then row 1, etc. The flat index formula is row*cols + col. For row=2, col=1, cols=5: 2*5 + 1 = 11.",
+      "optionExplanations": [
+        "Incorrect — this reverses the roles of row and col in the formula; the correct formula is row*cols + col.",
+        "Correct — row*cols + col = 2*5 + 1 = 11, matching the row-major layout formula.",
+        "Incorrect — the formula computes an ELEMENT index; multiplying by sizeof(int) would only be needed if you were computing a raw byte offset, not an array subscript.",
+        "Incorrect — m[2][1] syntax does NOT work directly on a plain int* in Technique 1; you must compute the flat index manually."
+      ],
+      "relatedConcepts": ["row-major flat indexing", "Technique 1"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-003",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Technique 2 Overview",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What does the type 'T (*m)[COLS]' represent in Technique 2?",
+      "code": "#define COLS 4\nint (*m)[COLS] = (int (*)[COLS])malloc(rows * sizeof *m);",
+      "options": [
+        "An array of COLS separate pointers",
+        "A pointer to one row, which is itself an array of COLS elements — allocating 'rows' consecutive row objects gives natural m[row][col] syntax",
+        "A pointer to a pointer to T, identical to T**",
+        "A fixed 2D array that cannot be resized, equivalent to a stack array"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Technique 2 uses T (*m)[COLS]: a pointer to one row-object (an array of COLS elements). Allocating 'rows' consecutive such row objects (e.g., via malloc(rows * sizeof *m)) gives a contiguous block that supports natural m[row][col] indexing, with COLS known at compile time.",
+      "optionExplanations": [
+        "Incorrect — that would be T* m[COLS] (array of pointers), a different declaration entirely.",
+        "Correct — this matches the notes' description: pointer to an array of COLS ints, enabling m[row][col] syntax.",
+        "Incorrect — T (*m)[COLS] is a pointer to an ARRAY, which is a distinct type from T** (pointer to pointer); they are not interchangeable.",
+        "Incorrect — this technique IS dynamically allocated (via malloc/new), unlike a true stack array; the notes present it as a heap-allocatable alternative with fixed column count."
+      ],
+      "relatedConcepts": ["pointer to array", "Technique 2"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-004",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Technique 3 Overview",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "How does Technique 3 (array of row pointers) typically allocate its storage?",
+      "code": "int **m = (int **)malloc(rows * sizeof *m);\nfor (size_t r = 0; r < rows; ++r)\n    m[r] = (int *)malloc(cols * sizeof(int));",
+      "options": [
+        "One single malloc call for the entire rows*cols block",
+        "One malloc for an array of 'rows' pointers, plus a SEPARATE malloc call for each row's data — rows may end up scattered in non-adjacent memory",
+        "No allocation is needed; rows live on the stack",
+        "A single calloc call that zero-fills everything in one step"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Technique 3 allocates one block of 'rows' pointers, then loops to allocate each row's data separately. Because each row comes from its own malloc call, rows are not guaranteed to be adjacent in memory — unlike Technique 1's single contiguous block.",
+      "optionExplanations": [
+        "Incorrect — that single-block approach describes Technique 1, not Technique 3.",
+        "Correct — this matches the shown allocation pattern: one malloc for the pointer table, plus one malloc per row.",
+        "Incorrect — Technique 3 specifically relies on heap allocation via malloc, not stack storage.",
+        "Incorrect — the shown code uses separate malloc calls in a loop, not a single calloc call."
+      ],
+      "relatedConcepts": ["array of row pointers", "Technique 3", "per-row allocation"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-005",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Technique 3 vs 4",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or false: Technique 4 (pointer to pointer, T**) uses the same underlying memory layout as Technique 3 (array of row pointers); the difference is mainly emphasis in declarations and signatures.",
+      "code": "// Technique 3 style: int *rows[]\n// Technique 4 style: int **matrix",
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes explicitly state that Technique 4 is 'the same layout as technique 3: a pointer object whose type is pointer to pointer to T'; the difference is emphasis in declarations and function signatures (int **matrix vs int *rows[]), not the actual memory structure.",
+      "optionExplanations": [
+        "Correct — the notes explicitly describe Techniques 3 and 4 as sharing the same layout, differing mainly in declaration style/emphasis.",
+        "Incorrect — this contradicts the notes, which state the layouts are the same between Techniques 3 and 4."
+      ],
+      "relatedConcepts": ["Technique 3 vs Technique 4", "row-pointer layout"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-006",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Contiguity Comparison",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "Which techniques produce a fully contiguous memory block, and which do not?",
+      "code": "",
+      "options": [
+        "Technique 1 (flat) and Technique 2 (pointer to array) are contiguous; Technique 3 (row pointers) and Technique 4 (T**) are not contiguous (rows may be scattered)",
+        "All four techniques are equally contiguous",
+        "Only Technique 4 is contiguous; the rest are scattered",
+        "Contiguity depends only on the compiler, not the technique chosen"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Per the notes' comparison table: Technique 1 (one pointer, flat) and Technique 2 (pointer to array) are contiguous. Technique 3 (array of row pointers) and Technique 4 (pointer to pointer) are not guaranteed contiguous, since each row typically comes from a separate allocation.",
+      "optionExplanations": [
+        "Correct — this exactly matches the notes' quick comparison table of contiguity by technique.",
+        "Incorrect — Techniques 3 and 4 are explicitly marked 'No' for contiguous in the notes' comparison table.",
+        "Incorrect — Technique 4 shares Technique 3's layout and is explicitly marked non-contiguous.",
+        "Incorrect — contiguity is a structural property of the chosen allocation technique (single block vs. per-row blocks), not an incidental compiler behavior."
+      ],
+      "relatedConcepts": ["contiguous vs scattered memory", "technique comparison table"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-007",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Jagged Arrays",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which layout naturally supports rows of different lengths (a 'jagged' or 'ragged' array)?",
+      "code": "size_t len[] = {3, 5, 2};\nint **jagged = (int **)malloc(3 * sizeof *jagged);\nfor (size_t r = 0; r < 3; ++r)\n    jagged[r] = (int *)malloc(len[r] * sizeof(int));",
+      "options": [
+        "int *flat with a fixed cols value",
+        "int m[3][4] on the stack",
+        "int ** with a separate malloc call per row",
+        "int (*m)[4] with rows=3"
+      ],
+      "correctAnswer": 2,
+      "explanation": "With int**, each m[r] is independently allocated, so row lengths can differ freely — that's exactly what enables jagged arrays. Flat (Technique 1), stack 2D arrays, and pointer-to-fixed-array (Technique 2) all assume a single, uniform column width for every row.",
+      "optionExplanations": [
+        "Incorrect — a flat buffer assumes one fixed cols value for every row; it cannot represent variable-length rows without extra bookkeeping.",
+        "Incorrect — a stack 2D array has one fixed column count (4) across all rows by definition.",
+        "Correct — per-row malloc calls with int** let each row have an independently chosen length.",
+        "Incorrect — COLS is baked into the pointer-to-array type itself, forcing every row to have the same width (4)."
+      ],
+      "relatedConcepts": ["jagged arrays", "int** flexibility"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-008",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Cache Locality",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which technique usually gives the best cache locality when scanning an entire row?",
+      "code": "",
+      "options": [
+        "One pointer (flat contiguous)",
+        "Separate malloc per row only (Technique 3/4)",
+        "Either is always identical in cache performance",
+        "Pointer to array with COLS=100 only, and no other technique"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Technique 1 stores all elements in one contiguous region, so scanning a row hits sequential addresses in memory — ideal for CPU cache lines. Per-row allocations (Technique 3/4) may scatter rows across memory, hurting locality between (though not necessarily within) rows.",
+      "optionExplanations": [
+        "Correct — a single contiguous slab of memory gives the best sequential access pattern for cache performance.",
+        "Incorrect — separately allocated rows may be scattered in memory, generally giving worse cache locality across rows than one contiguous block.",
+        "Incorrect — the notes explicitly rate these differently: 'Excellent' for contiguous techniques vs. 'Good per row; rows may be far apart' for row-pointer techniques.",
+        "Incorrect — Technique 2 (pointer to array) is also explicitly rated 'Excellent' for cache-friendly row scans, not just a specific COLS value."
+      ],
+      "relatedConcepts": ["cache locality", "contiguous memory performance"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-009",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Freeing Order",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "For Technique 3/4 (int**), what is the correct order of operations to free the matrix without leaking memory?",
+      "code": "void free_matrix(int **m, size_t rows) {\n    if (!m) return;\n    for (size_t r = 0; r < rows; ++r)\n        free(m[r]);\n    free(m);\n}",
+      "options": [
+        "Free m first, then loop to free each m[r]",
+        "Free each row (m[r]) first in a loop, then free the row-pointer array (m) itself last",
+        "Order does not matter as long as both free(m[r]) and free(m) are eventually called",
+        "Only free(m) is needed; it automatically releases all rows too"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Each row is a separate allocation that free(m) knows nothing about. You must free each row individually first (while you still have access to their addresses via m[r]), then free the row-pointer array m itself last — the exact order shown in the code.",
+      "optionExplanations": [
+        "Incorrect — freeing m first destroys your only way to reach the individual rows, leaking all of them.",
+        "Correct — rows must be freed first (while still reachable via m), then the pointer-table array m itself.",
+        "Incorrect — order DOES matter: freeing m before the rows loses the addresses needed to free those rows, causing leaks.",
+        "Incorrect — free(m) only releases the block of pointers itself; it has no knowledge of the separately-allocated rows those pointers reference."
+      ],
+      "relatedConcepts": ["freeing order", "children before parent"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-010",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Hybrid Approach",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What is the key idea behind the 'hybrid: contiguous block + row pointer table' approach?",
+      "code": "int **alloc_contiguous(size_t rows, size_t cols) {\n    int **m = (int **)malloc(rows * sizeof *m);\n    int *data = (int *)malloc(rows * cols * sizeof *data);\n    for (size_t r = 0; r < rows; ++r)\n        m[r] = data + r * cols;\n    return m;\n}",
+      "options": [
+        "It allocates every row separately, just like Technique 3, with no real difference",
+        "It combines one single contiguous data block (for cache-friendly access and a single free) with a separate small row-pointer table whose entries just point into that one block — giving m[r][c] syntax without per-row allocations",
+        "It avoids needing any pointer table at all",
+        "It requires no memory allocation whatsoever"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The hybrid approach allocates ONE contiguous data block (rows*cols elements) for cache-friendly access, plus a small array of row pointers (m) whose entries are computed as 'data + r*cols' — pointing into that single block rather than to separately malloc'd rows. This gives the convenient m[r][c] syntax of Technique 3/4 while keeping the cache benefits of Technique 1, at the cost of managing two allocations (data and m) instead of one.",
+      "optionExplanations": [
+        "Incorrect — the hybrid specifically avoids per-row allocations; row pointers point into one shared contiguous data block instead.",
+        "Correct — this matches the notes' description: 'one data block, but m[i][j] syntax via row pointers into the block'.",
+        "Incorrect — the hybrid still uses a row-pointer table (m); that's precisely what gives it the convenient subscript syntax.",
+        "Incorrect — two allocations are still required here: one for the data block and one for the row-pointer table m."
+      ],
+      "relatedConcepts": ["hybrid contiguous + row-pointer approach"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-011",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Technique 1 Function Signature",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is missing from this function that processes a Technique 1 flat matrix?",
+      "code": "void fill(int *m, size_t rows) {\n    for (size_t r = 0; r < rows; ++r)\n        for (size_t c = 0; c < /* ??? */; ++c)\n            m[r * /* ??? */ + c] = 0;\n}",
+      "options": [
+        "Nothing — a flat int* carries its column count implicitly, derivable via sizeof",
+        "'cols' must be passed explicitly as a parameter — a flat int* pointer type does not encode the column count anywhere, unlike Technique 2's pointer-to-array type",
+        "Only 'rows' needs to be passed; cols always equals rows for valid matrices",
+        "The function should take an int** parameter instead to recover cols automatically"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A plain int* carries no information about how the flat data is logically divided into rows and columns. Technique 1's whole trade-off is that cols must always be passed explicitly as a parameter (unlike Technique 2's int (*)[COLS], which bakes the column count into the type).",
+      "optionExplanations": [
+        "Incorrect — sizeof(int*) only tells you the pointer's own size (e.g., 8 bytes on 64-bit); it has no relationship to the matrix's logical column count.",
+        "Correct — this matches the notes' explicit con of Technique 1: 'must always pass cols for indexing' since the flat pointer type carries no such information.",
+        "Incorrect — rows and cols are independent dimensions; nothing requires them to be equal, and there's no rule assuming that.",
+        "Incorrect — switching to int** would be a completely different technique (3/4) with a different memory layout, not a fix for recovering 'cols' for a flat buffer."
+      ],
+      "relatedConcepts": ["Technique 1 cols parameter requirement", "flat pointer lacks type-level info"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-012",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Technique 2 Limitation",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "What is the main limitation of Technique 2 (T (*m)[COLS]) compared to Technique 1?",
+      "code": "#define COLS 4\nvoid print_mat(int (*m)[COLS], size_t rows) { /* ... */ }",
+      "options": [
+        "It cannot be allocated dynamically at all",
+        "COLS must be a compile-time constant baked into the pointer type; changing the number of columns requires a different type (and often different code), unlike Technique 1 where cols is just a runtime parameter",
+        "It is always slower than Technique 1 due to extra indirection",
+        "It does not support m[row][col] syntax"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state Technique 2's con directly: 'Column count must be compile-time constant for the pointer type; resizing columns changes the type.' This is the trade-off for getting native m[row][col] syntax — Technique 1 avoids this constraint by passing cols as a runtime parameter, at the cost of manual index math.",
+      "optionExplanations": [
+        "Incorrect — Technique 2 is explicitly shown being dynamically allocated via malloc (or new[] in C++); it is not limited to stack-only use.",
+        "Correct — this matches the notes' stated con: COLS is fixed in the type, unlike Technique 1's runtime cols parameter.",
+        "Incorrect — Technique 2 is explicitly rated 'Excellent' for cache-friendly performance, same as Technique 1, since it is also contiguous.",
+        "Incorrect — Technique 2's whole appeal is that it DOES support native m[row][col] syntax, unlike Technique 1's manual index math."
+      ],
+      "relatedConcepts": ["Technique 2 compile-time COLS constraint"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-013",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Contiguity of int**",
+      "difficulty": "medium",
+      "type": "true-false",
+      "question": "True or false: 'int**' with one separate malloc per row always stores all matrix data in one contiguous chunk of memory.",
+      "code": "int **m = (int **)malloc(rows * sizeof *m);\nfor (size_t r = 0; r < rows; ++r)\n    m[r] = (int *)malloc(cols * sizeof(int));",
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "'int (*m)[COLS]' (Technique 2) is contiguous because it is one allocation. But 'int**' with one separate malloc call per row is generally NOT one contiguous data region — each row is an independent heap allocation that the allocator may place anywhere, with no guarantee of adjacency between rows.",
+      "optionExplanations": [
+        "Incorrect — separate malloc calls per row give the allocator no obligation to place rows adjacently; contiguity across rows is not guaranteed.",
+        "Correct — per-row malloc allocations are generally scattered, not one contiguous block, unlike Technique 1 or 2."
+      ],
+      "relatedConcepts": ["int** non-contiguity", "per-row allocation"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-014",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Partial Allocation Failure",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "Why does this allocator free already-allocated rows before returning NULL on a mid-loop failure?",
+      "code": "int **alloc_matrix(size_t rows, size_t cols) {\n    int **m = (int **)malloc(rows * sizeof *m);\n    if (!m) return NULL;\n    for (size_t r = 0; r < rows; ++r) {\n        m[r] = (int *)malloc(cols * sizeof(int));\n        if (!m[r]) {\n            for (size_t k = 0; k < r; ++k) free(m[k]);\n            free(m);\n            return NULL;\n        }\n    }\n    return m;\n}",
+      "options": [
+        "It is unnecessary defensive code; failed allocations clean up after themselves automatically",
+        "Without this cleanup, rows 0..r-1 (which succeeded before row r failed) would become unreachable once the function returns NULL, leaking every row that was already allocated before the failure",
+        "The cleanup loop is a bug; it should free m[r] as well, even though it was never successfully allocated",
+        "This pattern is only needed in C++, not in C"
+      ],
+      "correctAnswer": 1,
+      "explanation": "If row r's malloc fails partway through the loop, rows 0 through r-1 were already successfully allocated and are referenced only by m[0..r-1]. If the function simply returned NULL without cleanup, the caller would have no way to reach or free those already-allocated rows (since the caller never received 'm'), leaking all of them. The inner cleanup loop ('for k < r') frees exactly those successfully-allocated rows before releasing m itself and returning failure.",
+      "optionExplanations": [
+        "Incorrect — a failed malloc call (m[r] == NULL) does not, by itself, clean up EARLIER successful allocations; that cleanup must be done explicitly, which is exactly what this loop does.",
+        "Correct — this is exactly 'unwinding already-allocated rows before returning failure', explicitly called out as necessary in the notes' Ownership callout.",
+        "Incorrect — m[r] itself is NULL (the failed allocation) at this point; there is nothing to free for row r, only for rows 0..r-1 which succeeded.",
+        "Incorrect — this partial-failure cleanup concern applies to C allocation patterns using malloc/free just as much as to any other language; it is a general resource-management principle, not C++-specific."
+      ],
+      "relatedConcepts": ["partial allocation failure cleanup", "leak prevention on error path"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-015",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Choosing a Technique",
+      "difficulty": "medium",
+      "type": "practical-scenario",
+      "question": "You need to represent small, fixed-size 3×3 rotation matrices used heavily in a performance-critical rendering loop, where column count never changes. Which technique fits best per the notes' decision guide?",
+      "code": "",
+      "options": [
+        "Technique 3 (array of row pointers), for maximum flexibility",
+        "Technique 2 (pointer to array, fixed COLS) — ideal for 'fixed small column width (e.g. 3×3 rotation matrices)' per the notes' explicit decision guide",
+        "Technique 4 (int**), since it's 'most common in teaching'",
+        "There is no appropriate technique for fixed-size matrices"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' explicit decision guide states: 'Fixed small column width (e.g. 3×3 rotation matrices)? → Technique 2.' Since COLS (3) never changes and performance matters, baking the column count into the pointer-to-array type and keeping contiguous, cache-friendly storage is the right fit.",
+      "optionExplanations": [
+        "Incorrect — Technique 3's flexibility (jagged rows, runtime column count) is unnecessary overhead here, and it has worse cache locality than Technique 2.",
+        "Correct — this matches the notes' decision guide exactly for fixed small column widths like 3×3 matrices.",
+        "Incorrect — being 'common in teaching' does not make Technique 4 the best FIT for this specific performance-critical, fixed-size scenario; the notes recommend Technique 2 here.",
+        "Incorrect — Technique 2 is explicitly presented as well-suited to exactly this scenario."
+      ],
+      "relatedConcepts": ["technique decision guide", "fixed small matrices"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-dyn2d-016",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Stack 2D Array vs int**",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this attempt to pass a stack 2D array to a function expecting int**?",
+      "code": "void bad(int **m) {\n    printf(\"%d\", m[1][2]);\n}\n\nint grid[3][4] = { {1,2,3,4}, {5,6,7,8}, {9,10,11,12} };\nbad(grid);   // does this work?",
+      "options": [
+        "Yes — stack 2D arrays always decay directly to int**",
+        "No — a stack 2D array like grid decays to int (*)[4] (pointer to its row type), not int**; int** expects an array of separately-allocated row pointers, a fundamentally different layout — this is a type mismatch",
+        "It works, but only for arrays with exactly 3 rows",
+        "It works, but m[1][2] will silently evaluate to 0"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This is the same warning repeated across the notes (also seen in the arrays and pointers lessons): 'A 2D stack array is one block; int** is an array of row pointers — different layout.' grid decays to int (*)[4], which is not the same type as int**, so this call does not compile without an incorrect cast, and even then would misinterpret memory.",
+      "optionExplanations": [
+        "Incorrect — stack 2D arrays decay to 'pointer to row array' (int (*)[COLS]), not to int**; this is a persistent and common misconception.",
+        "Correct — this matches the explicit 'Wrong pattern' warning repeated throughout the notes about int** vs 2D stack arrays.",
+        "Incorrect — the row count (3) is unrelated to the fundamental type mismatch between int (*)[4] and int**.",
+        "Incorrect — this is a compile-time type error, not a runtime issue that silently produces 0; the code does not compile as written."
+      ],
+      "relatedConcepts": ["stack 2D array vs int** mismatch", "cross-topic consistency with pointers/arrays notes"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-dyn2d-017",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Double Indirection Semantics",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "For a Technique 3/4 matrix declared as 'int** m', what does the expression 'm[r][c]' actually compile down to?",
+      "code": "int **m;\n// m[r][c] compiles as...?",
+      "options": [
+        "A single pointer dereference, since m[r][c] is treated as one flat array access",
+        "(*(*(m + r) + c)) — two separate levels of indirection: first find row r's pointer, then index into that row",
+        "r * c, a simple multiplication with no pointer indirection at all",
+        "It is illegal syntax for int** and requires a cast first"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly trace this: 'm[r][c] compiles as (*(*(m + r) + c)) — two indirections.' First, 'm + r' finds the address of the r-th row pointer, '*(m+r)' dereferences to get that row's int* (i.e., m[r]), then '+ c' and a final dereference reaches the actual element at column c.",
+      "optionExplanations": [
+        "Incorrect — int** access genuinely requires two separate pointer dereferences (double indirection), not a single flat lookup.",
+        "Correct — this matches the notes' explicit tracer step describing m[r][c] as (*(*(m+r)+c)).",
+        "Incorrect — there's no simple arithmetic shortcut; m[r][c] genuinely performs two pointer dereferences to locate the element.",
+        "Incorrect — m[r][c] is perfectly valid, standard syntax for an int** matrix; no cast is required."
+      ],
+      "relatedConcepts": ["double indirection", "m[r][c] expansion"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-018",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Technique 2 Heap Allocation Cast",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "Why is the explicit cast '(int (*)[COLS])' needed in this Technique 2 heap allocation in C?",
+      "code": "#define COLS 4\nint (*m)[COLS] = (int (*)[COLS])malloc(rows * sizeof *m);",
+      "options": [
+        "It is purely stylistic; malloc's return type already matches int (*)[COLS] exactly",
+        "malloc returns void*, which converts implicitly to any object pointer type in C, so the cast is actually optional (though common for clarity and required in C++); either way, it ensures 'm' is correctly typed as 'pointer to an array of COLS ints' rather than treated as something else",
+        "The cast is required because malloc cannot otherwise allocate the correct number of bytes",
+        "Without the cast, the code allocates rows*COLS pointers instead of rows*COLS ints"
+      ],
+      "correctAnswer": 1,
+      "explanation": "malloc always returns void*. In C, void* converts implicitly to any object pointer type, so the cast here is technically optional in C (though many style guides still include it for clarity, and it becomes mandatory in C++ since C++ disallows the implicit conversion). The byte COUNT is determined separately, by 'rows * sizeof *m' (sizeof one row object, COLS ints), which is unaffected by the cast — the cast just affects how the resulting pointer's TYPE is interpreted.",
+      "optionExplanations": [
+        "Incorrect — malloc's actual return type is void*, not int (*)[COLS]; some conversion (implicit or explicit) is involved regardless.",
+        "Correct — this captures the nuance: implicit conversion works in C (making the cast optional there), the cast clarifies/ensures the correct pointer type, and it's required in C++.",
+        "Incorrect — the byte count allocated is governed entirely by 'rows * sizeof *m', independent of whether you cast the resulting void* or not.",
+        "Incorrect — 'sizeof *m' is sizeof(int[COLS]) — the size of one row of COLS ints — not the size of a pointer; the allocation already targets the correct byte count for row data."
+      ],
+      "relatedConcepts": ["void* to typed pointer conversion", "malloc cast requirement differences"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-019",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Freeing Order Violation",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What goes wrong if the freeing order is reversed, as shown here?",
+      "code": "void free_matrix_wrong(int **m, size_t rows) {\n    free(m);                        /* freed first! */\n    for (size_t r = 0; r < rows; ++r)\n        free(m[r]);                /* using m after it was freed */\n}",
+      "options": [
+        "Nothing changes; order of free() calls never matters",
+        "free(m) releases the row-pointer array first, making every subsequent 'm[r]' access a use-after-free (reading through a dangling pointer), which is undefined behavior — and even if the values 'happen' to still be readable, this is not guaranteed and the row memory is likely already leaked/corrupted",
+        "This is actually the more efficient order and should be preferred",
+        "This only fails if rows is 0"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Once free(m) runs, 'm' itself is a dangling pointer (the memory holding the row pointers has been released back to the allocator). The subsequent loop reads m[r] through this dangling pointer — a use-after-free, undefined behavior. Practically, this also likely leaks the individual row blocks, since their addresses were only reachable via m, which is now invalid to read. The correct order (rows first, then m) is exactly what the notes emphasize: 'children before parent.'",
+      "optionExplanations": [
+        "Incorrect — this reverses the notes' explicit correct ordering ('Free each m[r], then free(m)'); reversing it is a genuine, serious bug.",
+        "Correct — freeing m before reading m[r] in the loop is a use-after-free, and the row blocks become unreachable/leaked as a result.",
+        "Incorrect — this is not a valid optimization; it is undefined behavior with real correctness and leak consequences, not a performance improvement.",
+        "Incorrect — this bug occurs for any rows > 0 (where the loop body actually executes and reads from the now-dangling m); it is not conditioned on rows being exactly 0."
+      ],
+      "relatedConcepts": ["use-after-free in cleanup", "freeing order violation"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-020",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Hybrid Cleanup",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "For the hybrid (contiguous block + row pointer table) approach, how many free() calls are needed, and why?",
+      "code": "int **m = (int **)malloc(rows * sizeof *m);\nint *data = (int *)malloc(rows * cols * sizeof *data);\nfor (size_t r = 0; r < rows; ++r)\n    m[r] = data + r * cols;\n\n/* cleanup: */\nfree(data);\nfree(m);",
+      "options": [
+        "'rows' calls, one per row, exactly like Technique 3/4",
+        "Exactly two calls: free(data) for the single contiguous data block, and free(m) for the row-pointer table — NOT one free per row, since the row pointers (m[r]) were never individually malloc'd; they merely point into 'data'",
+        "Only one call, free(m), is ever needed",
+        "Zero calls, since the hybrid approach uses stack memory only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In the hybrid approach, only TWO real allocations exist: 'm' (the row-pointer table) and 'data' (the single contiguous block). The individual m[r] values are just computed addresses ('data + r*cols') pointing INTO the 'data' block — they were never separately malloc'd, so calling free(m[r]) for each row would be incorrect (freeing the same underlying 'data' block multiple times at different offsets, which is undefined behavior). The notes explicitly state: 'Free: free(data); free(m); — not per-row.'",
+      "optionExplanations": [
+        "Incorrect — this is explicitly called out as the WRONG approach for the hybrid: 'not per-row', since the rows were never individually allocated.",
+        "Correct — this matches the notes' explicit guidance: exactly two free() calls, for data and m, not one per row.",
+        "Incorrect — freeing only m would leak the entire contiguous 'data' block, which is a separate allocation that m does not own or reference for freeing purposes.",
+        "Incorrect — both m and data are heap-allocated via malloc in this example; this is not a stack-only approach and does require explicit cleanup."
+      ],
+      "relatedConcepts": ["hybrid approach cleanup", "exactly two allocations"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-021",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Struct-Based Partial Failure",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Trace what happens when matrix_create fails to allocate row 2 (0-indexed) out of 5 requested rows. What is the final state of M.data, and why is matrix_destroy safe to call on the partially-built result?",
+      "code": "typedef struct { int **data; size_t rows, cols; } Matrix;\n\nstatic void matrix_destroy(Matrix *M) {\n    if (!M || !M->data) return;\n    for (size_t r = 0; r < M->rows; ++r)\n        free(M->data[r]);\n    free(M->data);\n    M->data = NULL;\n    M->rows = M->cols = 0;\n}\n\nstatic Matrix matrix_create(size_t rows, size_t cols) {\n    Matrix M = { NULL, rows, cols };\n    M.data = (int **)calloc(rows, sizeof *M.data);\n    if (!M.data) return M;\n    for (size_t r = 0; r < rows; ++r) {\n        M.data[r] = (int *)calloc(cols, sizeof *M.data[r]);\n        if (!M.data[r]) {\n            matrix_destroy(&M);\n            return (Matrix){0};\n        }\n    }\n    return M;\n}",
+      "options": [
+        "matrix_destroy(&M) would crash because rows 2-4 of M.data are still NULL (never successfully allocated)",
+        "It is safe: M.data uses calloc, so unallocated row slots (rows 2-4) are already zero-initialized to NULL, and free(NULL) is explicitly well-defined as a safe no-op — so matrix_destroy's loop can safely call free on every slot, whether successfully allocated or still NULL",
+        "matrix_create leaks M.data because matrix_destroy is never actually called in this version",
+        "This code is functionally identical to using malloc instead of calloc for M.data"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Using calloc (not malloc) for M.data is the key design choice: calloc zero-initializes every pointer slot, so any row NOT yet successfully allocated (rows 2, 3, 4 in this scenario) is reliably NULL, not garbage. matrix_destroy's cleanup loop calls free(M.data[r]) for every r up to M.rows (note: M.rows was set to the ORIGINAL requested rows count before the loop, since M = {NULL, rows, cols} sets rows immediately) — including the still-NULL slots. Since free(NULL) is a well-defined, safe no-op (per the notes' earlier quiz), this cleanup is entirely safe, correctly freeing rows 0-1 (which succeeded) and harmlessly no-op'ing on rows 2-4 (which were never allocated).",
+      "optionExplanations": [
+        "Incorrect — calling free() on a NULL pointer is explicitly safe and well-defined (a no-op), not a crash; this is precisely why calloc's zero-initialization makes this cleanup pattern safe.",
+        "Correct — calloc's zero-fill guarantees unallocated slots are NULL, and free(NULL) being a safe no-op means the uniform cleanup loop in matrix_destroy works correctly on a partially-built matrix.",
+        "Incorrect — matrix_create DOES call matrix_destroy(&M) explicitly inside the failure branch ('if (!M.data[r]) { matrix_destroy(&M); ... }'), so cleanup does happen.",
+        "Incorrect — using malloc instead of calloc would leave unallocated row slots as indeterminate garbage pointers (not NULL), making the same free() loop in matrix_destroy itself undefined behavior when it hits those garbage values."
+      ],
+      "relatedConcepts": ["calloc zero-fill for safe cleanup", "free(NULL) safety", "partial failure unwinding"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-022",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Comprehensive Technique Comparison",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "A colleague must choose between all four techniques for a new project with unknown future requirements. Which comprehensive comparison is accurate?",
+      "code": "",
+      "options": [
+        "All four techniques are functionally and performance-wise interchangeable; the choice is purely a matter of personal taste",
+        "Technique 1 (flat) and 2 (pointer-to-array) are contiguous with excellent cache locality but require, respectively, manual index math with a runtime cols parameter (1) or a compile-time-fixed COLS baked into the type (2); Techniques 3 (row pointers) and 4 (T**, same layout as 3) are non-contiguous with good-per-row cache behavior but uniquely support jagged/ragged rows of differing lengths, at the cost of many small allocations and more failure/cleanup paths",
+        "Only Technique 1 supports jagged rows; the others all require uniform row widths",
+        "Technique 2 is the only technique that can be allocated on the heap; the others are stack-only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This synthesizes the full comparison table and pros/cons sections: contiguity and cache locality favor Techniques 1 and 2 (with Technique 1 trading compile-time type safety for runtime flexibility in cols, and Technique 2 doing the reverse); Techniques 3/4 sacrifice contiguity and add allocation overhead/failure-path complexity, but uniquely enable jagged rows where each row can have an independent length — something none of the contiguous techniques can do without extra bookkeeping.",
+      "optionExplanations": [
+        "Incorrect — the notes present a detailed, technique-by-technique comparison precisely because they are NOT interchangeable; each has distinct trade-offs in contiguity, syntax, and flexibility.",
+        "Correct — this accurately synthesizes the full trade-off landscape across contiguity, cache behavior, column-count flexibility, and jagged-row support from the notes.",
+        "Incorrect — it is Techniques 3/4 (not Technique 1) that uniquely support jagged/ragged rows; Technique 1 assumes one uniform cols value for the whole flat buffer.",
+        "Incorrect — all four techniques are shown being dynamically (heap) allocated in the notes' example code; Technique 2 is not uniquely heap-capable, nor are the others stack-only."
+      ],
+      "relatedConcepts": ["comprehensive technique trade-offs", "contiguity vs jaggedness vs type-safety"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-dyn2d-023",
+      "subject": "Both",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Address Stride Comparison",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "For a 3×4 matrix with 4-byte ints, compare the 'stride' (address difference) between element [0][3] and element [1][0] under Technique 1 (flat, base address 0x1000) versus Technique 3/4 (separately malloc'd rows, each row's base address is unpredictable).",
+      "code": "// Technique 1: m = (int*)malloc(12 * sizeof(int)); base = 0x1000\n// Technique 3/4: m[0] and m[1] come from SEPARATE malloc calls",
+      "options": [
+        "Both techniques guarantee the exact same, predictable stride between [0][3] and [1][0]",
+        "Technique 1: the stride is exactly sizeof(int) = 4 bytes, since [0][3] (flat index 3) and [1][0] (flat index 4) are adjacent in the one contiguous block; Technique 3/4: the stride between row 0's last element and row 1's first element is NOT predictable at all — it depends entirely on where the heap allocator happened to place each independently-malloc'd row",
+        "Technique 1 has unpredictable stride, while Technique 3/4 guarantees a small, fixed stride",
+        "Neither technique has any defined relationship between [0][3] and [1][0]"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In Technique 1's single contiguous block, [0][3] is flat index 3 (address 0x1000 + 3*4 = 0x100C) and [1][0] is flat index 4 (address 0x1000 + 4*4 = 0x1010) — exactly 4 bytes apart (sizeof(int)), since row-major layout places them back-to-back with no gap. In Technique 3/4, row 0 and row 1 come from independent malloc calls; the heap allocator offers no guarantee about their relative placement, so the 'stride' between the end of row 0 and the start of row 1 is effectively unpredictable and may be arbitrarily large or even negative in address terms.",
+      "optionExplanations": [
+        "Incorrect — this is precisely the distinction the exercise in the notes asks students to investigate: 'show stride between [0][3] and [1][0] for each' technique, implying they differ.",
+        "Correct — Technique 1 guarantees a tight, predictable 4-byte stride due to contiguous row-major layout, while Technique 3/4's inter-row stride depends on unpredictable allocator placement.",
+        "Incorrect — this reverses the actual guarantees; it is Technique 1 that has the small, predictable stride, and Technique 3/4 that is unpredictable.",
+        "Incorrect — Technique 1 DOES have a precisely defined relationship (exactly sizeof(int) apart) due to its row-major contiguous guarantee."
+      ],
+      "relatedConcepts": ["inter-row address stride", "contiguous vs scattered row placement"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-024",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Missing Cleanup Bug",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "This simplified allocator omits the partial-failure cleanup seen elsewhere in the notes. What goes wrong if row 2's malloc fails?",
+      "code": "int **alloc_matrix_buggy(size_t rows, size_t cols) {\n    int **m = (int **)malloc(rows * sizeof *m);\n    if (!m) return NULL;\n    for (size_t r = 0; r < rows; ++r) {\n        m[r] = (int *)malloc(cols * sizeof(int));\n        if (!m[r]) {\n            return NULL;   /* missing cleanup of rows 0..r-1 and of m itself */\n        }\n    }\n    return m;\n}",
+      "options": [
+        "There is no bug; returning NULL always implies the allocator cleaned everything up automatically",
+        "Returning NULL directly on failure abandons every previously succeeded allocation: rows 0..r-1 (already malloc'd) and the row-pointer array m itself all become unreachable the instant the function returns, leaking all of that memory",
+        "This only leaks memory if cols is very large",
+        "The fix is to call free(m[r]) before returning, even though m[r] is NULL"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The caller only ever receives the function's return value — here, NULL on failure. Since 'm' and 'm[0]'..'m[r-1]' (all successfully allocated before the failure) are local variables, once the function returns without freeing them, nothing in the program references them anymore. That is a textbook memory leak of every row allocated before the failure point, plus the row-pointer array m itself. This is exactly why the notes' working examples include an inner cleanup loop before returning NULL.",
+      "optionExplanations": [
+        "Incorrect — returning NULL conveys failure to the caller but does nothing to free memory that was already successfully allocated inside the function; nothing here does that cleanup automatically.",
+        "Correct — every row allocated before the failing one, plus the row-pointer array m, becomes unreachable and leaks once the function returns NULL without cleanup.",
+        "Incorrect — the leak occurs regardless of cols' size; it's about the NUMBER of already-succeeded row allocations (0..r-1) and the m array itself being abandoned, not the size of any individual allocation.",
+        "Incorrect — freeing m[r] (which is NULL, the just-failed allocation) is pointless since there's nothing allocated there; the real fix is to free rows 0..r-1 and m itself, as shown in the notes' corrected version."
+      ],
+      "relatedConcepts": ["missing partial-failure cleanup", "leak of successfully-allocated rows"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-dyn2d-025",
+      "subject": "C",
+      "topic": "Dynamic 2D Arrays",
+      "subtopic": "Forgotten Row in Free Loop",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "How should the bug in this cleanup function be classified, and what is its consequence?",
+      "code": "void free_matrix_off_by_one(int **m, size_t rows) {\n    if (!m) return;\n    for (size_t r = 0; r < rows - 1; ++r)   /* off-by-one: skips the last row! */\n        free(m[r]);\n    free(m);\n}",
+      "options": [
+        "This is a compile-time error since the loop bound is 'incorrect'",
+        "This is a memory leak: the loop condition 'r < rows - 1' skips freeing the LAST row (index rows-1) entirely — that row's heap block becomes unreachable once 'm' itself is freed, since m was the only thing referencing it",
+        "This is a double free, since the last row gets freed twice",
+        "There is no real consequence, since free(m) also frees all remaining rows automatically"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The loop condition 'r < rows - 1' means the loop runs for r = 0 .. rows-2, never reaching r = rows-1. That means the LAST row's block (m[rows-1]) is never passed to free(). Once 'free(m)' runs afterward, the only reference to that last row's address is gone, and that heap block is now unreachable forever — a classic memory leak caused by 'forgetting one row in the free loop,' exactly as the notes warn: 'easy to forget one row in free loop.'",
+      "optionExplanations": [
+        "Incorrect — 'rows - 1' is syntactically valid arithmetic; this compiles fine. The problem is a logical/semantic off-by-one bug, not a compile error.",
+        "Correct — the last row is never freed due to the off-by-one loop bound, and it becomes unreachable (leaked) once m itself is freed.",
+        "Incorrect — the last row is never freed at all in this code (not even once), so there is no double free; the bug is an omission, not a repetition.",
+        "Incorrect — free(m) only releases the block of POINTERS (the row-pointer table) itself; it has no mechanism to also free the separate heap blocks that those pointers reference."
+      ],
+      "relatedConcepts": ["off-by-one in cleanup loop", "forgotten row leak"],
+      "sourceTopic": "Dynamic 2D Arrays",
+      "sourceFile": "3.6-Dynamic-2D-Arrays.html",
+      "languageStandard": "C11"
+    }
+  ]
+}

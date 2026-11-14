@@ -1,0 +1,887 @@
+{
+  "topicId": "t08",
+  "topic": "Control Flow",
+  "subject": "Both",
+  "sourceFile": "2.3-Notes2026-ControlFlow.html",
+  "questions": [
+    {
+      "id": "cpp-controlflow-001",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "If-Else Rules",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "How many `else` statements can a single `if` / `else if` chain have?",
+      "code": null,
+      "options": ["None at all", "At most one (it's optional, but only one is allowed)", "Unlimited", "Exactly two"],
+      "correctAnswer": 1,
+      "explanation": "The notes' general rules state: 'else statement is optional, you can have only one else statement.' An if-chain with two else blocks in a row is explicitly marked invalid.",
+      "optionExplanations": [
+        "Incorrect — else is optional, meaning zero is allowed, but the question asks for the maximum, which is one.",
+        "Correct — the notes state else is optional but limited to exactly one per if-chain.",
+        "Incorrect — the notes explicitly mark a chain with two else blocks as '❌ Not allowed'.",
+        "Incorrect — two else blocks in the same chain is explicitly disallowed."
+      ],
+      "relatedConcepts": ["if-else chains", "selection statements"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-002",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "If-Else Rules",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: An if-chain may have zero, one, or many `else if` blocks, but at most one final `else`.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes' general rules state: 'else if statement is optional, you may have no else if, you may have one, you may have more, no limit' and 'else statement is optional, you can have only one else statement.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' general rules for if/else-if/else chains exactly.",
+        "Incorrect — the notes explicitly permit unlimited else-if blocks but cap else at one."
+      ],
+      "relatedConcepts": ["if-else-if chains", "selection statements"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-003",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "If-Else Chain Rules",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What is wrong with this code?",
+      "code": "if (x > 0) {\n    printf(\"A\");\n}\nprintf(\"Hello\");   // breaks the chain\nelse {\n    printf(\"B\");\n}",
+      "options": [
+        "Nothing is wrong; it compiles and runs normally",
+        "The `printf(\"Hello\");` statement between the if-block and the else breaks the if/else chain, causing a compile error ('else without a previous if')",
+        "The code has an infinite loop",
+        "`printf` cannot be used inside an if-block"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state rule 3 explicitly: 'No code is allowed to be written between if and else if or else', showing this exact example with the comment '// Breaks the chain'.",
+      "optionExplanations": [
+        "Incorrect — inserting a statement between the if-block and else breaks the required adjacency and causes a compile error.",
+        "Correct — this matches the notes' rule that no code may appear between an if-block and its following else if/else.",
+        "Incorrect — there is no loop at all in this code.",
+        "Incorrect — printf is used validly inside if-blocks elsewhere in the notes; that is not the issue here."
+      ],
+      "relatedConcepts": ["if-else chain rules", "compile errors"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-004",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Switch Statement Rules",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which of the following can legally be used as a `case` label's constant in a switch statement?",
+      "code": null,
+      "options": [
+        "A runtime variable such as a plain `int x;`",
+        "A compile-time constant, such as a literal or an enum value",
+        "A float literal like 3.14f",
+        "A std::string value"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' switch rules state: 'case constant can't be a variable... Case labels must be compile-time constants' and 'case constant must be integral value (integer/enum)'.",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly show `case x:` where x is a plain runtime int variable as an error.",
+        "Correct — case labels must be compile-time integral/enum constants, per the notes.",
+        "Incorrect — switch expressions and case labels must be integral/enum type; floats are not allowed.",
+        "Incorrect — std::string is not an integral type and cannot be used as a switch case label."
+      ],
+      "relatedConcepts": ["switch statement", "case labels", "compile-time constants"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-005",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Switch Statement Rules",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: A `switch` statement can only test for equality; it cannot express `<`, `>`, or `!=` comparisons.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes' rules table states: 'switch statement only tests for equality. No <, >, != . If inequalities are needed → use if-else.'",
+      "optionExplanations": [
+        "Correct — the notes explicitly restrict switch to equality checks; use if-else for inequalities.",
+        "Incorrect — the notes clearly state switch cannot express <, >, or != comparisons."
+      ],
+      "relatedConcepts": ["switch statement", "equality testing"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-006",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Switch Statement Rules",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: A switch statement supports only one `default` label, but that label may be placed anywhere within the switch body.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes' general rules state: 'Only one default is allowed' and 'default can be placed anywhere in the switch', though best practice places it at the end for clarity.",
+      "optionExplanations": [
+        "Correct — the notes confirm exactly one default is allowed, and it may be placed anywhere within the switch body.",
+        "Incorrect — the notes explicitly state both facts (single default, placement anywhere) are true."
+      ],
+      "relatedConcepts": ["switch statement", "default label"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-007",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Switch Fall-Through",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What happens if a `case` block in a switch statement has no `break` statement?",
+      "code": null,
+      "options": [
+        "It is always a compile error",
+        "Execution falls through into the following case's code, continuing to execute until a break or the end of the switch",
+        "The switch exits immediately after that case",
+        "Only the default case runs instead"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'if the break statement is not exist, the all following code will be executed until the end of the switch or until it finds a break statement without checking the case constant' — this is fall-through.",
+      "optionExplanations": [
+        "Incorrect — a missing break is legal syntax; it causes fall-through behavior, not a compile error.",
+        "Correct — this matches the notes' description of fall-through when break is omitted.",
+        "Incorrect — without break, the switch does NOT exit immediately; it continues into subsequent cases.",
+        "Incorrect — fall-through continues into the next case's code, not necessarily the default."
+      ],
+      "relatedConcepts": ["switch fall-through", "break statement"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-008",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Loop Types",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which loop is guaranteed to execute its body at least once, regardless of the condition?",
+      "code": null,
+      "options": ["for", "while", "do-while", "None of them"],
+      "correctAnswer": 2,
+      "explanation": "The notes describe do-while as an 'Exit Controlled Loop': 'the loop body will execute at least once, irrespective of whether the test condition is true or false.' for and while are entry-controlled (condition checked first).",
+      "optionExplanations": [
+        "Incorrect — for is entry-controlled; the condition is checked before the first iteration, so the body may run zero times.",
+        "Incorrect — while is entry-controlled; same reasoning as for.",
+        "Correct — do-while is exit-controlled, always running the body at least once before checking the condition.",
+        "Incorrect — do-while explicitly provides this guarantee."
+      ],
+      "relatedConcepts": ["do-while loop", "entry vs exit controlled loops"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-009",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Loop Types",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: `for` and `while` loops are entry-controlled, meaning the test condition is checked before the loop body executes.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'Entry Controlled loops: the test condition is tested before entering the loop body. For Loop and While Loop is entry-controlled loops.'",
+      "optionExplanations": [
+        "Correct — this directly matches the notes' classification of for and while as entry-controlled loops.",
+        "Incorrect — the notes explicitly classify both for and while this way."
+      ],
+      "relatedConcepts": ["for loop", "while loop", "entry-controlled loops"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-010",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "continue Statement",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What does the `continue` statement do inside a loop?",
+      "code": null,
+      "options": [
+        "Exits the loop entirely",
+        "Skips the rest of the current iteration's body and moves to the next iteration",
+        "Restarts the loop from its very first iteration",
+        "Pauses the loop until a key is pressed"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes define continue as: 'Skips the rest of the current iteration and moves to the next.'",
+      "optionExplanations": [
+        "Incorrect — exiting the loop entirely describes `break`, not `continue`.",
+        "Correct — this matches the notes' exact definition of continue.",
+        "Incorrect — continue does not reset the loop to its first iteration; it proceeds to the next one in sequence.",
+        "Incorrect — continue has no relation to pausing for user input."
+      ],
+      "relatedConcepts": ["continue statement", "loop control"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-011",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "break Statement",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What does `break` do inside a loop?",
+      "code": null,
+      "options": [
+        "Exits only the innermost loop or switch immediately",
+        "Exits the entire enclosing function",
+        "Skips to the next iteration without exiting",
+        "Pauses the program execution"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'Exits the loop immediately' and separately clarify that 'break only exits the innermost loop, not all loops', and does not exit the enclosing function.",
+      "optionExplanations": [
+        "Correct — break exits only the nearest enclosing loop or switch.",
+        "Incorrect — exiting the entire function describes `return`, not `break`.",
+        "Incorrect — skipping to the next iteration without exiting describes `continue`, not `break`.",
+        "Incorrect — break has nothing to do with pausing program execution."
+      ],
+      "relatedConcepts": ["break statement", "loop control"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-012",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "break vs return",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the key difference between `break` and `return` when used inside a loop within a function?",
+      "code": null,
+      "options": [
+        "They are identical in every way",
+        "`break` exits only the current loop or switch, while `return` exits the entire function immediately",
+        "`return` only works outside of loops",
+        "`break` exits the function; `return` exits only the loop"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' comparison table states: break's scope is 'Loop-level' ('Stop iteration early'), while return's scope is 'Function-level' ('Exit function immediately'), regardless of how many loops or conditions are active.",
+      "optionExplanations": [
+        "Incorrect — the notes dedicate an entire comparison table to their meaningful differences.",
+        "Correct — this matches the notes' explicit comparison: break is loop-scoped, return is function-scoped.",
+        "Incorrect — the notes' own examples show return used inside a loop body.",
+        "Incorrect — this reverses the actual scopes of break and return."
+      ],
+      "relatedConcepts": ["break vs return", "function exit", "loop exit"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-013",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Ternary Operator",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the correct syntax form of the ternary (conditional) operator used for control flow in expressions?",
+      "code": null,
+      "options": [
+        "<condition> ? <expression_if_true> : <expression_if_false>",
+        "if (<condition>) <expression_if_true> else <expression_if_false>",
+        "<expression_if_true> : <condition> ? <expression_if_false>",
+        "switch (<condition>) { <expression_if_true> : <expression_if_false> }"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes show the ternary operator's usage as `grade >= 50 ? printf(\"passed\") : printf(\"failed\");`, following the form `<condition> ? <expr1> : <expr2>`.",
+      "optionExplanations": [
+        "Correct — this matches the ternary syntax demonstrated in the notes.",
+        "Incorrect — `if/else` keyword syntax is for statements, not the `?:` expression operator shown in the notes.",
+        "Incorrect — this scrambles the correct order of condition, `?`, and `:`.",
+        "Incorrect — this is switch-statement syntax, unrelated to the ternary operator."
+      ],
+      "relatedConcepts": ["ternary operator", "conditional expression"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-014",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Floating Point Comparison",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or False: Comparing two floating-point numbers with `==` reliably checks for mathematical equality in all cases.",
+      "code": null,
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "The notes demonstrate `float x = 0.1 + 0.2;` vs `float y = 0.3;` where `x == y` is false, even though they are 'mathematically' the same, due to floating-point representation error. The notes recommend using a tolerance (epsilon) with `fabs(a - b) < eps` instead.",
+      "optionExplanations": [
+        "Incorrect — the notes show a concrete counter-example where == fails for mathematically equal floating-point values.",
+        "Correct — floating-point representation error makes == unreliable; the notes recommend an epsilon-based comparison instead."
+      ],
+      "relatedConcepts": ["floating-point comparison", "epsilon tolerance"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-015",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Post-increment in Conditions",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What does this code print, and what is x after it runs?",
+      "code": "int x = 0;\nif (x++) {\n    printf(\"yes\");\n} else {\n    printf(\"No\");\n}",
+      "options": [
+        "Prints \"No\"; x becomes 1",
+        "Prints \"yes\"; x becomes 1",
+        "Prints \"No\"; x stays 0",
+        "Compile error"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes trace this exact example: `if(x++){ // evaluates as 0 (false) ... } else { printf(\"No\") }` — because post-increment `x++` yields the ORIGINAL value of x (0, which is falsy) to the condition, even though x is then incremented to 1 as a side effect. The notes confirm 'Output : No  x=1;'.",
+      "optionExplanations": [
+        "Correct — the condition uses x's pre-increment value (0, false), so \"No\" prints, and x becomes 1 afterward, exactly as the notes state.",
+        "Incorrect — the condition tests the value BEFORE incrementing (0, falsy), so the else branch runs, not the if branch.",
+        "Incorrect — x++ does increment x as a side effect, even though the condition used the old value; x ends up as 1, not 0.",
+        "Incorrect — using a post-increment expression as a condition is legal, valid C++ syntax."
+      ],
+      "relatedConcepts": ["post-increment in conditions", "truthiness"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-016",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Parentheses with Combined Conditions",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Given `int a = 0, b = 0;`, which condition evaluates to TRUE and would execute its if-block, per the notes' example?",
+      "code": "int a = 0, b = 0;\n// Option A: if (!a && b)\n// Option B: if (!(a && b))",
+      "options": [
+        "if (!a && b)",
+        "if (!(a && b))",
+        "Both conditions",
+        "Neither condition"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show: '!a && b → true only if a is false AND b is true' (here b=0, so this is false, does NOT execute), while '!(a && b) → true if at least one of a or b is false' (both are false here, so this is true, and 'executes → prints \"IF\"').",
+      "optionExplanations": [
+        "Incorrect — `!a && b` requires b to be true, but b is 0 (false) here, so this condition is false.",
+        "Correct — `!(a && b)` is true whenever at least one operand is false; with both a and b being 0, this condition is true, matching the notes.",
+        "Incorrect — only the second condition is true given a=0 and b=0.",
+        "Incorrect — the second condition, !(a && b), does evaluate to true here."
+      ],
+      "relatedConcepts": ["parentheses with conditions", "operator precedence"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-017",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Yoda Conditions",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Why would a programmer write `if (4 == x)` (a 'Yoda condition') instead of `if (x == 4)`?",
+      "code": null,
+      "options": [
+        "It executes faster at runtime",
+        "If the programmer accidentally types `if (4 = x)` instead, the compiler flags an error immediately, since a literal constant cannot be assigned to",
+        "It is required by the C++ standard",
+        "It is considered more readable than the normal order"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explain: 'Why using Yoda? ✔ Prevents accidental assignment inside condition... why if(4=x) Error? Because you cannot assign into a literal constant, so the compiler catches the bug immediately.' The notes also list reduced readability as a drawback of this style.",
+      "optionExplanations": [
+        "Incorrect — the notes make no claim about runtime performance differences for Yoda conditions.",
+        "Correct — this is exactly the safety rationale the notes give for Yoda-style conditions.",
+        "Incorrect — Yoda conditions are a coding style choice, not a language requirement.",
+        "Incorrect — the notes explicitly list 'Reduces readability' as a drawback of Yoda style."
+      ],
+      "relatedConcepts": ["Yoda conditions", "assignment vs comparison safety"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-018",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Switch Case Constants (C vs C++)",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Consider `const int value = 5;` used as `case value:` inside a `switch(x)`. How does its legality differ between C and C++?",
+      "code": "int x = 5;\nconst int value = 5;\nswitch (x) {\n    case value: /* ... */ break;\n}",
+      "options": [
+        "Legal in both C and C++, since `const` always means compile-time constant",
+        "May be legal in C++ (if `value` is a true compile-time constant expression); not guaranteed in C, where a plain `const int` is not necessarily usable as a compile-time constant in a case label",
+        "Illegal in both C and C++",
+        "Legal only in C, never legal in C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state directly: 'const int value = 5; // Not guaranteed compile-time const in C' with the comment 'ERROR in C, OK in C++ if truly constexpr' — highlighting this exact C vs C++ distinction.",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly flag this as NOT guaranteed in C, contradicting a blanket 'legal in both' claim.",
+        "Correct — this matches the notes' explicit annotation distinguishing C's weaker const-as-constant guarantee from C++'s.",
+        "Incorrect — the notes mark this as potentially OK in C++.",
+        "Incorrect — the notes mark this as an ERROR in C, the reverse of this option."
+      ],
+      "relatedConcepts": ["switch case constants", "const in C vs C++", "constexpr"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C11 / C++17"
+    },
+    {
+      "id": "cpp-controlflow-019",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "continue Statement Pitfall",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What happens when this code runs?",
+      "code": "int i = 0;\nwhile (i < 10) {\n    if (i == 5) {\n        continue;\n    }\n    printf(\"%d \", i);\n    i++;\n}",
+      "options": [
+        "Infinite loop at i=5, because `continue` skips the `i++` increment",
+        "Prints: 0 1 2 3 4 6 7 8 9",
+        "Prints: 0 1 2 3 4",
+        "Compile error"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes flag this exact pattern: 'When i == 5, the continue statement skips the rest of the loop body, including i++. So i stays 5 forever, and the condition i < 10 is always true → infinite loop.'",
+      "optionExplanations": [
+        "Correct — continue skips i++ entirely when i==5, so i never changes and the loop never terminates.",
+        "Incorrect — this is the output of the CORRECTED version where i++ happens before continue, not this buggy version.",
+        "Incorrect — the loop never reaches i=6 or beyond; it hangs at i=5 forever.",
+        "Incorrect — this code is syntactically valid; the bug is a logical infinite loop, not a compile error."
+      ],
+      "relatedConcepts": ["continue statement", "infinite loop", "loop counters"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-020",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "break Scope in Nested Loops",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "What does `break` do in this nested loop when `j == 1`?",
+      "code": "for (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 3; j++) {\n        if (j == 1) break;\n    }\n}",
+      "options": [
+        "Exits both the inner and outer loops immediately",
+        "Exits only the inner `for(j...)` loop; the outer loop continues to its next iteration",
+        "Causes the program to terminate",
+        "Causes a compile error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes warn: 'break only exits the innermost loop, not all loops... Mistake: Assuming it breaks both loops. Fix: Use flags or goto (not recommended) or restructure logic.'",
+      "optionExplanations": [
+        "Incorrect — this is the common mistaken assumption the notes explicitly warn against.",
+        "Correct — break only exits the nearest enclosing (innermost) loop; the outer loop keeps iterating.",
+        "Incorrect — break never terminates the whole program; it only affects loop/switch control flow.",
+        "Incorrect — this is valid, compiling C++ code."
+      ],
+      "relatedConcepts": ["break statement", "nested loops"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-021",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "break Inside Switch Inside Loop",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "What does `break` do in this code when `i == 1`?",
+      "code": "for (int i = 0; i < 3; i++) {\n    switch (i) {\n        case 1: break; // exits switch, NOT the loop\n    }\n}",
+      "options": [
+        "Exits only the switch statement; the for loop continues to its next iteration",
+        "Exits both the switch and the for loop",
+        "Exits only the for loop, leaving the switch's remaining cases unevaluated",
+        "Causes a compile error because break cannot appear in a switch inside a loop"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes explicitly flag: 'Forgetting that break does NOT exit switch inside a loop... // ❌ Break exits switch, NOT the loop' — the break here only terminates the nearest enclosing construct, which is the switch, not the for loop.",
+      "optionExplanations": [
+        "Correct — break's nearest enclosing construct here is the switch, so only the switch is exited; the for loop proceeds normally.",
+        "Incorrect — this is exactly the mistaken assumption the notes warn against; break does not reach past the switch to the loop.",
+        "Incorrect — break here affects the switch, not the for loop.",
+        "Incorrect — break inside a switch nested in a loop is perfectly legal, common C++ code."
+      ],
+      "relatedConcepts": ["break statement", "switch inside loop"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-022",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Floating Point Comparison",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "What is the recommended way to check whether two floats `a` and `b` are 'equal', per the notes?",
+      "code": null,
+      "options": [
+        "if (a == b)",
+        "if (fabs(a - b) < eps)   // eps is a small tolerance value",
+        "if (a - b == 0)",
+        "Floats should never be compared under any circumstances"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes recommend: 'Correct way: Use a tolerance (epsilon)... if (fabs(a - b) < eps) { printf(\"Equal\\n\"); }'.",
+      "optionExplanations": [
+        "Incorrect — the notes show this fails for mathematically equal values due to floating-point representation error.",
+        "Correct — this epsilon-tolerance comparison is exactly the fix recommended in the notes.",
+        "Incorrect — this is mathematically equivalent to `a == b` and has the same representation-error problem.",
+        "Incorrect — the notes don't forbid floating comparisons outright; `>` and `<` are shown as fine, and == is fixed with epsilon, not avoided entirely."
+      ],
+      "relatedConcepts": ["floating-point comparison", "epsilon tolerance"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-023",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Bitwise vs Logical in Conditions",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "In `if (a & b)` vs `if (a && b)`, what is the key difference, per the notes?",
+      "code": null,
+      "options": [
+        "No difference; both simply check truthiness of a and b",
+        "`&` is a bitwise AND on the bits of a and b; `&&` is a logical AND on their truth values — using `&` where `&&` is intended is a common bug",
+        "`&&` only works with bool types, while `&` only works with int types",
+        "`&` short-circuits evaluation, while `&&` does not"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' common mistakes table lists: 'Bitwise vs Logical mix-up: & vs &&, | vs || — Bitwise operates on bits, Logical on conditions.' For example, `2 & 5` = 0 while `2 && 5` = 1, showing these can diverge.",
+      "optionExplanations": [
+        "Incorrect — the notes show a concrete example (2 & 5 = 0 vs 2 && 5 = 1) where the two operators diverge.",
+        "Correct — this matches the notes' description of the bitwise-vs-logical mix-up as a common mistake.",
+        "Incorrect — & works on any integral operands (not just int), and && is usable with any value convertible to bool, not exclusively bool.",
+        "Incorrect — this reverses the actual behavior: `&&` short-circuits, `&` does not."
+      ],
+      "relatedConcepts": ["bitwise AND", "logical AND", "common mistakes"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-024",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Stray Semicolon After If",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this code?",
+      "code": "int a = 5, b = -3;\nif (a == b);\n    std::cout << a << \"equals\" << b << std::endl;",
+      "options": [
+        "Nothing is wrong; it prints \"5equals-3\" only when a == b",
+        "A stray semicolon right after the `if` condition creates an empty if-body, so the `cout` statement always runs, regardless of whether a == b",
+        "The code fails to compile due to the semicolon",
+        "This creates an infinite loop"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact pattern with '❌', warning about 'forgetting where to put the semicolon' — the `;` immediately after `if (a == b)` becomes the entire (empty) if-body, so the following `cout` line is unconditional and always executes.",
+      "optionExplanations": [
+        "Incorrect — because of the stray semicolon, the cout statement is NOT part of the if-body at all; it always executes unconditionally.",
+        "Correct — this is exactly the semicolon pitfall the notes warn about: the empty statement `;` satisfies the if, making the next line unconditional.",
+        "Incorrect — this is syntactically valid (if misleading) C++; it compiles and runs, just not as intended.",
+        "Incorrect — there is no loop construct anywhere in this code."
+      ],
+      "relatedConcepts": ["stray semicolon", "empty statement", "common mistakes"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-025",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Switch Duplicate Case",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "What happens if a switch statement contains two `case 1:` labels?",
+      "code": "switch (x) {\n    case 1: /* ... */ break;\n    case 1: /* ... */ break; // duplicate\n}",
+      "options": [
+        "Only a runtime warning is produced; the program still runs",
+        "A compile-time error occurs (duplicate case value)",
+        "Only the first `case 1:` executes silently, with no error",
+        "Only the second `case 1:` executes silently, with no error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' general rules state 'case constant must be unique', and the common-mistakes table lists 'Duplicate case values: case 1: repeated → Compiler error.'",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly state this is a compiler error, not merely a runtime warning.",
+        "Correct — duplicate case labels with the same constant value are a compile-time error, per the notes.",
+        "Incorrect — the program does not compile at all in this situation, so neither case can 'silently' execute.",
+        "Incorrect — same reasoning; compilation fails before any case could execute."
+      ],
+      "relatedConcepts": ["switch statement", "duplicate case labels", "compile errors"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-026",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "for vs while vs do-while",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Which statement correctly differentiates `for` from `do-while` loops, per the notes?",
+      "code": null,
+      "options": [
+        "`for` is exit-controlled; `do-while` is entry-controlled",
+        "`for` is entry-controlled (condition checked first, may run zero times); `do-while` is exit-controlled (condition checked after the body, always runs at least once)",
+        "Both always run their body at least once",
+        "Both check their condition only after the body executes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' loop comparison table states: for's 'Condition Check' is 'Before loop body' with 'Run at least once? No', while do-while's check is 'After loop body' with 'Run at least once? Yes'.",
+      "optionExplanations": [
+        "Incorrect — this reverses the actual classification; for is entry-controlled, do-while is exit-controlled.",
+        "Correct — this matches the notes' comparison table exactly.",
+        "Incorrect — for and while loops can run zero times if their condition is initially false; only do-while guarantees at least one run.",
+        "Incorrect — for and while both check their condition BEFORE the body, not after."
+      ],
+      "relatedConcepts": ["for loop", "do-while loop", "entry vs exit controlled"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-027",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Short-Circuit Evaluation Side Effects",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "In `if (cond && (cond1 || cond2))`, if `cond` evaluates to false, what happens to `cond1` and `cond2`?",
+      "code": null,
+      "options": [
+        "Both are still evaluated, just in case",
+        "Neither is evaluated, because `&&` short-circuits once its left operand (`cond`) is false",
+        "Only `cond1` is evaluated",
+        "It depends entirely on the compiler's optimization settings"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'if cond is false, cond1 || cond2 will not be evaluated at all, which is already an efficient behavior.' Short-circuit evaluation is part of the language's defined semantics, not an optional optimization.",
+      "optionExplanations": [
+        "Incorrect — short-circuit evaluation specifically means cond1 and cond2 are skipped once cond is known false.",
+        "Correct — this matches the notes' description of short-circuiting in a combined condition.",
+        "Incorrect — if cond is false, the entire `(cond1 || cond2)` sub-expression is skipped, including cond1.",
+        "Incorrect — short-circuit evaluation is a guaranteed part of && and ||'s semantics in C++, not an optional, compiler-dependent optimization."
+      ],
+      "relatedConcepts": ["short-circuit evaluation", "combined conditions"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-028",
+      "subject": "C++",
+      "topic": "Control Flow",
+      "subtopic": "Side Effects in Conditions",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Given `cond = !printf(\"Hello \");` is executed first (before the if-statement below runs), what is printed overall, and why?",
+      "code": "int cond = !printf(\"Hello \");\nif (cond) {\n    printf(\"Hello \");\n} else {\n    printf(\"mina \");\n}",
+      "options": [
+        "\"Hello \" only, because cond is true",
+        "\"Hello mina \", because the assignment's printf call prints \"Hello \" first as a side effect (returning 6, the character count), making cond = !6 = 0 (false), so the else-branch then prints \"mina \"",
+        "\"mina \" only",
+        "Nothing is printed; this is a compile error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This matches the notes' puzzle 'What's Cond to print Hello mina?'. `printf` returns the number of characters printed; `printf(\"Hello \")` prints 'Hello ' (a side effect) and returns 6 (truthy), so `cond = !6 = 0` (false). The if-condition is then false, so the else-branch executes, printing 'mina '. The combined output is 'Hello mina '.",
+      "optionExplanations": [
+        "Incorrect — cond ends up false (0), not true, because !6 is 0; also this ignores the side-effect print inside the assignment.",
+        "Correct — this traces both the side-effect print during the cond assignment and the resulting else-branch execution, matching the notes' intended puzzle answer.",
+        "Incorrect — this ignores the printf call that already executes as part of computing cond, which prints 'Hello ' before the if-statement is even reached.",
+        "Incorrect — this is syntactically valid C/C++; printf's return value can be used in any integer-expression context."
+      ],
+      "relatedConcepts": ["printf return value", "side effects in conditions", "interview puzzle"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-029",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Switch Fall-Through Grouping",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "What is this pattern of consecutive `case` labels with no code or break between them, and what does it achieve?",
+      "code": "switch (score) {\n    case 90: case 91: case 92: case 93: case 94: case 95:\n        printf(\"Excellent\\n\");\n        break;\n}",
+      "options": [
+        "It is a compile error because of duplicate case values",
+        "Intentional fall-through grouping: all listed case labels share the same following code block, since no break separates them",
+        "Only `case 95` executes; the others are silently ignored",
+        "Each case independently prints \"Excellent\\n\", six times in total if score is any of those values"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show this exact pattern as an example of grouping cases: when multiple distinct case labels appear consecutively with no statements (and no break) between them, they all 'fall through' to share the same code that follows, running it exactly once for whichever matching value triggered the switch.",
+      "optionExplanations": [
+        "Incorrect — these are six distinct case values (90 through 95), not duplicates of the same value.",
+        "Correct — this is the notes' intentional fall-through grouping pattern, sharing one code block across multiple case values.",
+        "Incorrect — any of the six listed values (90-95) causes execution to reach the shared printf, not only 95.",
+        "Incorrect — the shared code runs exactly ONCE per switch execution (for whichever single value matched), not six times."
+      ],
+      "relatedConcepts": ["switch fall-through", "grouped case labels"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-030",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Switch on Non-Integral Type",
+      "difficulty": "hard",
+      "type": "multiple-choice",
+      "question": "Why is `switch(3.14f) { ... }` illegal in standard C/C++, per the notes' mistakes table?",
+      "code": null,
+      "options": [
+        "switch(expr) requires expr to be convertible to an integral or enumeration type; float/double do not qualify",
+        "Switch statements only support up to 4 case labels total",
+        "Floating-point values are too large to be compared in a switch",
+        "It is legal in C++ but illegal in C"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' mistakes table lists 'Using non-integer type: switch(3.1f) → float/double not allowed', and the rules table requires the 'Expression type' to be 'Must be integer (int, char, enum)'.",
+      "optionExplanations": [
+        "Correct — the notes state switch requires an integral/enum-compatible expression; float/double are explicitly disallowed.",
+        "Incorrect — the notes place no limit on the number of case labels; the restriction is on the switch expression's type, not case count.",
+        "Incorrect — the restriction isn't about value magnitude; it's about the expression's type category (must be integral/enum).",
+        "Incorrect — the notes don't present this as a C-vs-C++ difference; float switch expressions are not allowed in standard C or C++."
+      ],
+      "relatedConcepts": ["switch statement type restriction", "integral types"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-031",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Nested Loop Break Fix",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "A programmer wants `break` to exit BOTH a nested inner loop and its outer loop once a condition inside the inner loop is met. Since `break` only exits the innermost loop, what fix does the notes suggest?",
+      "code": null,
+      "options": [
+        "Use a boolean flag checked by both loops, or restructure the logic into a function and use `return` to exit everything at once",
+        "Simply write two `break;` statements in a row",
+        "`break` already exits all nesting levels automatically in C++",
+        "Replace `break` with `continue` in the inner loop"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes explicitly recommend: 'Fix: Use flags or goto (not recommended) or restructure logic' — commonly implemented as a boolean flag checked by the outer loop's condition, or by moving the nested loops into their own function so `return` can exit everything in one step.",
+      "optionExplanations": [
+        "Correct — this matches the notes' recommended fixes for exiting multiple nested loop levels.",
+        "Incorrect — a second `break;` right after the first is unreachable dead code; it would never execute since the first break already exits the inner loop.",
+        "Incorrect — the notes explicitly state break only exits the innermost loop, not all nesting levels.",
+        "Incorrect — continue skips to the next iteration rather than exiting; it would not stop either loop."
+      ],
+      "relatedConcepts": ["nested loops", "break limitations", "loop control patterns"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-controlflow-032",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Const in Switch Case (C vs C++)",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "Consider `const int value = 5; switch(i) { case value: ... }`. How does this differ between C and C++, per the notes?",
+      "code": null,
+      "options": [
+        "Identical behavior in both languages: always legal",
+        "In C++, a `const int` initialized with a constant expression is generally usable as a case label; in C, a plain `const int` is not guaranteed to be a compile-time constant and may cause an error — `#define` or `enum` is the safer, portable choice in C",
+        "It is illegal in both C and C++",
+        "It is legal in C but illegal in C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' mistakes table states: 'Non-constant case: const int x = 5; case x: (C) → In C, const not always compile-time constant; use enum or #define instead', while separately noting it can be 'OK in C++ if truly constexpr'.",
+      "optionExplanations": [
+        "Incorrect — the notes explicitly describe a difference between C and C++ here, not identical behavior.",
+        "Correct — this matches the notes' nuanced C-vs-C++ guidance on const usability in switch case labels.",
+        "Incorrect — the notes indicate this can work in C++ (with a true constant expression).",
+        "Incorrect — this reverses the notes' actual guidance; C is the stricter/less guaranteed language here, not C++."
+      ],
+      "relatedConcepts": ["switch case constants", "const in C vs C++"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C11 / C++17"
+    },
+    {
+      "id": "cpp-controlflow-033",
+      "subject": "Both",
+      "topic": "Control Flow",
+      "subtopic": "Complex If Precedence",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "Are `if (a || b && c)` and `if (a || (b && c))` logically equivalent?",
+      "code": null,
+      "options": [
+        "Yes, always — because `&&` has higher precedence than `||`, the implicit grouping in the first form already matches the explicit parentheses in the second",
+        "No, they always produce different results",
+        "They are equivalent only when `a` is true",
+        "They are equivalent only in C, not in C++"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: '&& (logical AND) has higher precedence than || (logical OR)... Best practice: if (a || (b && c))' — showing that the parenthesized form is simply making explicit the grouping that already happens implicitly due to precedence. Both forms are therefore always equivalent.",
+      "optionExplanations": [
+        "Correct — && binds tighter than ||, so the unparenthesized form already behaves as if b && c were grouped together, matching the explicit version exactly.",
+        "Incorrect — because of && 's higher precedence, both forms always group identically, regardless of a, b, c's values.",
+        "Incorrect — the equivalence holds for ALL values of a, b, and c, not just when a is true.",
+        "Incorrect — operator precedence rules for && and || are identical in C and C++; this is not a language difference."
+      ],
+      "relatedConcepts": ["operator precedence", "logical AND/OR", "parentheses"],
+      "sourceTopic": "Control Flow",
+      "sourceFile": "2.3-Notes2026-ControlFlow.html",
+      "languageStandard": "C++17"
+    }
+  ]
+}

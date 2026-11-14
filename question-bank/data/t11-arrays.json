@@ -1,0 +1,632 @@
+{
+  "topicId": "t11",
+  "topic": "C-Style Arrays",
+  "subject": "Both",
+  "sourceFile": "3.2-Arrays.html",
+  "questions": [
+    {
+      "id": "cpp-arrays-001",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Definition",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "Which statement best defines a C-style array?",
+      "code": "",
+      "options": [
+        "A fixed-size, contiguous sequence of elements of one type, indexed from 0",
+        "A resizable collection that tracks its own length automatically",
+        "A linked chain of nodes scattered anywhere in memory",
+        "A named constant that cannot be indexed"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A C-style array is a fixed-size, contiguous block of same-typed elements stored in ascending index order. It does not store its own length and does not grow automatically.",
+      "optionExplanations": [
+        "Correct — this matches the definition: fixed size, contiguous, same element type, 0-based indexing.",
+        "Incorrect — C-style arrays do not resize themselves; that behavior belongs to containers like std::vector.",
+        "Incorrect — arrays are contiguous blocks, not linked/scattered nodes (that describes a linked list).",
+        "Incorrect — arrays are indexable; a named constant is not an array."
+      ],
+      "relatedConcepts": ["array declaration", "contiguous memory"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-002",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Initialization",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or false: 'int arr[5];' declared on the stack leaves every element already set to 0.",
+      "code": "int arr[5];\n// read arr[0] here",
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "A local (stack/automatic) array without an initializer holds indeterminate garbage values. Reading them before writing is undefined behavior. Only '= {}' or '= {0}' guarantees zero-fill, or static/global storage which is zero-initialized by default.",
+      "optionExplanations": [
+        "Incorrect — stack arrays are not auto-zeroed; this is a common beginner misconception.",
+        "Correct — without an initializer, a stack array's contents are indeterminate (garbage); reading them is undefined behavior."
+      ],
+      "relatedConcepts": ["uninitialized memory", "undefined behavior", "stack storage"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-003",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Initialization",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What is the value of v[4] after this declaration?",
+      "code": "int v[5] = { 7, 8 };\nprintf(\"%d\", v[4]);",
+      "options": ["Undefined / garbage", "0", "8", "Compiler error"],
+      "correctAnswer": 1,
+      "explanation": "When a partial initializer list is given, C and C++ guarantee the remaining elements are zero-initialized. Only indices 0 and 1 are explicitly set to 7 and 8; indices 2, 3, and 4 become 0.",
+      "optionExplanations": [
+        "Incorrect — this rule applies only to arrays with NO initializer at all, not partial initializer lists.",
+        "Correct — partial brace initialization zero-fills the remaining elements; v[4] is 0.",
+        "Incorrect — 8 was assigned to v[1], not v[4].",
+        "Incorrect — this is valid, well-defined C/C++ syntax; it compiles fine."
+      ],
+      "relatedConcepts": ["partial initialization", "zero-fill rule"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-004",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Indexing",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "For 'int arr[6];', which index access is within bounds?",
+      "code": "int arr[6];",
+      "options": ["arr[6]", "arr[-1]", "arr[5]", "arr[6.0]"],
+      "correctAnswer": 2,
+      "explanation": "Valid indices for an N-element array are 0 through N-1. For N = 6, the last valid index is 5. arr[6] is one past the end (out of bounds), and arr[-1] is before the start.",
+      "optionExplanations": [
+        "Incorrect — index 6 is out of bounds for a 6-element array (valid range is 0..5).",
+        "Incorrect — negative indices are out of bounds and undefined behavior.",
+        "Correct — 5 is the last valid index for a 6-element array (0-based indexing).",
+        "Incorrect — using a floating-point index requires an implicit conversion and is not idiomatic; the valid integer range is still 0..5."
+      ],
+      "relatedConcepts": ["bounds checking", "0-based indexing"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-005",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "sizeof with Arrays",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What does this code print, given int is 4 bytes?",
+      "code": "int data[4] = { 100, 200, 300, 400 };\nint n = sizeof(data) / sizeof(data[0]);\nprintf(\"%d\", n);",
+      "options": ["16", "4", "1", "8"],
+      "correctAnswer": 1,
+      "explanation": "sizeof(data) is the total array size (4 * 4 = 16 bytes) when data genuinely is an array (not a decayed pointer parameter). Dividing by sizeof(data[0]) (4 bytes) gives the element count, 4.",
+      "optionExplanations": [
+        "Incorrect — 16 is sizeof(data) alone, not the element count after dividing.",
+        "Correct — sizeof(data)/sizeof(data[0]) = 16/4 = 4 elements, because data is a true array here, not a function parameter.",
+        "Incorrect — this would only happen if sizeof(data) equaled sizeof(data[0]).",
+        "Incorrect — 8 would be the pointer size trap, which only applies if data had decayed to a pointer (e.g., as a function parameter)."
+      ],
+      "relatedConcepts": ["sizeof operator", "array length idiom"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-006",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Indexing and Pointers",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or false: for an array 'a' and integer 'i', the expression 'a[i]' is defined to mean '*(a + i)'.",
+      "code": "int a[5] = {1,2,3,4,5};\nint x = a[2];      // compare with:\nint y = *(a + 2);",
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "Subscripting is defined in terms of pointer arithmetic plus dereference: a[i] is exactly *(a + i). This is why arrays and pointers are so closely linked.",
+      "optionExplanations": [
+        "Correct — a[i] is defined as *(a + i); both expressions are identical.",
+        "Incorrect — this identity is a fundamental, standard-guaranteed equivalence, not an approximation."
+      ],
+      "relatedConcepts": ["subscript identity", "pointer arithmetic"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-007",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Multidimensional Arrays",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "How are the elements of 'int matrix[3][4]' arranged in memory?",
+      "code": "int matrix[3][4];",
+      "options": [
+        "Row-major: all of row 0 first, then all of row 1, then row 2, in one contiguous block",
+        "Column-major: all of column 0 first, then column 1, etc.",
+        "Each row is allocated at a random, unrelated address",
+        "Elements are stored as a linked list of rows"
+      ],
+      "correctAnswer": 0,
+      "explanation": "C and C++ store multidimensional arrays in row-major order: a 2D array is really an array of arrays, with rows stored back-to-back as one contiguous block.",
+      "optionExplanations": [
+        "Correct — row-major order is the layout used by C and C++ for built-in multidimensional arrays.",
+        "Incorrect — column-major is used by some other languages (e.g., Fortran), not C/C++.",
+        "Incorrect — a 2D stack array is one contiguous memory block, not scattered rows.",
+        "Incorrect — arrays are contiguous memory, not linked structures."
+      ],
+      "relatedConcepts": ["row-major order", "2D array layout"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-008",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Multidimensional Arrays",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "Given the row-major initialization below, what is m[1][2]?",
+      "code": "int m[3][4] = {\n    { 1,  2,  3,  4 },\n    { 5,  6,  7,  8 },\n    { 9, 10, 11, 12 }\n};\nprintf(\"%d\", m[1][2]);",
+      "options": ["3", "6", "8", "7"],
+      "correctAnswer": 3,
+      "explanation": "m[1][2] means row 1, column 2. Row 1 is {5, 6, 7, 8}, and column index 2 of that row is 7.",
+      "optionExplanations": [
+        "Incorrect — 3 is m[0][2], from row 0.",
+        "Incorrect — 6 is m[1][1], one column too early.",
+        "Incorrect — 8 is m[1][3], one column too far.",
+        "Correct — row 1, column 2 is the third value in {5,6,7,8}, which is 7."
+      ],
+      "relatedConcepts": ["2D indexing", "row-major order"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-009",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Memory Layout",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "If 'int arr[4]' starts at address 0x7FFC1000 and int is 4 bytes with no padding, what address does arr[1] occupy?",
+      "code": "int arr[4] = { 10, 20, 30, 40 };\n// arr starts at 0x7FFC1000",
+      "options": ["0x7FFC1000", "0x7FFC1001", "0x7FFC1004", "0x7FFC1008"],
+      "correctAnswer": 2,
+      "explanation": "Array elements sit back-to-back. Each int occupies 4 bytes, so arr[1] is 4 bytes after arr[0]: 0x7FFC1000 + 4 = 0x7FFC1004.",
+      "optionExplanations": [
+        "Incorrect — that is the address of arr[0], not arr[1].",
+        "Incorrect — addresses advance by sizeof(int) = 4 bytes, not 1 byte, for an int array.",
+        "Correct — arr[1] is at arr[0]'s address plus sizeof(int) = 4 bytes.",
+        "Incorrect — that would be arr[2], two elements past arr[0]."
+      ],
+      "relatedConcepts": ["contiguous memory", "address arithmetic"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-010",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Array of Strings",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What is names[1][0] in the following?",
+      "code": "char names[3][20] = {\n    \"Alice\",\n    \"Bob\",\n    \"Carlos\"\n};\nprintf(\"%c\", names[1][0]);",
+      "options": ["'A'", "'B'", "'o'", "'\\0'"],
+      "correctAnswer": 1,
+      "explanation": "names[1] is row 1, the fixed-width char[20] holding \"Bob\". names[1][0] is the first character of that row, which is 'B'.",
+      "optionExplanations": [
+        "Incorrect — 'A' is names[0][0], the first character of row 0.",
+        "Correct — row 1 holds \"Bob\", so names[1][0] is 'B'.",
+        "Incorrect — 'o' is names[1][1], the second character of the row.",
+        "Incorrect — the null terminator for \"Bob\" is at names[1][3], not index 0."
+      ],
+      "relatedConcepts": ["2D char array", "fixed-width string rows"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-011",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Array/Pointer Distinction",
+      "difficulty": "medium",
+      "type": "true-false",
+      "question": "True or false: an array and a pointer to its first element are always interchangeable in every C/C++ context.",
+      "code": "int a[5] = {1,2,3,4,5};\nint *p = a;",
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "a and p share the same address for the first element, but sizeof(a) is 20 bytes (if int is 4) while sizeof(p) is 8 on a 64-bit system. Also, &a has type 'pointer to array of 5 ints', different from &p. They are not interchangeable with sizeof, &, or array-name reassignment.",
+      "optionExplanations": [
+        "Incorrect — sizeof and the type of '&' behave differently for arrays versus pointers, so they are not universally interchangeable.",
+        "Correct — arrays and pointers only coincide in value for decayed contexts; sizeof, unary &, and reassignment rules differ."
+      ],
+      "relatedConcepts": ["array decay", "sizeof trap", "pointer vs array type"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-012",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "sizeof Trap",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "On a 64-bit system with 4-byte int, what do these two sizeof calls print?",
+      "code": "int a[5];\nint *p = a;\nprintf(\"%zu\\n\", sizeof(a));\nprintf(\"%zu\\n\", sizeof(p));",
+      "options": ["20 then 20", "8 then 8", "20 then 8", "5 then 1"],
+      "correctAnswer": 2,
+      "explanation": "sizeof(a) measures the whole array object: 5 ints * 4 bytes = 20. sizeof(p) measures the pointer variable itself, which is 8 bytes on a typical 64-bit system, regardless of what it points to.",
+      "optionExplanations": [
+        "Incorrect — sizeof(p) is the pointer's own size (8), not the array's size.",
+        "Incorrect — sizeof(a) reflects the full array (20 bytes), not the pointer size.",
+        "Correct — sizeof(a) = 20 bytes (whole array), sizeof(p) = 8 bytes (pointer size on 64-bit).",
+        "Incorrect — sizeof never returns element counts directly; it returns byte sizes."
+      ],
+      "relatedConcepts": ["sizeof trap", "pointer size vs array size"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-013",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Address-of Array",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "What is the type of the expression '&arr' when 'int arr[5];' is declared?",
+      "code": "int arr[5];\nauto p = &arr;  // what type is p?",
+      "options": ["int*", "int**", "int (*)[5]", "int[5]*"],
+      "correctAnswer": 2,
+      "explanation": "Unary & is one of the special contexts where an array does NOT decay. '&arr' yields the address of the whole array object, with type 'pointer to array of 5 ints', written int (*)[5].",
+      "optionExplanations": [
+        "Incorrect — int* would be the type of a decayed 'arr' (e.g., in 'int *q = arr;'), not of '&arr'.",
+        "Incorrect — int** would describe a pointer to a pointer, which is unrelated here.",
+        "Correct — &arr has type 'pointer to array of 5 ints' (int (*)[5]), distinct from a plain int*.",
+        "Incorrect — 'int[5]*' is not valid C/C++ type syntax."
+      ],
+      "relatedConcepts": ["array decay exceptions", "pointer to array"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-014",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Passing Arrays to Functions",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "On a 64-bit system with 4-byte int, what does this function print when called with any array?",
+      "code": "void print_len(int arr[]) {\n    int n = sizeof(arr) / sizeof(arr[0]);\n    printf(\"%d\\n\", n);\n}\n\nint main(void) {\n    int data[10];\n    print_len(data);\n}",
+      "options": ["10", "The real number of elements passed", "2", "Compiler error"],
+      "correctAnswer": 2,
+      "explanation": "Inside the function, 'int arr[]' is adjusted to 'int*'. sizeof(arr) is the pointer size (8 on 64-bit), and sizeof(arr[0]) is sizeof(int) (4). 8/4 = 2, which has nothing to do with the real array length passed by the caller.",
+      "optionExplanations": [
+        "Incorrect — this assumes the array's full size is still visible inside the function, but it has decayed to a pointer.",
+        "Incorrect — there is no mechanism that recovers the original length from sizeof here.",
+        "Correct — sizeof(arr)/sizeof(arr[0]) = 8/4 = 2 inside the function, because arr is actually a pointer.",
+        "Incorrect — this is legal (if misleading) code; it compiles without error."
+      ],
+      "relatedConcepts": ["array parameter decay", "sizeof trap in functions"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-015",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Passing 2D Arrays",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "Which function parameter type lets you write 'm[r][c]' directly for a caller's 'int grid[3][4]'?",
+      "code": "int grid[3][4];\n// which signature below works with m[r][c] syntax and matches grid's decay type?",
+      "options": ["int **m", "int m[][]", "int (*m)[4]", "int grid[3][4] (always identical to caller's type)"],
+      "correctAnswer": 2,
+      "explanation": "A 2D stack array decays to a pointer to its row type. For int grid[3][4], that decayed type is int (*)[4] — a pointer to an array of 4 ints. This lets you subscript with m[r][c] and encodes the column count (4) in the type.",
+      "optionExplanations": [
+        "Incorrect — int** expects an array of row pointers (like dynamically allocated per-row 2D arrays), not a single contiguous 2D block; layouts do not match.",
+        "Incorrect — 'int m[][]' is not valid C/C++ syntax; only the first dimension may be omitted in a parameter, and the remaining dimension(s) need explicit sizes.",
+        "Correct — int (*m)[4] is a pointer to a 4-int row, exactly matching how grid decays, enabling m[r][c] syntax.",
+        "Incorrect — writing 'int grid[3][4]' as a parameter is adjusted by the compiler to int (*)[4]; the row count 3 is ignored."
+      ],
+      "relatedConcepts": ["2D array decay", "pointer to array parameter"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-016",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "2D Array vs int**",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this function when called as shown?",
+      "code": "void bad(int **m) {\n    printf(\"%d\", m[1][2]);\n}\n\nint main(void) {\n    int grid[3][4] = { {1,2,3,4}, {5,6,7,8}, {9,10,11,12} };\n    bad(grid);   // attempting to pass the 2D array\n}",
+      "options": [
+        "It compiles and runs correctly because arrays and int** are always the same layout",
+        "It is a type mismatch: grid decays to int (*)[4], not int**, so this does not compile as written",
+        "It is fine, but m[1][2] will silently print 0",
+        "The only problem is a missing cast to (int**)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A 2D stack array is one contiguous block; when passed to a function it decays to a pointer to its row type (int (*)[4] here), not int**. int** expects an array of separately allocated row pointers — a different memory layout entirely. The call does not compile without an (incorrect) explicit cast, and even with a cast it would misinterpret the data.",
+      "optionExplanations": [
+        "Incorrect — the layouts differ: contiguous 2D block vs array of row pointers; this is a real type mismatch, not a safe equivalence.",
+        "Correct — grid decays to int (*)[4]; passing it where int** is expected is a type error reflecting a genuine layout mismatch.",
+        "Incorrect — this is not merely an incorrect runtime value; the code does not compile as written due to incompatible pointer types.",
+        "Incorrect — adding a cast would suppress the compiler error but not fix the underlying layout mismatch; dereferencing would read garbage/misinterpreted memory."
+      ],
+      "relatedConcepts": ["int** vs 2D array mismatch", "memory layout"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-017",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "2D Array Passing Idioms",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Compare the two idioms for passing a fixed row-major 2D buffer to a function.",
+      "code": "// Method A\nvoid sum_rows_ptr(int *data, int rows, int cols) {\n    // data[r * cols + c]\n}\n\n// Method B\nvoid print_matrix(int rows, int cols, int (*m)[4]) {\n    // m[r][c]\n}",
+      "options": [
+        "Method A requires manual index math (r*cols+c) and works with any flattened buffer; Method B gives native m[r][c] syntax but bakes cols into the type",
+        "Method A and Method B are functionally and syntactically identical in every way",
+        "Method B works with any runtime column count without recompilation, unlike Method A",
+        "Method A cannot be used with dynamically allocated flat buffers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Method A (flat int* + stride) treats the buffer as 1D, requiring r*cols+c arithmetic but flexibly accepting any flattened buffer, including dynamically allocated ones. Method B (int (*)[cols]) gives natural m[r][c] syntax, but the column count must be fixed/known at the type level, so it cannot flex at runtime the way Method A's cols parameter can.",
+      "optionExplanations": [
+        "Correct — this captures the real trade-off: manual stride math and flexibility (A) versus native subscript syntax with a type-fixed column count (B).",
+        "Incorrect — the syntax inside each function and the type requirements clearly differ.",
+        "Incorrect — it is Method A whose cols is a runtime parameter; Method B's column count is fixed in the pointer type.",
+        "Incorrect — Method A explicitly works with dynamically allocated 2D buffers too, per the notes."
+      ],
+      "relatedConcepts": ["flat indexing vs pointer-to-array", "row-major layout"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-018",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Array Parameters",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What happens to the '10' in this function declaration?",
+      "code": "void f(int arr[10]) {\n    printf(\"%zu\\n\", sizeof(arr));\n}",
+      "options": [
+        "The compiler enforces that only 10-element arrays may be passed",
+        "The 10 is ignored; arr is adjusted to plain int*, so sizeof(arr) is the pointer size",
+        "It causes a compile-time error because 10 does not match the caller's array",
+        "sizeof(arr) always reports 40 (10 * sizeof(int))"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'void f(int arr[10])' means exactly the same as 'void f(int *arr)'. The bound 10 is purely documentation for the reader — the compiler discards it and arr becomes a plain pointer. sizeof(arr) reflects pointer size, not 10 ints.",
+      "optionExplanations": [
+        "Incorrect — the compiler performs no such bound checking; any int* (any length) can be passed.",
+        "Correct — the array-size notation in a parameter is cosmetic; the parameter is adjusted to int*, and sizeof(arr) gives pointer size.",
+        "Incorrect — there is no enforcement of matching array sizes; it compiles for any int array or pointer.",
+        "Incorrect — this is the sizeof trap confusion the notes explicitly warn against; sizeof(arr) is the pointer size, not 40."
+      ],
+      "relatedConcepts": ["array parameter equivalence", "sizeof trap"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-019",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Comparing Arrays",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is the bug in this content-equality check?",
+      "code": "int a[3] = {1,2,3};\nint b[3] = {1,2,3};\n\nif (a == b) {\n    printf(\"equal contents\\n\");\n} else {\n    printf(\"not equal\\n\");\n}",
+      "options": [
+        "There is no bug; this correctly compares array contents",
+        "'a == b' decays both arrays to pointers and compares addresses, not contents, so it prints \"not equal\" even though the values match",
+        "The code fails to compile because arrays cannot appear in an if condition",
+        "a and b must be declared 'static' for == to work on arrays"
+      ],
+      "correctAnswer": 1,
+      "explanation": "In an expression context, a and b decay to pointers to their first elements. '==' then compares those two distinct addresses (different arrays), which are unequal even though the element values happen to match. Content comparison requires a loop, memcmp, or std::equal in C++.",
+      "optionExplanations": [
+        "Incorrect — '==' on decayed array pointers compares addresses, not element values; this is a classic bug.",
+        "Correct — a and b decay to different addresses, so a == b is false regardless of matching contents; the programmer needed a loop or memcmp/std::equal instead.",
+        "Incorrect — the code compiles fine; decayed pointers can be compared with ==, it just doesn't do what the programmer intended.",
+        "Incorrect — 'static' storage duration has no effect on pointer comparison semantics."
+      ],
+      "relatedConcepts": ["array decay", "pointer comparison vs content comparison"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-020",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Array of Strings",
+      "difficulty": "medium",
+      "type": "practical-scenario",
+      "question": "You declare 'char cities[3][32];' to store three city names. Why is 32 described as a 'capacity', not the length of any specific name?",
+      "code": "char cities[3][32];\nstrcpy(cities[0], \"Cairo\");\nstrcpy(cities[1], \"Alexandria\");",
+      "options": [
+        "32 is an arbitrary decorative number with no functional meaning",
+        "32 is the fixed row width in bytes — the maximum text length (31 chars) plus a null terminator each row must fit within, regardless of each actual name's length",
+        "32 means exactly 32 cities can be stored",
+        "32 refers to the number of rows, not columns"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Each row is a char[32] buffer: up to 31 visible characters plus the mandatory '\\0' terminator. 'Cairo' (5 chars) and 'Alexandria' (10 chars) both fit comfortably, wasting unused bytes, while longer names would need a bigger capacity or truncate/overflow. The capacity sets an upper bound per row, independent of each name's actual length.",
+      "optionExplanations": [
+        "Incorrect — the row width directly bounds how long a name can be before truncation or overflow.",
+        "Correct — 32 is the maximum row width (31 usable chars + terminator); it has nothing to do with any one name's actual length.",
+        "Incorrect — the first dimension (3) controls the number of rows/cities, not the second dimension (32).",
+        "Incorrect — in 'char cities[3][32]', 3 is rows (cities) and 32 is columns (capacity per name)."
+      ],
+      "relatedConcepts": ["fixed-width string rows", "buffer capacity vs string length"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-021",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Dangling Pointers",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "What is wrong with this function?",
+      "code": "int* get_scores(void) {\n    int local[5] = {90, 85, 77, 60, 100};\n    return local;   // decays to int*\n}\n\nint main(void) {\n    int *p = get_scores();\n    printf(\"%d\\n\", p[0]);   // uses p\n}",
+      "options": [
+        "It is perfectly safe because arrays decay to pointers automatically",
+        "It returns the address of a local (automatic) array; once get_scores returns, that storage is no longer valid, so dereferencing p is undefined behavior",
+        "It fails to compile because arrays cannot be returned from functions",
+        "The bug is that 'local' should have been declared 'static' automatically by the compiler"
+      ],
+      "correctAnswer": 1,
+      "explanation": "local has automatic storage duration tied to get_scores's stack frame. When the function returns, that frame is popped and the memory may be reused. The returned pointer is dangling; using p[0] afterward is undefined behavior — it might print garbage, crash, or appear to 'work' by luck.",
+      "optionExplanations": [
+        "Incorrect — decay only explains why 'return local;' compiles as returning int*; it says nothing about the lifetime of the pointed-to storage, which has already ended.",
+        "Correct — this is the classic dangling-pointer bug: returning the address of a destroyed stack object.",
+        "Incorrect — the code compiles; arrays decay to pointers, so 'return local;' is syntactically legal (though semantically dangerous).",
+        "Incorrect — the compiler never does this automatically; the programmer must deliberately choose static storage, dynamic allocation, or pass a caller-owned buffer instead."
+      ],
+      "relatedConcepts": ["dangling pointer", "automatic storage duration", "undefined behavior"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-022",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Out-of-Bounds Access",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "What should you conclude about this code's behavior?",
+      "code": "int a[5] = {1,2,3,4,5};\na[5] = 99;   // one past the last valid index\nprintf(\"%d\\n\", a[5]);",
+      "options": [
+        "It is guaranteed to print 99, since the write 'took effect'",
+        "It is guaranteed to throw a runtime exception",
+        "It is undefined behavior: C/C++ does not bounds-check array access, so the write may corrupt adjacent memory with no guaranteed error, and printing a[5] afterward is equally undefined",
+        "It is a compile-time error because the compiler always tracks array bounds"
+      ],
+      "correctAnswer": 2,
+      "explanation": "C-style arrays have no runtime bounds checking. Writing to a[5] on a 5-element array writes past the end, corrupting whatever memory happens to be adjacent — with no guaranteed diagnostic. Reading a[5] afterward is also undefined behavior; any apparent 'success' (like printing 99) is not something the language guarantees, just something that might happen to occur on a given compiler/platform.",
+      "optionExplanations": [
+        "Incorrect — nothing is guaranteed here; appearing to 'work' is a coincidence of implementation details, not a language guarantee.",
+        "Incorrect — C and plain C-style arrays do not throw exceptions on out-of-bounds access (unlike, say, std::vector::at); the failure mode is undefined, not a guaranteed exception.",
+        "Correct — out-of-bounds array access is classic undefined behavior with no runtime bounds checking in C/C++ for raw arrays.",
+        "Incorrect — bounds are not tracked or checked by the compiler at the point of indexing; it compiles without complaint."
+      ],
+      "relatedConcepts": ["bounds checking", "undefined behavior", "memory corruption"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-023",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Memory Address Calculation",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "Given 'int m[3][4]' stored row-major starting at base address 0x1000 with 4-byte ints, what address does &m[2][3] have?",
+      "code": "int m[3][4];\n// base address of m is 0x1000, sizeof(int) == 4\n// &m[2][3] = ?",
+      "options": ["0x1000 + 44 = 0x102C", "0x1000 + 11 = 0x100B", "0x1000 + 12 = 0x100C", "0x1000 + 32 = 0x1020"],
+      "correctAnswer": 0,
+      "explanation": "The flat index is row * cols + col = 2 * 4 + 3 = 11. The byte offset is 11 * sizeof(int) = 11 * 4 = 44 bytes. So &m[2][3] = 0x1000 + 44 = 0x102C.",
+      "optionExplanations": [
+        "Correct — flat index 11 times 4 bytes per int = 44 bytes offset from the base, giving 0x102C.",
+        "Incorrect — 11 is the correct element index, but you must multiply by sizeof(int) (4) to get a byte offset, not add it directly.",
+        "Incorrect — 12 would be row*cols+col+1, an off-by-one error, still needing the *4 byte scaling besides.",
+        "Incorrect — 32 corresponds to element index 8 (row 2, col 0), not element index 11 (row 2, col 3)."
+      ],
+      "relatedConcepts": ["row-major address formula", "pointer arithmetic scaling"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-024",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "2D Array Function Signatures",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "A caller has 'int grid[3][4];' and wants a function that can both use 'm[r][c]' syntax AND correctly type-check at compile time against grid. Which declaration satisfies both requirements?",
+      "code": "int grid[3][4] = { /* ... */ };\n\n// Candidate A\nvoid f_a(int **m);\n// Candidate B\nvoid f_b(int *m, int rows, int cols);\n// Candidate C\nvoid f_c(int (*m)[4]);\n// Candidate D\nvoid f_d(int m[3][4]);  // (equivalent to which candidate after adjustment?)",
+      "options": [
+        "Candidate A, because int** is the universal 2D pointer type",
+        "Candidate C (and equivalently D, since a parameter written as int m[3][4] is adjusted to int (*)[4]) — both type-check against grid and allow m[r][c]",
+        "Candidate B, because it is the only one that compiles",
+        "All four candidates are equivalent and interchangeable"
+      ],
+      "correctAnswer": 1,
+      "explanation": "grid decays to int (*)[4]. Candidate C declares exactly that type, so f_c(grid) type-checks and m[r][c] works naturally. Candidate D's 'int m[3][4]' parameter is adjusted by the compiler to the same int (*)[4] — so D and C are actually the same function signature. Candidate A (int**) does not match grid's decayed type and would not compile without an incorrect cast. Candidate B compiles and works (using data[r*cols+c] math) but does not offer native m[r][c] syntax as requested, and cols must be passed manually rather than being part of the type.",
+      "optionExplanations": [
+        "Incorrect — int** matches an array of separately-allocated row pointers, not a contiguous int[3][4]; grid cannot be passed to it without an unsafe/incorrect cast.",
+        "Correct — grid decays to int (*)[4]; Candidate C declares this directly, and Candidate D's bracket-with-size notation is adjusted to the identical type by the compiler.",
+        "Incorrect — while Candidate B does compile and accepts grid (which decays to int*), it does not provide native m[r][c] syntax — the question requires both m[r][c] AND correct type-checking against grid's decayed type.",
+        "Incorrect — Candidate A has a genuine type mismatch with grid; it is not interchangeable with the others."
+      ],
+      "relatedConcepts": ["2D array decay", "pointer-to-array vs pointer-to-pointer", "parameter type adjustment"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-arrays-025",
+      "subject": "Both",
+      "topic": "C-Style Arrays",
+      "subtopic": "Uninitialized Arrays",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "How should you classify the behavior of this program?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int arr[5];         // no initializer, automatic storage\n    for (int i = 0; i < 5; ++i)\n        printf(\"%d \", arr[i]);\n    return 0;\n}",
+      "options": [
+        "Compilation error — the compiler requires an initializer for local arrays",
+        "Guaranteed to print five zeros, since all memory starts at 0",
+        "Undefined behavior: arr's elements are indeterminate; reading them before any write produces unspecified, possibly different, values each run — there is no guaranteed output",
+        "Guaranteed to print five identical garbage values, the same on every platform"
+      ],
+      "correctAnswer": 2,
+      "explanation": "An automatic array with no initializer has indeterminate values. The C and C++ standards do not guarantee what those values are, and reading an indeterminate value before it is set is undefined behavior. The actual bytes could be stale stack data from a previous function call, differing between runs, compilers, or optimization levels — there is no single 'guaranteed' output to predict.",
+      "optionExplanations": [
+        "Incorrect — this compiles fine; the compiler does not require initializers for local arrays, it just leaves them with indeterminate content.",
+        "Incorrect — only static/global/zero-initialized storage is guaranteed to start at 0; automatic (stack) arrays are not.",
+        "Correct — this is undefined behavior due to reading indeterminate, uninitialized automatic storage; no specific output can be guaranteed.",
+        "Incorrect — the values are not guaranteed to be identical or consistent across platforms, compilers, or even separate runs of the same binary."
+      ],
+      "relatedConcepts": ["indeterminate values", "undefined behavior", "automatic storage duration"],
+      "sourceTopic": "C-Style Arrays",
+      "sourceFile": "3.2-Arrays.html",
+      "languageStandard": "C++17"
+    }
+  ]
+}

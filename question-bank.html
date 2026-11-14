@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Question Bank — C/C++ Fundamentals</title>
+  <link rel="stylesheet" href="assets/css/notes.css" data-notes-css="1" />
+  <link rel="stylesheet" href="assets/css/qbank.css" />
+</head>
+<body class="notes-app qbank-app" data-page="qbank">
+  <header class="notes-topbar">
+    <a class="brand" href="index.html">C/C++ Fundamentals — Eng Mina Notes</a>
+    <div class="spacer"></div>
+    <a class="notes-btn" href="index.html">Notes</a>
+    <button type="button" class="notes-btn" id="themeToggle">Dark</button>
+  </header>
+
+  <main class="qbank-shell" id="qbankRoot">
+    <!-- Hub -->
+    <section class="qbank-view" id="view-hub" data-view="hub">
+      <section class="dash-hero qbank-hero">
+        <h1>Question Bank</h1>
+        <p>
+          Practice C and C++ concepts from your Eng Mina notes. Filter by topic and difficulty,
+          take timed exams, review mistakes, and track weak areas — progress stays in this browser.
+        </p>
+        <div class="dash-stats" id="hubStats"></div>
+      </section>
+
+      <div class="qbank-mode-grid" id="modeGrid">
+        <button type="button" class="qbank-mode-card" data-mode="practice">
+          <h2>Practice</h2>
+          <p>Choose subject, topic, difficulty, and type. Immediate feedback after each answer.</p>
+        </button>
+        <button type="button" class="qbank-mode-card" data-mode="exam">
+          <h2>Exam</h2>
+          <p>Randomized set. Answers hidden until you submit. Optional countdown timer.</p>
+        </button>
+        <button type="button" class="qbank-mode-card" data-mode="random">
+          <h2>Random Practice</h2>
+          <p>Mixed questions from all topics, no repeats in-session, biased toward weak areas.</p>
+        </button>
+        <button type="button" class="qbank-mode-card" data-mode="review">
+          <h2>Review</h2>
+          <p>Revisit answered questions, filter incorrect ones, and retry with full explanations.</p>
+        </button>
+        <button type="button" class="qbank-mode-card" data-mode="dashboard">
+          <h2>Performance</h2>
+          <p>Accuracy by topic and difficulty, plus topics that need revision.</p>
+        </button>
+      </div>
+
+      <section class="module-card qbank-topics-card">
+        <header>
+          <h2>Topics covered</h2>
+          <span class="badge both" id="topicCountBadge">0 topics</span>
+        </header>
+        <div class="qbank-topic-list" id="hubTopicList"></div>
+      </section>
+    </section>
+
+    <!-- Setup (practice / exam / random filters) -->
+    <section class="qbank-view" id="view-setup" data-view="setup" hidden>
+      <div class="qbank-toolbar">
+        <button type="button" class="notes-btn" data-nav="hub">← Back</button>
+        <h1 id="setupTitle">Setup</h1>
+      </div>
+      <form class="qbank-setup" id="setupForm">
+        <div class="qbank-field">
+          <label for="filterSubject">Subject</label>
+          <select id="filterSubject">
+            <option value="all">All (C &amp; C++)</option>
+            <option value="C">C</option>
+            <option value="C++">C++</option>
+            <option value="Both">Both / language-agnostic</option>
+          </select>
+        </div>
+        <div class="qbank-field">
+          <label for="filterTopic">Topic</label>
+          <select id="filterTopic">
+            <option value="all">All topics</option>
+          </select>
+        </div>
+        <div class="qbank-field">
+          <label>Difficulty</label>
+          <div class="qbank-checks" id="filterDifficulty">
+            <label><input type="checkbox" value="easy" checked /> Easy</label>
+            <label><input type="checkbox" value="medium" checked /> Medium</label>
+            <label><input type="checkbox" value="hard" checked /> Hard</label>
+          </div>
+        </div>
+        <div class="qbank-field" id="typeField">
+          <label for="filterType">Question type</label>
+          <select id="filterType">
+            <option value="all">All types</option>
+            <option value="multiple-choice">Multiple Choice</option>
+            <option value="true-false">True / False</option>
+            <option value="predict-output">Predict the Output</option>
+            <option value="find-error">Find the Error</option>
+            <option value="code-analysis">Code Analysis</option>
+            <option value="conceptual">Conceptual</option>
+            <option value="compare-differentiate">Compare &amp; Differentiate</option>
+            <option value="practical-scenario">Practical Scenario</option>
+          </select>
+        </div>
+        <div class="qbank-field exam-only" hidden>
+          <label for="examCount">Number of questions</label>
+          <input type="number" id="examCount" min="5" max="100" value="20" />
+        </div>
+        <div class="qbank-field exam-only" hidden>
+          <label for="examTimer">Timer (minutes, 0 = off)</label>
+          <input type="number" id="examTimer" min="0" max="180" value="0" />
+        </div>
+        <div class="qbank-setup-meta" id="setupMeta">Matching: —</div>
+        <div class="qbank-setup-actions">
+          <button type="submit" class="notes-btn primary" id="startSessionBtn">Start</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Session (practice / exam / random / review answering) -->
+    <section class="qbank-view" id="view-session" data-view="session" hidden>
+      <div class="qbank-toolbar">
+        <button type="button" class="notes-btn" id="exitSessionBtn">← Exit</button>
+        <div class="qbank-session-meta">
+          <span id="sessionModeLabel">Practice</span>
+          <span id="sessionProgressLabel">1 / 1</span>
+          <span id="sessionTimer" hidden></span>
+        </div>
+        <div class="progress-wrap qbank-session-progress">
+          <div class="progress-bar" aria-hidden="true"><span id="sessionProgressFill"></span></div>
+        </div>
+      </div>
+
+      <article class="qbank-card" id="questionCard">
+        <div class="qbank-q-meta" id="qMeta"></div>
+        <h2 class="qbank-q-text" id="qText"></h2>
+        <pre class="qbank-code" id="qCode" hidden><code></code></pre>
+        <div class="qbank-options" id="qOptions" role="listbox"></div>
+        <div class="qbank-feedback" id="qFeedback" hidden></div>
+        <div class="qbank-actions" id="qActions">
+          <button type="button" class="notes-btn primary" id="checkBtn">Check answer</button>
+          <button type="button" class="notes-btn" id="prevBtn">Previous</button>
+          <button type="button" class="notes-btn primary" id="nextBtn">Next</button>
+          <button type="button" class="notes-btn primary" id="submitExamBtn" hidden>Submit exam</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Exam results -->
+    <section class="qbank-view" id="view-results" data-view="results" hidden>
+      <div class="qbank-toolbar">
+        <button type="button" class="notes-btn" data-nav="hub">← Hub</button>
+        <h1>Exam results</h1>
+      </div>
+      <div class="dash-stats" id="resultsStats"></div>
+      <div class="qbank-results-list" id="resultsList"></div>
+      <div class="qbank-setup-actions">
+        <button type="button" class="notes-btn primary" data-nav="hub">Back to hub</button>
+        <button type="button" class="notes-btn" id="reviewMissedBtn">Review missed</button>
+      </div>
+    </section>
+
+    <!-- Performance dashboard -->
+    <section class="qbank-view" id="view-dashboard" data-view="dashboard" hidden>
+      <div class="qbank-toolbar">
+        <button type="button" class="notes-btn" data-nav="hub">← Back</button>
+        <h1>Performance</h1>
+        <button type="button" class="notes-btn" id="resetProgressBtn">Reset progress</button>
+      </div>
+      <div class="dash-stats" id="dashPerfStats"></div>
+      <div class="qbank-perf-grid">
+        <section class="module-card">
+          <header><h2>By topic</h2></header>
+          <div class="qbank-perf-table" id="perfByTopic"></div>
+        </section>
+        <section class="module-card">
+          <header><h2>By difficulty</h2></header>
+          <div class="qbank-perf-table" id="perfByDifficulty"></div>
+        </section>
+        <section class="module-card">
+          <header><h2>Weak topics</h2></header>
+          <div id="weakTopics"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Review filter -->
+    <section class="qbank-view" id="view-review-setup" data-view="review-setup" hidden>
+      <div class="qbank-toolbar">
+        <button type="button" class="notes-btn" data-nav="hub">← Back</button>
+        <h1>Review</h1>
+      </div>
+      <form class="qbank-setup" id="reviewForm">
+        <div class="qbank-field">
+          <label for="reviewFilter">Show</label>
+          <select id="reviewFilter">
+            <option value="incorrect">Incorrect answers only</option>
+            <option value="all">All answered</option>
+            <option value="correct">Correct answers only</option>
+          </select>
+        </div>
+        <div class="qbank-field">
+          <label for="reviewTopic">Topic</label>
+          <select id="reviewTopic">
+            <option value="all">All topics</option>
+          </select>
+        </div>
+        <div class="qbank-setup-meta" id="reviewMeta">Matching: —</div>
+        <div class="qbank-setup-actions">
+          <button type="submit" class="notes-btn primary">Start review</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="qbank-loading" id="loadingOverlay" hidden>
+    <div class="qbank-loading-card">Loading question bank…</div>
+  </div>
+
+  <script src="assets/js/curriculum.js"></script>
+  <script src="assets/js/qbank.js"></script>
+</body>
+</html>

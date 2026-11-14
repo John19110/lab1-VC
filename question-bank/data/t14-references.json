@@ -1,0 +1,848 @@
+{
+  "topicId": "t14",
+  "topic": "References & Parameter Passing",
+  "subject": "C++",
+  "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+  "questions": [
+    {
+      "id": "cpp-references-001",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Pointer basics",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "According to the notes, what are the core characteristics of a pointer?",
+      "code": null,
+      "options": [
+        "Pointers store the memory address of a variable, can be null, can be reassigned to point to different objects, and use '*' to declare and '&' to get an address",
+        "Pointers store a copy of a variable's value and can never change what they point to",
+        "Pointers are always automatically initialized to point at a valid object",
+        "Pointers cannot be null under any circumstances"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes list exactly these characteristics: 'Pointers store the memory address of a variable... Pointers can be null... Pointers can be reassigned to point to different objects... You use the * operator to declare a pointer and the & operator to get the address of a variable.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' listed pointer characteristics verbatim.",
+        "Pointers store an address, not a copy of the value; and they CAN be reassigned to point elsewhere, per the notes.",
+        "The notes show an example 'int *ptr = nullptr;' — pointers are not automatically initialized to something valid; they must be explicitly set.",
+        "The notes explicitly state 'Pointers can be null, meaning they may not point to any object.'"
+      ],
+      "relatedConcepts": ["pointers", "memory addresses"],
+      "sourceTopic": "Pointers — Characteristics",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-002",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Dereferencing a null pointer",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What is wrong with the following code?",
+      "code": "int *ptr = nullptr;\n*ptr = 10;",
+      "options": [
+        "Nothing; assigning through a null pointer safely does nothing",
+        "This is undefined behavior — dereferencing a null pointer ('*ptr = 10;') to write through it",
+        "'nullptr' is not valid C++ syntax",
+        "This only fails if ptr is declared 'const int *'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes label this exact code under 'Dereferencing Null Pointers:' and mark the assignment line '// Undefined behavior'.",
+      "optionExplanations": [
+        "Dereferencing a null pointer does not 'safely do nothing' — the notes explicitly call it undefined behavior.",
+        "Correct — this matches the notes' exact labeling of this code as undefined behavior.",
+        "'nullptr' is valid, standard C++11 syntax for the null pointer literal.",
+        "The constness of the pointer's target is unrelated here; the problem is dereferencing a null address at all."
+      ],
+      "relatedConcepts": ["null pointer", "undefined behavior"],
+      "sourceTopic": "Common Mistakes — Dereferencing Null Pointers",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-003",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Memory leaks with pointers",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What problem does this code demonstrate?",
+      "code": "int *arr = new int[10];\n// Forgetting to delete",
+      "options": [
+        "A dangling pointer",
+        "A memory leak — memory allocated with 'new' is never released with a matching 'delete[]'",
+        "Undefined behavior from pointer arithmetic",
+        "A compile error because 'new int[10]' is invalid syntax"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes label this example under 'Memory Leaks:' stating 'Allocating memory with new and forgetting to delete it can lead to memory leaks.'",
+      "optionExplanations": [
+        "A dangling pointer results from deleting memory the pointer still refers to, not from forgetting to delete at all — this is the opposite scenario.",
+        "Correct — this matches the notes' exact example and heading for memory leaks.",
+        "No pointer arithmetic occurs in this snippet; the issue is purely a missing deallocation.",
+        "'new int[10]' is valid, standard dynamic array allocation syntax in C++."
+      ],
+      "relatedConcepts": ["memory leak", "dynamic allocation"],
+      "sourceTopic": "Common Mistakes — Memory Leaks",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-004",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Dangling pointers",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "According to the notes, what exactly makes a pointer 'dangling'?",
+      "code": "int *ptr = new int(5);\ndelete ptr;\n// ptr is now a dangling pointer",
+      "options": [
+        "Any pointer that was never initialized",
+        "When you delete a pointer but do not set it to nullptr afterward, the pointer still holds the (now invalid) address — using it afterward is dangerous",
+        "Any pointer declared with 'const'",
+        "A pointer that points to a global variable"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state under 'Dangling Pointers:' — 'When you delete a pointer but do not set it to nullptr, it becomes a dangling pointer,' directly matching this example.",
+      "optionExplanations": [
+        "An uninitialized pointer is a separate issue; a dangling pointer specifically used to be valid but now points to freed memory.",
+        "Correct — this matches the notes' exact definition of a dangling pointer.",
+        "'const'-ness of a pointer's target is unrelated to whether it dangles after a delete.",
+        "Pointing to a global variable is unrelated to dangling; dangling specifically follows a 'delete' (or scope-exit) without nulling the pointer."
+      ],
+      "relatedConcepts": ["dangling pointer", "delete"],
+      "sourceTopic": "Common Mistakes — Dangling Pointers",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-005",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Pointer arithmetic risk",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What is wrong with this code?",
+      "code": "int arr[3] = {1, 2, 3};\nint *p = arr;\np += 4;  // Out of bounds access",
+      "options": [
+        "Nothing; pointers can always be advanced by any amount safely",
+        "'p += 4' moves the pointer past the end of the 3-element array, producing an out-of-bounds pointer and undefined behavior if dereferenced",
+        "The array 'arr' should have been declared as a pointer",
+        "'p += 4' is a syntax error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact code with the comment '// Out of bounds access' under 'Pointer Arithmetic:' — 'Incorrectly calculating indices or going out of bounds can lead to undefined behavior.'",
+      "optionExplanations": [
+        "The notes explicitly flag this exact arithmetic as going out of bounds — it is not inherently safe.",
+        "Correct — this matches the notes' exact labeling and explanation of this pointer arithmetic mistake.",
+        "'int arr[3]' decaying to a pointer 'p' is standard, valid C++ array-to-pointer decay.",
+        "'p += 4' is valid pointer-arithmetic syntax; the issue is that the resulting address is out of the array's bounds, not a syntax problem."
+      ],
+      "relatedConcepts": ["pointer arithmetic", "undefined behavior", "array bounds"],
+      "sourceTopic": "Common Mistakes — Pointer Arithmetic",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-006",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "What is a reference",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "How do the notes define a reference?",
+      "code": null,
+      "options": [
+        "A reference is a separate variable that holds a copy of another variable's address",
+        "A reference is an alias for an existing object — another name bound to the same memory. Once initialized, it must refer to something and cannot be reseated",
+        "A reference is a type of smart pointer introduced in C++20",
+        "A reference and a pointer are exactly the same thing with different syntax, with no behavioral differences"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes define it exactly: 'A reference is an alias for an existing object—another name bound to the same memory. Once initialized, a reference must refer to something and cannot be reseated.'",
+      "optionExplanations": [
+        "A reference does not hold an address as a separate value the way a pointer does; it is described as being the same memory under another name.",
+        "Correct — this is the notes' exact definition of a reference.",
+        "References are a core C++ language feature (not a C++20 smart pointer); smart pointers are a distinct standard-library concept.",
+        "The notes list clear behavioral differences (nullability, reassignment, syntax, memory management) between pointers and references, so they are not interchangeable."
+      ],
+      "relatedConcepts": ["references", "aliasing"],
+      "sourceTopic": "References — What is Reference",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-007",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Uninitialized references",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "Why does the following line fail to compile?",
+      "code": "int &ref; // Error: can't be uninitialized",
+      "options": [
+        "References can be left uninitialized and bound later, just like pointers",
+        "References must always be initialized at the point of declaration — an uninitialized reference is a compile error, unlike a pointer which can be declared without a value",
+        "'ref' is a reserved keyword and cannot be used as an identifier",
+        "This fails only because the type should have been 'int&&' instead of 'int&'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'References must always be initialized when created and cannot be reassigned to refer to another variable' and mark this exact line '// Error: can't be uninitialized'.",
+      "optionExplanations": [
+        "This is precisely the difference from pointers: references cannot be left uninitialized and bound later; the notes mark this exact pattern as an error.",
+        "Correct — this matches the notes' explicit characteristic and comment on this exact code.",
+        "'ref' is a valid, ordinary identifier in C++, not a reserved keyword.",
+        "The issue is the missing initializer, not the reference category (lvalue vs rvalue reference)."
+      ],
+      "relatedConcepts": ["reference initialization"],
+      "sourceTopic": "Uninitialized References",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-008",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Pass-by-reference to modify",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What value does 'v' have after this call?",
+      "code": "void increment(int& n) {\n    n++;\n}\nint main() {\n    int v = 3;\n    increment(v); // v becomes ?\n}",
+      "options": [
+        "v is still 3 (references don't allow modification)",
+        "v becomes 4",
+        "Compile error: cannot pass 'v' by reference",
+        "v becomes undefined"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show this exact example with the comment 'increment(v); // v becomes 4}' — because 'n' is a reference (alias) for 'v', incrementing 'n' directly modifies 'v'.",
+      "optionExplanations": [
+        "References exist precisely to allow a function to modify the caller's variable, as shown by this example changing v.",
+        "Correct — this matches the notes' documented result exactly.",
+        "Passing a local int variable by non-const reference is a completely standard, valid call.",
+        "The reference binds to a perfectly well-defined, existing variable 'v'; there is nothing undefined about this call."
+      ],
+      "relatedConcepts": ["pass-by-reference", "alias"],
+      "sourceTopic": "References — use Case",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-009",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Swap via references",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What are the values of x and y after this call?",
+      "code": "void swap(int& a, int& b) {\n    int t = a;\n    a = b;\n    b = t;\n}\nint main() {\n    int x = 4;\n    int y = 5;\n    swap(x, y);\n    // x = ? , y = ?\n}",
+      "options": [
+        "x = 4, y = 5 (unchanged, since arguments are copied)",
+        "x = 5, y = 4",
+        "x = 5, y = 5",
+        "Compile error: cannot swap two int references"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show exactly this example with the comment '//y=4 , x=5' — because 'a' and 'b' are references (aliases) to 'x' and 'y', swapping through them swaps the actual variables: x ends up as 5 and y ends up as 4.",
+      "optionExplanations": [
+        "Because the parameters are references (not copies), the actual variables x and y are modified by the swap.",
+        "Correct — this matches the notes' documented result: x becomes 5 and y becomes 4.",
+        "A true swap should never leave both variables equal; t correctly preserves a's original value during the exchange.",
+        "Passing two int lvalues by non-const reference to a swap function is entirely valid, standard C++ (this is the basis of std::swap)."
+      ],
+      "relatedConcepts": ["pass-by-reference", "swap idiom"],
+      "sourceTopic": "Pass-by-reference to modify",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-010",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Pass-by-const-reference purpose",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "Why would you declare a function parameter as 'const std::string&' instead of plain 'std::string'?",
+      "code": "void print(const std::string& s);",
+      "options": [
+        "To allow the function to modify the caller's string",
+        "To avoid copying a potentially large object while still preventing the function from modifying it ('read-only' access)",
+        "Because plain 'std::string' parameters are not allowed in C++",
+        "To make the string automatically convert to a C-style char*"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This matches the notes' 'Pass-by-const-reference to avoid copies' use case, reinforced by the example 'len(const std::string& arr)' where an attempted write ('arr[i]='s';') is explicitly commented '//Assigment of readonly location'.",
+      "optionExplanations": [
+        "The 'const' qualifier explicitly prevents modification through this reference, as shown by the commented-out illegal assignment in the notes' example.",
+        "Correct — this matches the notes' stated use case: avoiding copies of large objects while keeping them read-only.",
+        "Plain 'std::string' parameters are perfectly valid (just less efficient for large strings since they copy).",
+        "Const references do not perform any implicit conversion to C-style strings; that's unrelated to this feature."
+      ],
+      "relatedConcepts": ["const reference", "avoiding copies"],
+      "sourceTopic": "Pass-by-const-reference to avoid copies",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-011",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Range-based loop modification",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What does this code print?",
+      "code": "vector<int> vect{ 10, 20, 30, 40 };\n\nfor (int& x : vect) {\n    x = x + 5;\n}\nfor (int x : vect) {\n    cout << x << \" \";\n}",
+      "options": [
+        "10 20 30 40 (the vector is unchanged)",
+        "15 25 35 45",
+        "5 5 5 5",
+        "Compile error: cannot use '&' in a range-based for loop"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes present this exact snippet under 'Modify Data in Range Based Loops' with the comment 'We can modify elements if we use reference' — binding 'x' as 'int&' lets 'x = x + 5' mutate the actual vector elements, turning {10,20,30,40} into {15,25,35,45}.",
+      "optionExplanations": [
+        "Using 'int&' in the loop variable specifically enables modifying the underlying elements, unlike a by-value 'int x'.",
+        "Correct — each element gets +5 added through the reference, producing this exact output.",
+        "This would only happen if every element were reassigned to a constant 5, not incremented by 5.",
+        "Using a reference as the range-based for-loop variable ('int& x : vect') is standard, valid C++11 syntax."
+      ],
+      "relatedConcepts": ["range-based for loop", "reference"],
+      "sourceTopic": "Modify Data in Range Based Loops",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-012",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "References implemented as pointers",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "According to the notes, how are references typically implemented 'under the hood'?",
+      "code": null,
+      "options": [
+        "References are typically implemented as pointers, but exposed with safer, simpler syntax (no explicit dereferencing, no null, no reseating)",
+        "References are implemented as a completely separate, unrelated hardware mechanism from pointers",
+        "References exist only at compile time and produce no machine code at all",
+        "References are implemented by making a full deep copy of the referenced object"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'References are typically implemented under the hood as pointers, but with safer syntax.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' exact statement about the typical implementation of references.",
+        "The notes explicitly connect references to pointers as the underlying implementation mechanism, not something unrelated.",
+        "References do generate real machine code (typically address loads/stores), just like pointer-based code.",
+        "References alias the original object; they do not copy it — that's part of why they're efficient for pass-by-reference."
+      ],
+      "relatedConcepts": ["references", "pointers", "implementation detail"],
+      "sourceTopic": "What is Reference",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-013",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "The 'ref = y' rebinding trap",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What does this code print after 'ref = y;' executes?",
+      "code": "int x = 10;\nint y = 20;\nint &ref = x;   // ref is bound to x\n\nref = y;        // THE CONFUSING LINE\n\nstd::cout << \"Value of x: \" << x << \"\\n\";",
+      "options": [
+        "Value of x: 10 (ref now refers to y, leaving x untouched)",
+        "Value of x: 20 (ref = y copies y's VALUE into x; it does NOT rebind ref to refer to y)",
+        "Compile error: cannot assign to a reference after initialization",
+        "Value of x: 0 (undefined behavior)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact example 'THE CONFUSING LINE' and explain: 'ref = y; // ... Value of x: // x changed to 20!' — because 'ref' is permanently bound to 'x', writing through 'ref' writes into 'x', not into 'ref' making it refer to 'y'.",
+      "optionExplanations": [
+        "A reference can never be rebound after initialization — 'ref = y' does NOT make ref start referring to y; it writes y's value into x instead.",
+        "Correct — this matches the notes' exact documented output: x becomes 20 because the assignment writes through the permanent alias into x.",
+        "'ref = y' is valid, legal C++; it performs a value assignment through the alias rather than failing to compile.",
+        "This is well-defined behavior (not UB) — the notes show a precise, deterministic resulting value of 20 for x."
+      ],
+      "relatedConcepts": ["reference immutability", "aliasing", "common mistake"],
+      "sourceTopic": "Common Mistakes — Reference Immutability (Binding)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-014",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Non-const reference cannot bind to rvalue",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "Why does this line fail to compile?",
+      "code": "int& ref2 = 10; // ERROR",
+      "options": [
+        "'10' is not a valid int literal in C++",
+        "A non-const lvalue reference cannot bind to an rvalue (a temporary like the literal 10) — only const references or rvalue references can bind to temporaries",
+        "'ref2' is a reserved identifier",
+        "Reference declarations cannot use '=' for initialization"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact line '// ERROR:(can't bind non-const ref can't bind to rvalue (int)' — a plain 'int&' requires an addressable, modifiable lvalue, which a literal is not.",
+      "optionExplanations": [
+        "'10' is a perfectly ordinary int literal; the problem is about reference-binding rules, not literal syntax.",
+        "Correct — this matches the notes' exact error comment on this line.",
+        "'ref2' is an ordinary, unreserved identifier.",
+        "'int& ref1 = a;' elsewhere in the same notes example uses '=' for reference initialization successfully; the '=' syntax itself is fine."
+      ],
+      "relatedConcepts": ["lvalue reference", "rvalue binding rules"],
+      "sourceTopic": "References Lvalue",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-015",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Non-const reference cannot bind to const object",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "Given 'const int ca = 2;', why does this line fail to compile?",
+      "code": "const int ca = 2;\nint& ref3 = ca; // ERROR",
+      "options": [
+        "'const' variables cannot be used in expressions at all",
+        "A non-const reference ('int&') cannot bind to a const object ('ca'), because that would allow modifying a value declared const through the reference — use 'const int&' instead",
+        "'ca' must be declared with 'constexpr' instead of 'const'",
+        "This actually compiles fine; there is no error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact line '// ERROR: can't bind non-const ref to const' — binding a plain 'int&' to a 'const int' would let code modify a value that was declared immutable, so the compiler forbids it.",
+      "optionExplanations": [
+        "'const' values can absolutely be used in expressions (e.g., read, passed by const reference); the specific issue here is the non-const reference type.",
+        "Correct — this matches the notes' exact error comment and the underlying reasoning about const-correctness.",
+        "'const' (not 'constexpr') is exactly what the notes use for 'ca'; 'constexpr' is a different, stricter qualifier and isn't required here.",
+        "The notes explicitly mark this line as an ERROR, not as valid code."
+      ],
+      "relatedConcepts": ["const-correctness", "lvalue reference"],
+      "sourceTopic": "References Lvalue",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-016",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Const reference special feature: binding to temporaries",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Why do BOTH of these calls work, even though one passes a variable and the other passes a literal?",
+      "code": "void printNum(const int &n) {\n    std::cout << n;\n    // n++; // ERROR: Read-only\n}\n\nint main() {\n    int x = 5;\n    printNum(x);   // Works\n    printNum(10);  // Works (Special feature of const ref)\n}",
+      "options": [
+        "printNum(10) secretly creates a global variable holding the value 10 and passes that by reference",
+        "A const lvalue reference ('const int&') can bind to BOTH ordinary lvalues (like x) and temporary rvalues (like the literal 10) — this is a special, documented feature of const references",
+        "printNum(10) is actually a different overload chosen by the compiler",
+        "This only compiles because 'n++' was deleted; otherwise it would fail even for printNum(x)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes describe 'Const L-value Reference (const int &)' as binding to 'Variables (l-values) OR temporary values (r-values)' and explicitly comment 'printNum(10); // Works (Special feature of const ref)'.",
+      "optionExplanations": [
+        "No hidden global variable is created; the const reference simply binds directly to the temporary produced by the literal 10.",
+        "Correct — this matches the notes' exact description of const lvalue references binding to both lvalues and rvalues, plus the explicit comment calling this out as a special feature.",
+        "There is only one 'printNum' overload shown; no overload resolution ambiguity or alternative is involved.",
+        "The commented-out 'n++' line is shown as what WOULD fail (since n is read-only via const&); removing it doesn't change why printNum(10) itself compiles."
+      ],
+      "relatedConcepts": ["const reference", "binding to temporaries", "rvalue binding"],
+      "sourceTopic": "B. Const L-value Reference (const int &)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-017",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Returning a reference lets you modify the original",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "What are the final values of x and y printed by this program?",
+      "code": "int& getMax(int &a, int &b) {\n    return (a > b) ? a : b;\n}\nint main() {\n    int x = 10, y = 20;\n    int &maxVal = getMax(x, y); // maxVal --> y\n    maxVal = 30;                // y = 30\n    cout << \"x = \" << x << \", y = \" << y;\n}",
+      "options": [
+        "x = 10, y = 20 (getMax only returns a copy, so nothing changes)",
+        "x = 10, y = 30",
+        "x = 30, y = 20",
+        "x = 30, y = 30"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes annotate this exact code: 'int &maxVal = getMax(x, y); //maxVal-->y' and 'maxVal = 30; //y=30', with the final comment '// x=10 , y=30' — because getMax returns a reference to the actual larger variable (y), assigning through maxVal modifies y directly while x is untouched.",
+      "optionExplanations": [
+        "getMax's return type is 'int&' (a reference), not 'int' — it returns the real variable, not a copy, so maxVal = 30 does change y.",
+        "Correct — this matches the notes' exact annotated output.",
+        "getMax returns a reference to y (the larger value, since 20 > 10), not to x, so x remains 10 and y is the one modified.",
+        "Only y is modified through maxVal, since getMax's reference refers specifically to y, not x."
+      ],
+      "relatedConcepts": ["returning references", "aliasing"],
+      "sourceTopic": "Returning Reference from Functions",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-018",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Dangling reference from returning a local variable",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is the critical bug in this function?",
+      "code": "// DANGER: Returning reference to local variable (dangling)\nint& bad() {\n    int x = 42;\n    return x;    // undefined behavior\n}\n\nint &ref = bad();\nref = 10; // Error RunTime:: Segmentation fault",
+      "options": [
+        "'bad()' should have returned 'int' by value instead of 'int&' — but as written, the function returns a reference to a local variable that is destroyed when the function returns, leaving 'ref' dangling",
+        "'ref' should have been declared as a pointer instead of a reference, which would fix the bug entirely",
+        "The function name 'bad' is not a valid identifier",
+        "This is perfectly safe as long as 'ref' is never assigned to"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes explicitly label this 'DANGER: Returning reference to local variable (dangling)' and mark 'return x;' as '// undefined behavior', with the later usage causing '// Error RunTime:: Segmentation fault'. The fix is to not return a reference to a variable whose lifetime ends at function exit.",
+      "optionExplanations": [
+        "Correct — this matches the notes' explicit 'DANGER' labeling and explanation: the real bug is returning a reference to a destroyed local, and returning by value would have avoided it.",
+        "Changing 'ref' from a reference to a pointer wouldn't fix the fundamental problem — the pointed-to/referenced memory ('x') is already destroyed; the dangling access danger remains either way.",
+        "'bad' is a completely valid function name in C++.",
+        "The notes show that even just using 'ref' afterward (via 'ref = 10;') triggers a runtime segmentation fault — it is not safe even without assignment, since reading it is also undefined behavior."
+      ],
+      "relatedConcepts": ["dangling reference", "lifetime", "undefined behavior"],
+      "sourceTopic": "Return by reference (be careful with lifetimes!)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-019",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Non-const vs const lvalue reference",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "According to the notes' breakdown of the three main reference types, how do a non-const lvalue reference ('int&') and a const lvalue reference ('const int&') differ in what they can bind to and what they allow?",
+      "code": null,
+      "options": [
+        "They are functionally identical; 'const' is just a stylistic choice with no effect on binding",
+        "Non-const lvalue reference ('int&') binds ONLY to modifiable variables (lvalues) and allows modification; const lvalue reference ('const int&') binds to BOTH variables and temporaries (rvalues) but only allows reading, not modification",
+        "Non-const lvalue reference binds to temporaries only; const lvalue reference binds to variables only",
+        "Both can bind to temporaries, but only the non-const version allows modification of the temporary"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: Non-const lvalue reference — 'What it binds to: Only modifiable variables (l-values)... Use case: Changing a variable passed into a function.' Const lvalue reference — 'What it binds to: Variables (l-values) OR temporary values (r-values)... Use case: Reading large data efficiently without copying it. You cannot modify the data.'",
+      "optionExplanations": [
+        "'const' fundamentally changes both what the reference can bind to (adding rvalues) and what operations are allowed (removing modification) — it is not purely stylistic.",
+        "Correct — this matches the notes' exact description of both reference categories.",
+        "This reverses the notes' actual rule: it is the CONST reference that can bind to temporaries, while the non-const one cannot.",
+        "Binding a non-const reference to a temporary is illegal in standard C++ (as shown by 'int& ref2 = 10; // ERROR'); only const (or rvalue) references may bind to temporaries."
+      ],
+      "relatedConcepts": ["lvalue reference", "const reference", "binding rules"],
+      "sourceTopic": "The Three Main Types of References",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-020",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Rvalue references and move semantics",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "Why does the second call below fail to compile?",
+      "code": "void process(int &&n) {\n    std::cout << \"Processing temporary: \" << n;\n}\n\nint main() {\n    process(10); // Works\n    int x = 10;\n    process(x); // ERROR: x is not a temporary\n}",
+      "options": [
+        "'process(10)' also fails; both calls are invalid",
+        "An rvalue reference ('int&&') can only bind to temporary objects (rvalues) that are about to be destroyed — 'x' is a named variable (an lvalue), so it cannot bind directly to 'int&&' without an explicit cast like std::move(x)",
+        "'process' can never take any parameters of type 'int&&'",
+        "The issue is that 'x' was not declared 'const'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes describe 'R-value Reference (int &&)' as binding to 'Temporary objects that are about to be destroyed (r-values)' for 'Optimization (Move Semantics)', and mark 'process(x); // ERROR: x is not a temporary' directly in the example.",
+      "optionExplanations": [
+        "The notes explicitly show 'process(10); // Works' — rvalue references bind to temporaries like literal 10 just fine.",
+        "Correct — this matches the notes' exact explanation and comment on why process(x) fails while process(10) succeeds.",
+        "The function signature 'void process(int &&n)' itself is perfectly valid, standard C++11 syntax.",
+        "'const'-ness is unrelated here; the issue is that 'x' is a named lvalue, not whether it's const."
+      ],
+      "relatedConcepts": ["rvalue reference", "move semantics", "C++11"],
+      "sourceTopic": "C. R-value Reference (int &&) — Advanced (C++11)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-021",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Confusing references and pointers",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is the mistake in this code?",
+      "code": "void func(int &x) { // Must pass a valid int\n    // Logic here\n}\n\nint *p = nullptr;\nfunc(*p); // Error: trying to dereference a nullptr",
+      "options": [
+        "'func' should have taken 'int*' instead of 'int&'",
+        "The call '*p' dereferences a null pointer to try to produce an int to bind the reference to — this is undefined behavior, demonstrating a case where developers mistakenly use references where a nullable pointer was really needed",
+        "References cannot be used as function parameters at all",
+        "'nullptr' can only be assigned to variables of type 'int', not 'int*'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes present this under 'Confusing References and Pointers:' noting 'Developers may mistakenly use references when they meant to use pointers, especially when dealing with cases where the variable may not exist (null pointers)' and mark the call '// Error: trying to dereference a nullptr'.",
+      "optionExplanations": [
+        "The function signature itself ('int &x') is fine; the actual bug is at the call site, dereferencing a null pointer to obtain the argument.",
+        "Correct — this matches the notes' exact explanation of this specific mistake category and the marked error.",
+        "References are commonly and validly used as function parameters throughout these notes (e.g., increment, swap, getMax).",
+        "'nullptr' is specifically the null pointer literal and is assigned to 'int *p' here — it cannot be assigned to a plain 'int'."
+      ],
+      "relatedConcepts": ["references vs pointers", "null pointer", "common mistake"],
+      "sourceTopic": "Confusing References and Pointers",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-022",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Pointer vs reference comparison",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "According to the notes' comparison table, how do pointers and references differ on nullability, reassignment, and memory management?",
+      "code": null,
+      "options": [
+        "Pointers: can be null, can be reassigned to different objects, require explicit deletion if allocated. References: cannot be null, cannot be changed after initialization, automatically managed (no new/delete)",
+        "Pointers: cannot be null, cannot be reassigned. References: can be null, can be reassigned freely",
+        "Both pointers and references can be null and can be reassigned; they differ only in syntax",
+        "References require explicit deletion just like heap-allocated pointers"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes' comparison table states exactly: Pointers — 'Can be null', 'Can point to different objects', 'Requires explicit deletion if allocated'; References — 'Cannot be null', 'Cannot be changed after initialization', 'Automatically managed (no new/delete)'.",
+      "optionExplanations": [
+        "Correct — this matches the notes' Pointer & Reference comparison table exactly.",
+        "This reverses the actual table values from the notes.",
+        "The notes' table explicitly lists different nullability and reassignment behavior for pointers versus references — they are not merely a syntax difference.",
+        "References don't involve 'new'/'delete' management at all in the notes' table — they alias existing objects rather than owning separately allocated memory."
+      ],
+      "relatedConcepts": ["pointer vs reference", "comparison table"],
+      "sourceTopic": "Pointer & Reference",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-023",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Call by value — the 'Photocopy' analogy",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "The notes describe Call by Value as 'The Photocopy' — you give a copy, so the original is safe. What does this program print, and why?",
+      "code": "void modifyValue(int x) { // x is a COPY\n    x = 100; // Only changes the copy\n}\n\nint main() {\n    int a = 10;\n    modifyValue(a);\n    // 'a' is ... ?\n}",
+      "options": [
+        "'a' is now 100, because modifyValue changes the original",
+        "'a' is still 10, because 'x' inside modifyValue is a separate copy of 'a' — matching the 'Photocopy' analogy where the original document is never touched",
+        "Compile error: cannot pass 'a' by value",
+        "'a' becomes undefined after the call"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact example with 'void modifyValue(int x) { // x is a COPY' and conclude \"// 'a' is still 10\" — matching the Photocopy analogy: 'If they burn the paper, your original is safe... The original variable is NOT modified.'",
+      "optionExplanations": [
+        "Call by value explicitly does NOT modify the original — that's the entire point of the 'Photocopy' analogy in the notes.",
+        "Correct — this matches both the notes' documented comment ('a' is still 10) and the Photocopy analogy's explicit guarantee that the original is untouched.",
+        "Passing an 'int' by value is completely standard, valid C++.",
+        "'a' remains a perfectly well-defined int with value 10 after the call; nothing about this is undefined."
+      ],
+      "relatedConcepts": ["call by value", "pass-by-value"],
+      "sourceTopic": "A. Call by Value (The \"Photocopy\")",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-024",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Why the address of ref doesn't change after 'ref = y'",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "In the reference-rebinding trap example, after executing 'ref = y;', what does printing '&ref' (the address of ref) show, and why does this prove references can't be reseated?",
+      "code": "int x = 10;\nint y = 20;\nint &ref = x; // ref is bonded to x\n\nstd::cout << \"Address of ref: \" << &ref << \"\\n\"; // Same address as x\n\nref = y;\n\nstd::cout << \"Address of ref: \" << &ref << \"\\n\"; // STILL the address of x!",
+      "options": [
+        "The address of ref changes to y's address after 'ref = y;', proving references CAN be reseated",
+        "The address of ref is STILL the same as x's address even after 'ref = y;' — because '&ref' always yields the address of whatever ref is permanently bound to (x), proving 'ref = y' only copied y's value into x and did not rebind ref to y",
+        "The address of ref becomes a null address after reassignment",
+        "This is undefined behavior, so the printed address is unpredictable"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly comment both prints: 'Address of ref: ... Same address as x' (before) and 'Address of ref: ... STILL the address of x!' (after 'ref = y;'). Since a reference's identity (what it's bound to) is fixed at initialization, '&ref' is always '&x' for this reference's entire lifetime, confirming 'ref = y' is just a value assignment.",
+      "optionExplanations": [
+        "The notes explicitly label this output 'STILL the address of x!' — the address never changes, disproving reseating.",
+        "Correct — this matches the notes' exact two comments showing the address of ref is identical before and after, proving no rebinding occurred.",
+        "Nothing in this example involves a null address; 'x' is a perfectly valid, addressable local variable throughout.",
+        "This is well-defined, deterministic behavior documented precisely in the notes — not undefined behavior."
+      ],
+      "relatedConcepts": ["reference binding", "address-of operator", "reference immutability"],
+      "sourceTopic": "Common Mistakes — Reference Immutability (Binding)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-025",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Choosing the right call style for a scenario",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "You're writing a C++ function that needs to: (1) accept a large struct, (2) never modify it, and (3) avoid the performance cost of copying it. Using the notes' guidance table ('Use Pass by Value' / 'Use Pass by Reference' / 'Use Pass by Address'), which parameter style should you choose, and why?",
+      "code": null,
+      "options": [
+        "Pass by value (plain Type), because it's always safest regardless of size",
+        "Pass by reference using 'const Type&' — the notes' tip states: 'Use const Type & if you want efficiency but don't want to allow modification'",
+        "Pass by address using a raw, non-const 'Type*', because pointers are always fastest",
+        "None of these matter; the compiler always optimizes parameter passing identically"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' guidance table lists under 'Use Pass by Reference (Type &)': 'Efficiency: When passing large Objects or Structs to avoid copying... Tip: Use const Type & if you want efficiency but don't want to allow modification.' This exactly matches the stated requirements (large, read-only, no copy cost).",
+      "optionExplanations": [
+        "Pass by value is recommended in the notes specifically 'For small data types (int, char, bool, float)' — for a large struct it incurs the copying cost you're trying to avoid.",
+        "Correct — this matches the notes' explicit tip for exactly this combination of requirements (large data, no modification, no copy cost).",
+        "A non-const pointer would allow modification (and introduce nullability/arithmetic risk) when the requirement is specifically read-only, no-modification access.",
+        "The notes draw clear, deliberate distinctions between these three passing styles and their trade-offs — they are not interchangeable or automatically optimized to be equivalent."
+      ],
+      "relatedConcepts": ["const reference", "parameter passing strategy", "performance"],
+      "sourceTopic": "Use Pass by Value / Reference / Address guidance table",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-026",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Choosing pass-by-address for optional data",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "You need a function parameter where 'no value provided' is a legitimate, meaningful state (the caller can explicitly say 'ignore this'). Per the notes' guidance table, which passing style supports this directly, and which style explicitly cannot?",
+      "code": null,
+      "options": [
+        "Use Pass by Address (Type*), since you can pass nullptr to mean 'ignore this'; references cannot represent this because references 'Cannot be null'",
+        "Use Pass by Reference (Type&), since references are the most flexible and can also be null if needed",
+        "Use Pass by Value, since copying a value makes optionality automatic",
+        "Any of the three styles work identically for representing 'no value'"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes list under 'Use Pass by Address (Type*)': 'Optional Data: When \"No Value\" is a valid state (you can pass nullptr to say \"ignore this\")' — while references are explicitly documented as 'Cannot be null' / 'Never Null. Must be initialized immediately,' ruling them out for this use case.",
+      "optionExplanations": [
+        "Correct — this matches the notes' explicit guidance: pointers support nullptr for optional data; references fundamentally cannot be null.",
+        "The notes' comparison tables explicitly state references 'Cannot be null' / 'Never Null' — they cannot represent an absent value the way a pointer with nullptr can.",
+        "Pass by value doesn't inherently represent 'no value'; it just copies whatever value is given — there's no built-in 'absent' state for an ordinary value parameter.",
+        "The notes draw an explicit distinction here: nullability specifically differentiates pointers from references, so they do not behave identically for this use case."
+      ],
+      "relatedConcepts": ["nullable data", "pointer vs reference", "optional parameters"],
+      "sourceTopic": "Use Pass by Value / Reference / Address guidance table",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-027",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "const rvalue reference edge case",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "The notes show 'const int&& rr3 = 10; // OK (rarely needed)' alongside 'int&& rr1 = 10; // OK' and 'const int& ref5 = 10; // OK'. Given the notes' statement that rvalue references bind only to temporaries, why does 'const int&& rr3 = 10;' compile, and why is it described as 'rarely needed'?",
+      "code": "int&& rr1 = 10;            // OK: rvalue refs bind to temporaries\n// int&& rr2 = a;          // ERROR: rvalue ref can't bind to lvalue\nconst int&& rr3 = 10;      // OK (rarely needed)",
+      "options": [
+        "'const int&&' is invalid syntax and the notes contain a typo",
+        "'10' is a temporary (rvalue), so it satisfies the binding rule for ANY rvalue reference regardless of constness; it's 'rarely needed' because combining const with an rvalue reference defeats the main purpose of rvalue references, which is to enable move semantics (mutating/stealing from the temporary) — a const rvalue reference can't be moved from",
+        "'const int&& rr3' is actually identical in every way to 'const int& ref5', making rvalue references with const pointless duplicates",
+        "This only compiles because 'rr3' is never used afterward"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Both plain and const rvalue references can bind to the temporary '10' since it's an rvalue either way. The notes label the const version 'rarely needed' because the main use case for '&&' (per the notes: 'Use case: Optimization (Move Semantics). Used to steal resources from a temporary object...') requires mutating the temporary to move resources out of it — which 'const' would forbid, making the combination mostly pointless in practice.",
+      "optionExplanations": [
+        "'const int&& rr3 = 10;' is shown directly in the notes as valid ('// OK'), not a typo.",
+        "Correct — this reasoning follows directly from the notes' stated rvalue-reference binding rule (binds to temporaries) and its stated use case (move semantics, which requires non-const mutable access to the temporary).",
+        "'const int& ref5' is a const LVALUE reference (binds to both lvalues and rvalues); 'const int&& rr3' is a const RVALUE reference (binds ONLY to rvalues) — they are different reference categories, even though both can bind '10' in this specific case.",
+        "Whether 'rr3' is used afterward doesn't affect whether this initialization compiles; the notes mark the line itself as 'OK' regardless of later usage."
+      ],
+      "relatedConcepts": ["rvalue reference", "const", "move semantics"],
+      "sourceTopic": "References Lvalue",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-028",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Trade-offs across the three call styles",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "Comparing all three parameter-passing styles from the notes' analogies (Photocopy / GPS Location / Nickname), which statement correctly captures their relative safety and whether the original is modified?",
+      "code": null,
+      "options": [
+        "Call by Value: Safety High, original NOT modified. Call by Address: Safety Low, original IS modified. Call by Reference: Safety Medium/High (no pointer arithmetic, no null), original IS modified",
+        "All three styles modify the original variable; they only differ in syntax",
+        "Call by Value has the lowest safety because copies can be corrupted",
+        "Call by Address and Call by Reference never modify the original; only Call by Value does"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: Call by Value — 'Safety: High... Result: The original variable is NOT modified.' Call by Address — 'Safety: Low. They can go to that address and change the original... Result: The original variable IS modified.' Call by Reference — 'Safety: Medium/High. No pointer arithmetic, no null values allowed... Result: The original variable IS modified.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' exact safety ratings and modification outcomes for all three styles.",
+        "The notes explicitly state Call by Value does NOT modify the original, directly contradicting this claim that all three modify it.",
+        "The notes rate Call by Value's safety as 'High', not the lowest — it's Call by Address that's rated 'Low'.",
+        "The notes explicitly state both Call by Address and Call by Reference DO modify the original ('Result: The original variable IS modified'), while Call by Value does not — this option reverses that."
+      ],
+      "relatedConcepts": ["call by value", "call by address", "call by reference", "safety trade-offs"],
+      "sourceTopic": "The Three Ways to Pass Data",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-029",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "Diagnosing which binding rule was violated",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A student writes four reference declarations and only two compile. Given the notes' rules, identify which ones fail and why:\n(1) int& r1 = someInt;\n(2) int& r2 = 5 + 3;\n(3) const int& r3 = someInt;\n(4) const int& r4 = 5 + 3;",
+      "code": "int someInt = 7;\nint& r1 = someInt;      // (1)\nint& r2 = 5 + 3;         // (2)\nconst int& r3 = someInt; // (3)\nconst int& r4 = 5 + 3;   // (4)",
+      "options": [
+        "All four compile successfully",
+        "(1) and (3) compile — they bind to the lvalue 'someInt' (non-const and const references both allow this). (2) fails — a non-const lvalue reference cannot bind to the rvalue expression '5 + 3'. (4) compiles — a const lvalue reference CAN bind to the temporary rvalue '5 + 3', just like 'const int& ref5 = 10;' in the notes",
+        "Only (2) and (4) compile, since rvalue expressions are always preferred for binding",
+        "Only (1) compiles; everything else is invalid"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This directly applies the notes' documented rules: 'int& ref1 = a; // OK', 'int& ref2 = 10; // ERROR:(can't bind non-const ref can't bind to rvalue', 'const int& ref4 = ca; // OK', 'const int& ref5 = 10; // OK: const ref can bind to rvalue'. '5 + 3' is a temporary rvalue (int), so it follows the same rule as the literal '10' in the notes.",
+      "optionExplanations": [
+        "Line (2) violates the rule that non-const lvalue references cannot bind to rvalues; it does not compile.",
+        "Correct — this precisely applies the notes' lvalue/rvalue binding rules: (1) and (3) bind to a named variable (fine for both), (2) illegally binds a non-const ref to a temporary, and (4) legally binds a const ref to a temporary.",
+        "Lines (1) and (3) bind to the ordinary lvalue 'someInt' and are valid; rvalue expressions are not 'preferred', they simply have different binding rules depending on constness.",
+        "Line (3) ('const int& r3 = someInt;') is directly analogous to the notes' valid example 'const int& ref4 = ca;' and compiles fine, not just line (1)."
+      ],
+      "relatedConcepts": ["lvalue reference", "const reference", "rvalue binding rules"],
+      "sourceTopic": "References Lvalue",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-references-030",
+      "subject": "C++",
+      "topic": "References & Parameter Passing",
+      "subtopic": "C-style call-by-address vs C++-style call-by-reference",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "The notes title Call by Address as '... - C Style' and Call by Reference as '... - C++ Style'. Beyond syntax, what concrete, documented safety differences justify labeling them this way?",
+      "code": "// C style\nvoid modifyAddress(int *ptr) { *ptr = 100; }\n\n// C++ style\nvoid modifyReference(int &ref) { ref = 100; }",
+      "options": [
+        "There is no real difference; the labels are purely historical and arbitrary",
+        "Call by Address (pointers) allows null values and pointer arithmetic (both documented sources of undefined behavior, e.g., dereferencing nullptr or going out of bounds), while Call by Reference explicitly disallows both ('No pointer arithmetic, no null values allowed'), making it the comparatively safer, more idiomatic C++ mechanism for 'modify the original' semantics",
+        "Call by Reference allows pointer arithmetic but Call by Address does not",
+        "Call by Address is always faster than Call by Reference at runtime"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Combining the notes' documented pointer pitfalls ('Dereferencing Null Pointers... Undefined behavior', 'Pointer Arithmetic... undefined behavior') with the Call-by-Reference description ('Mechanism: Uses References... Safety: Medium/High. No pointer arithmetic, no null values allowed') explains exactly why references (C++-style) are considered the safer option for achieving the same 'modify the original' result that Call by Address (C-style) achieves with more risk.",
+      "optionExplanations": [
+        "The notes give concrete, substantive safety reasons (nullability, pointer arithmetic) for the distinction, not just historical naming.",
+        "Correct — this combines the notes' explicit safety notes on Call by Address ('Safety: Low... can also lose the address (null pointer)') and Call by Reference ('No pointer arithmetic, no null values allowed') into the correct comparative justification.",
+        "This reverses the actual relationship — pointer arithmetic is a pointer/address-specific capability (and risk) that references explicitly disallow.",
+        "The notes make no claim about relative runtime speed between these two mechanisms; the distinction drawn is about safety, not performance."
+      ],
+      "relatedConcepts": ["call by address", "call by reference", "C vs C++ idioms", "safety"],
+      "sourceTopic": "The Three Ways to Pass Data",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    }
+  ]
+}

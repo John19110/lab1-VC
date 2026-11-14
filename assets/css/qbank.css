@@ -1,0 +1,398 @@
+/* Question Bank — extends notes.css design tokens */
+
+.qbank-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.qbank-hero h1 { margin-bottom: 8px; }
+.qbank-hero p { color: var(--text-muted); max-width: 62ch; }
+
+.qbank-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.qbank-mode-card {
+  appearance: none;
+  text-align: left;
+  cursor: pointer;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.qbank-mode-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.qbank-mode-card:focus-visible { outline: none; box-shadow: var(--focus); }
+.qbank-mode-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+.qbank-mode-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.qbank-topics-card { margin-top: 8px; }
+.qbank-topic-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+  padding: 14px 16px 18px;
+}
+.qbank-topic-chip {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  padding: 10px 12px;
+  background: var(--bg-muted);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+.qbank-topic-chip .count {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.qbank-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.qbank-toolbar h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  flex: 1;
+}
+.qbank-session-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.qbank-session-progress {
+  min-width: 100px;
+  flex: 0 1 160px;
+}
+#sessionTimer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--warn);
+  padding: 2px 8px;
+  background: var(--warn-bg);
+  border-radius: 6px;
+}
+#sessionTimer.warn-low { color: var(--danger); background: var(--danger-bg); }
+
+.qbank-setup {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+}
+.qbank-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.qbank-field select,
+.qbank-field input[type="number"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.qbank-field select:focus-visible,
+.qbank-field input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.qbank-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.qbank-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--text);
+  font-size: 0.95rem;
+  margin: 0;
+  cursor: pointer;
+}
+.qbank-setup-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.qbank-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.qbank-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 20px 18px;
+  box-shadow: var(--shadow);
+}
+.qbank-q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.qbank-q-meta .badge { text-transform: none; letter-spacing: 0.02em; }
+.qbank-q-text {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.qbank-code {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.qbank-code code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.qbank-options {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.qbank-option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.qbank-option:hover { border-color: var(--accent); }
+.qbank-option:focus-visible { outline: none; box-shadow: var(--focus); }
+.qbank-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.qbank-option .letter {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.qbank-option .opt-text { flex: 1; line-height: 1.4; }
+.qbank-option.correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.qbank-option.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+.qbank-option:disabled,
+.qbank-option.locked {
+  cursor: default;
+  pointer-events: none;
+}
+
+.qbank-feedback {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.qbank-feedback.ok {
+  background: var(--ok-bg);
+  border-color: transparent;
+  color: var(--text);
+}
+.qbank-feedback.bad {
+  background: var(--danger-bg);
+  border-color: transparent;
+}
+.qbank-feedback .fb-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.qbank-feedback .fb-concepts {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.qbank-feedback .fb-source {
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+.qbank-feedback ul {
+  margin: 8px 0 0;
+  padding-left: 1.2rem;
+}
+
+.qbank-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.qbank-results-list {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+.qbank-result-item {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  font-size: 0.9rem;
+}
+.qbank-result-item.ok { border-left: 3px solid var(--ok); }
+.qbank-result-item.bad { border-left: 3px solid var(--danger); }
+.qbank-result-item .ri-q { font-weight: 600; margin-bottom: 4px; }
+.qbank-result-item .ri-meta { color: var(--text-muted); font-size: 0.82rem; }
+
+.qbank-perf-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+.qbank-perf-table {
+  padding: 8px 12px 14px;
+  overflow-x: auto;
+}
+.qbank-perf-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.qbank-perf-table th,
+.qbank-perf-table td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.qbank-perf-table th {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.qbank-bar-cell {
+  min-width: 90px;
+}
+.qbank-mini-bar {
+  height: 6px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.qbank-mini-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.qbank-mini-bar.weak > span { background: var(--danger); }
+.weak-list {
+  padding: 12px 16px 16px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.weak-list li { margin-bottom: 6px; }
+
+.qbank-loading {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+.qbank-loading[hidden] {
+  display: none !important;
+}
+.qbank-loading-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 24px;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+
+.qbank-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .qbank-shell { padding: 16px 12px 48px; }
+  .qbank-card { padding: 16px 14px; }
+  .qbank-q-text { font-size: 1.05rem; }
+  .qbank-toolbar h1 { flex-basis: 100%; order: -1; }
+}

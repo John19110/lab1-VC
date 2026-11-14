@@ -1,0 +1,681 @@
+{
+  "topicId": "t12",
+  "topic": "C-Style Strings",
+  "subject": "Both",
+  "sourceFile": "3.3-C-Style-Strings.html",
+  "questions": [
+    {
+      "id": "cpp-strings-001",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Definition",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What exactly is a C-style string?",
+      "code": "",
+      "options": [
+        "A distinct built-in string type with its own length field",
+        "A sequence of non-null char values followed by a terminating '\\0' byte",
+        "Any char array, regardless of whether it contains a null terminator",
+        "A pointer that always points to read-only memory"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A C-style string is not a separate type — it is a char array whose meaningful data ends at the first null character '\\0'. Library functions assume that terminator exists; without it, behavior is undefined.",
+      "optionExplanations": [
+        "Incorrect — C has no dedicated string type; strings are just char arrays with a convention.",
+        "Correct — the defining feature of a C-string is the sequence of chars plus the mandatory null terminator.",
+        "Incorrect — a char array WITHOUT a null terminator is not considered a valid C-string; using string functions on it is undefined behavior.",
+        "Incorrect — strings can live in read-only literal storage OR in writable arrays; mutability depends on where the string lives, not on being a 'string'."
+      ],
+      "relatedConcepts": ["null terminator", "char array"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-002",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "sizeof vs strlen",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What is sizeof(s) here?",
+      "code": "char s[] = \"Hello\";\nprintf(\"%zu\", sizeof(s));",
+      "options": ["5", "4", "6", "Depends on strlen at runtime"],
+      "correctAnswer": 2,
+      "explanation": "\"Hello\" has 5 visible letters, and the compiler appends a '\\0' terminator, making the array 6 bytes total. sizeof(s) reports the full array size, 6.",
+      "optionExplanations": [
+        "Incorrect — 5 is the printable length (strlen), not sizeof, which also counts the terminator.",
+        "Incorrect — 4 does not correspond to any correct count here.",
+        "Correct — 5 letters + 1 terminator byte = 6, and sizeof is a compile-time constant for a true array, not a runtime computation.",
+        "Incorrect — sizeof on an array is a compile-time constant; it does not depend on strlen or any runtime computation."
+      ],
+      "relatedConcepts": ["sizeof vs strlen", "null terminator"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-003",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "strlen",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What does strlen(\"Hello\") return?",
+      "code": "size_t n = strlen(\"Hello\");\nprintf(\"%zu\", n);",
+      "options": ["6", "5", "4", "Undefined, because literals cannot be measured"],
+      "correctAnswer": 1,
+      "explanation": "strlen counts characters up to (but not including) the terminating '\\0'. \"Hello\" has 5 letters, so strlen returns 5, even though the underlying array occupies 6 bytes.",
+      "optionExplanations": [
+        "Incorrect — 6 is the array's sizeof (including the terminator), not strlen's result.",
+        "Correct — strlen stops at '\\0' without counting it, giving 5 for \"Hello\".",
+        "Incorrect — 4 has no basis here.",
+        "Incorrect — string literals are valid, properly terminated C-strings; strlen works fine on them."
+      ],
+      "relatedConcepts": ["strlen semantics", "null terminator exclusion"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-004",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Manual Construction",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "Given 'char msg[6] = { \\'H\\', \\'e\\', \\'l\\', \\'l\\', \\'o\\', \\'\\\\0\\' };', what are the 'occupied text length' and the 'array size'?",
+      "code": "char msg[6] = { 'H', 'e', 'l', 'l', 'o', '\\0' };",
+      "options": [
+        "Text length 6, array size 6 — they are always equal",
+        "Text length 5, array size 6 — the terminator is not counted as part of the human-readable text but does take up a byte",
+        "Text length 6, array size 5",
+        "Text length 5, array size 5"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The '\\0' is a sentinel marking the end of the string, not part of the human-readable word. \"Hello\" is 5 letters (occupied text length), but the array needs a 6th cell to hold the terminator, so the array size is 6.",
+      "optionExplanations": [
+        "Incorrect — text length and array size differ by exactly one (the terminator byte).",
+        "Correct — 5 visible letters plus 1 terminator byte gives array size 6.",
+        "Incorrect — this reverses the relationship; the array must be at least as large as the text length plus 1.",
+        "Incorrect — there is no valid array size of 5 here since the terminator must also be stored, making 6 cells total (as declared)."
+      ],
+      "relatedConcepts": ["null terminator", "text length vs array size"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-005",
+      "subject": "C++",
+      "topic": "C-Style Strings",
+      "subtopic": "Literals vs Mutable Arrays",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or false: 'char buf[7] = \"Hello\";' and 'const char *p = \"Hello\";' behave the same way if you try to modify index 0.",
+      "code": "char buf[7] = \"Hello\";\nconst char *p = \"Hello\";\nbuf[0] = 'J';   // ?\n// p[0] = 'J';  // ?",
+      "options": ["True", "False"],
+      "correctAnswer": 1,
+      "explanation": "'buf' copies the characters into a writable stack array, so buf[0] = 'J' is legal and changes it to \"Jello\". 'p' points at string literal storage, which is read-only in C++ (the literal's type is const char[]); writing through it is undefined behavior (and won't even compile if p is declared const char*, since you can't write through a const pointer at all).",
+      "optionExplanations": [
+        "Incorrect — they behave very differently: one is a writable copy, the other points at read-only literal storage.",
+        "Correct — buf is a mutable copy on the stack, while p points to literal storage that must not be modified."
+      ],
+      "relatedConcepts": ["string literal storage", "mutable array vs read-only pointer"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-006",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "strcmp",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What does strcmp(a, b) return when strings a and b are identical?",
+      "code": "int result = strcmp(\"cat\", \"cat\");",
+      "options": ["0", "1", "-1", "A pointer to the first difference"],
+      "correctAnswer": 0,
+      "explanation": "strcmp returns 0 when the strings are equal, a negative value if a comes before b lexicographically, and a positive value if a comes after b.",
+      "optionExplanations": [
+        "Correct — strcmp returns exactly 0 for equal strings.",
+        "Incorrect — a positive return value just means a comes after b; identical strings return 0, not necessarily 1.",
+        "Incorrect — a negative return value means a comes before b; it does not indicate equality.",
+        "Incorrect — strcmp returns an int comparison result, not a pointer."
+      ],
+      "relatedConcepts": ["strcmp semantics", "lexicographic comparison"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-007",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "strchr / strstr",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What does strchr(\"Hello\", 'z') return, given 'z' does not appear in \"Hello\"?",
+      "code": "const char *r = strchr(\"Hello\", 'z');",
+      "options": [
+        "A pointer to the terminating '\\0'",
+        "NULL",
+        "A pointer to 'H', the first character",
+        "It is undefined behavior to search for a missing character"
+      ],
+      "correctAnswer": 1,
+      "explanation": "strchr and strstr return NULL when the target character or substring is not found in the string. It is well-defined behavior, not an error.",
+      "optionExplanations": [
+        "Incorrect — strchr only returns a pointer to '\\0' if you explicitly search for '\\0' itself, not as a general 'not found' signal.",
+        "Correct — NULL is the standard, well-defined 'not found' result for both strchr and strstr.",
+        "Incorrect — strchr only returns a match location; it never defaults to the start of the string on failure.",
+        "Incorrect — searching for an absent character is perfectly well-defined; it simply yields NULL."
+      ],
+      "relatedConcepts": ["strchr", "strstr", "NULL on not-found"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-008",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Manual Implementation",
+      "difficulty": "easy",
+      "type": "code-analysis",
+      "question": "What does this function compute for an input like \"abc\"?",
+      "code": "size_t my_strlen(const char *s) {\n    size_t n = 0;\n    while (s[n] != '\\0')\n        ++n;\n    return n;\n}",
+      "options": [
+        "The total allocated size of the buffer holding s",
+        "The number of non-null characters before the terminator — equivalent to the standard strlen",
+        "The number of characters including the terminator",
+        "It infinite-loops for any non-empty string"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This walks the string counting characters until it hits '\\0', then returns that count — the same contract as the standard library's strlen. For \"abc\", it returns 3.",
+      "optionExplanations": [
+        "Incorrect — this function has no way to know the buffer's total allocated capacity; it only counts up to the first '\\0'.",
+        "Correct — this is a textbook strlen reimplementation: count characters, stop at (and exclude) the null terminator.",
+        "Incorrect — the loop stops as soon as it sees '\\0' and does not include it in the count (n is not incremented for it).",
+        "Incorrect — the loop terminates correctly as long as the string is properly null-terminated."
+      ],
+      "relatedConcepts": ["manual strlen", "pointer/array walk"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-009",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Array Sizing",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "What is the smallest explicit array size that can hold the initializer \"Hello\" as a valid C-string?",
+      "code": "char s[?] = \"Hello\";",
+      "options": ["4", "6", "5", "7"],
+      "correctAnswer": 1,
+      "explanation": "\"Hello\" is 5 characters plus a mandatory '\\0' terminator, totaling 6 bytes. char s[5] would be too small (no room for the terminator); char s[6] is the smallest size that fits.",
+      "optionExplanations": [
+        "Incorrect — 4 is far too small even for the letters alone.",
+        "Correct — 5 letters + 1 terminator = 6, the minimum size that fits the full initializer.",
+        "Incorrect — 5 only fits the letters, leaving no room for the required '\\0' terminator — this would be a compile error for this initializer.",
+        "Incorrect — 7 works but is not the smallest size; 6 is sufficient and minimal."
+      ],
+      "relatedConcepts": ["null terminator", "array size for string literals"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-010",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "strcat",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What must be true of 'dest' before calling strcat(dest, src)?",
+      "code": "char buf[32] = \"Hello\";\nstrcat(buf, \", world\");",
+      "options": [
+        "dest just needs to be non-NULL; strcat will resize it if needed",
+        "dest must already contain a null terminator, and have enough remaining capacity for the old text plus the new text plus a terminator — strcat does not check bounds",
+        "dest must be empty (zero-length) before calling strcat",
+        "strcat always allocates new memory for the result"
+      ],
+      "correctAnswer": 1,
+      "explanation": "strcat finds the existing '\\0' in dest and appends src starting there. The caller is responsible for ensuring dest has enough room for the combined old text, new text, and terminator — strcat performs no bounds checking and cannot resize a fixed-size array.",
+      "optionExplanations": [
+        "Incorrect — C-style arrays cannot be resized at runtime by library functions; strcat does not perform any reallocation.",
+        "Correct — the caller must guarantee capacity for old + new + terminator; strcat blindly writes without checking.",
+        "Incorrect — dest can contain existing text (strcat appends after the first '\\0' it finds); it does not need to be empty.",
+        "Incorrect — strcat writes into the existing dest buffer; it does not allocate new memory."
+      ],
+      "relatedConcepts": ["strcat bounds", "buffer capacity planning"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-011",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "strncpy Pitfalls",
+      "difficulty": "medium",
+      "type": "multiple-choice",
+      "question": "When is strncpy(dest, src, n) most dangerous regarding null termination?",
+      "code": "char dest[10];\nstrncpy(dest, src, 10);\n// dest[9] = '\\0';  // is this always redundant?",
+      "options": [
+        "When n is larger than strlen(src)",
+        "When n equals the buffer size and strlen(src) >= n — strncpy will not write a terminator at all in that case",
+        "When src is an empty string",
+        "Never — strncpy always null-terminates"
+      ],
+      "correctAnswer": 1,
+      "explanation": "If strlen(src) >= n, strncpy copies exactly n bytes and does NOT append a terminator, because it assumes you'll handle it. If n > buffer capacity used for safety margin, you must manually set dest[n-1] = '\\0' afterward.",
+      "optionExplanations": [
+        "Incorrect — if n is larger than strlen(src), strncpy pads the rest with '\\0' bytes, which is actually safe (though wasteful).",
+        "Correct — this is exactly the dangerous case the notes warn about: no terminator is written when the source is at least as long as n.",
+        "Incorrect — an empty src is the safest case; strncpy will pad with terminators immediately.",
+        "Incorrect — strncpy explicitly does NOT always null-terminate; that is its most notorious pitfall."
+      ],
+      "relatedConcepts": ["strncpy termination pitfall", "bounded copy"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-012",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Buffer Overflow",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "How should you classify the behavior of this code?",
+      "code": "char tiny[4];\nstrcpy(tiny, \"Hello\");  // \"Hello\" needs 6 bytes",
+      "options": [
+        "Compile-time error, since the compiler checks buffer sizes passed to strcpy",
+        "Runtime error — the program is guaranteed to crash immediately with a clear error message",
+        "Undefined behavior: strcpy writes 6 bytes (5 chars + terminator) into a 4-byte buffer, overflowing it and corrupting adjacent memory with no guaranteed diagnostic",
+        "It silently truncates to fit, like strncpy would"
+      ],
+      "correctAnswer": 2,
+      "explanation": "strcpy performs no bounds checking and copies the full source including its terminator. Copying 6 bytes into a 4-byte buffer overflows it, overwriting adjacent memory. This is undefined behavior — it might crash, corrupt unrelated data silently, or appear to work depending on the platform, compiler, and memory layout. There is no guarantee of any specific outcome.",
+      "optionExplanations": [
+        "Incorrect — the compiler generally cannot (and does not) verify buffer sizes against strcpy calls at compile time in standard C/C++.",
+        "Incorrect — there is no guarantee of a crash; the failure mode is undefined, which could include silent corruption instead of an immediate, obvious error.",
+        "Correct — this is a classic buffer overflow, which is undefined behavior with no guaranteed diagnostic or specific outcome.",
+        "Incorrect — strcpy does not truncate; only bounded functions like strncpy or snprintf limit how much is copied."
+      ],
+      "relatedConcepts": ["buffer overflow", "strcpy lacks bounds checking", "undefined behavior"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-013",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Missing Terminator",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "What is the problem with this snippet, and what happens when strlen is called?",
+      "code": "char partial[5];\npartial[0] = 'H';\npartial[1] = 'i';\n// forgot partial[2] = '\\0';\nsize_t n = strlen(partial);",
+      "options": [
+        "Nothing is wrong; strlen will correctly return 2",
+        "Compile-time error due to missing initialization",
+        "The array lacks a null terminator, so strlen keeps reading past valid data looking for '\\0' — undefined behavior that could return a nonsensical length or crash",
+        "strlen automatically treats uninitialized char arrays as empty strings"
+      ],
+      "correctAnswer": 2,
+      "explanation": "strlen assumes a terminating '\\0' exists. Since partial[2] (and beyond) was never set, it contains indeterminate garbage. strlen will walk memory until it happens to find a zero byte somewhere, possibly far beyond the array — a classic undefined-behavior bug with unpredictable results, including potential crashes.",
+      "optionExplanations": [
+        "Incorrect — strlen has no way to know the 'intended' length of 2; it blindly scans for '\\0', which was never written.",
+        "Incorrect — local arrays without initializers compile fine; they just contain indeterminate values, which is a runtime concern, not a compile error.",
+        "Correct — missing the terminator means strlen reads indeterminate memory looking for '\\0', which is undefined behavior with unpredictable results.",
+        "Incorrect — there is no such automatic behavior; strlen simply trusts that a terminator exists somewhere reachable."
+      ],
+      "relatedConcepts": ["missing null terminator", "strlen undefined behavior"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-014",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "String Comparison",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this attempt to check whether two C-strings have equal content?",
+      "code": "const char *a = \"cat\";\nconst char *b = get_input();   // also returns \"cat\" at runtime\n\nif (a == b) {\n    printf(\"same text\\n\");\n}",
+      "options": [
+        "Nothing — == always compares string contents in C and C++",
+        "a == b compares the pointer values (addresses), not the characters; two different buffers holding the same text will usually compare unequal, even though the contents match",
+        "The code fails to compile because char* cannot be compared with ==",
+        "This only works if both strings are string literals written in the same line of source code"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'==' between two char* (or const char*) compares addresses, not characters. Even if a and b point to buffers containing identical text \"cat\", they are very likely different memory locations, so a == b will typically be false. Use strcmp(a, b) == 0 to compare content.",
+      "optionExplanations": [
+        "Incorrect — for built-in pointer types like char*, == always compares addresses; it never compares pointed-to content automatically in C or C++.",
+        "Correct — pointer comparison checks addresses, not text; use strcmp for content equality.",
+        "Incorrect — comparing pointers with == is syntactically legal; it just doesn't do what the programmer wants here.",
+        "Incorrect — identical string literals MAY sometimes share storage (literal pooling) by compiler choice, but that's an implementation detail you must never rely on, and it has nothing to do with runtime-obtained strings like get_input()'s result."
+      ],
+      "relatedConcepts": ["pointer comparison vs content comparison", "strcmp"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-015",
+      "subject": "C++",
+      "topic": "C-Style Strings",
+      "subtopic": "Modifying Literals",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "What is the standards-defined classification of this code in C++?",
+      "code": "char *bad = \"text\";   // deprecated/rejected by modern compilers\nbad[0] = 'T';          // what happens here?",
+      "options": [
+        "Guaranteed to succeed, turning the literal into \"Text\"",
+        "A compile-time error in all C++ compilers, with no exceptions",
+        "Undefined behavior: string literals have type const char[] in C++, so writing through a non-const pointer to one is UB, even if some compilers still permit the initial (deprecated) char* assignment",
+        "It is implementation-defined but always safe in practice"
+      ],
+      "correctAnswer": 2,
+      "explanation": "In C++, string literals have type 'const char[N]'. Assigning the literal's address to a plain (non-const) char* is deprecated and often rejected outright by modern compilers. Even where it is accepted, writing through that pointer is undefined behavior, since the underlying storage is not guaranteed to be mutable (and often lives in read-only memory).",
+      "optionExplanations": [
+        "Incorrect — nothing is guaranteed to succeed; the underlying literal storage is often read-only, so the write can crash or corrupt memory.",
+        "Incorrect — the question specifies this code passes the initial (deprecated) assignment, per the notes, on some compilers; the write itself is UB rather than a universal, guaranteed compile error on every compiler/mode.",
+        "Correct — literals are const char[] in C++, and writing through a char* alias to one is undefined behavior.",
+        "Incorrect — this is explicitly NOT safe in practice; it can crash on platforms where literal storage is write-protected."
+      ],
+      "relatedConcepts": ["string literal const-ness", "undefined behavior"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-016",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Literal Storage",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Where is the string literal \"Hello\" typically stored, and why does this matter?",
+      "code": "const char *p = \"Hello\";",
+      "options": [
+        "On the stack, alongside local variables, so it is destroyed when the function returns",
+        "In static/read-only storage (often called .rodata); it persists for the program's lifetime and should be treated as non-writable",
+        "On the heap, requiring the programmer to call free() on it eventually",
+        "Nowhere specific — its storage location is unobservable and irrelevant"
+      ],
+      "correctAnswer": 1,
+      "explanation": "String literals are typically placed in static (often read-only) storage, not the stack or heap. This storage lasts for the entire program's lifetime, which is why 'p' remains valid after the enclosing function returns — but it also means the data should never be written through, since the segment may be memory-protected.",
+      "optionExplanations": [
+        "Incorrect — if literals were on the stack, p would dangle after the function returned, which is not what happens.",
+        "Correct — literal text typically lives in static/read-only storage for the whole program's duration.",
+        "Incorrect — literals are not allocated with malloc/new, so free()/delete must never be called on them.",
+        "Incorrect — storage location matters a great deal: it determines lifetime and mutability guarantees."
+      ],
+      "relatedConcepts": ["string literal storage", "static storage duration"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-017",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Safe Bounded Copy",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "Why does this function always produce a valid, null-terminated string in dest, even for a very long src?",
+      "code": "void copy_safe(char *dest, size_t destsz, const char *src) {\n    if (!dest || destsz == 0) return;\n    size_t i = 0;\n    while (i + 1 < destsz && src[i] != '\\0') {\n        dest[i] = src[i];\n        ++i;\n    }\n    dest[i] = '\\0';\n}",
+      "options": [
+        "Because it calls strcpy internally, which always null-terminates",
+        "Because the loop condition reserves one slot for the terminator ('i + 1 < destsz'), and dest[i] = '\\0' is written unconditionally after the loop, whether truncated or not",
+        "Because src is guaranteed to be short enough to fit",
+        "It does not always produce a valid string — it can overflow for long src"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The loop stops either when it hits src's terminator or when only one slot remains in dest (reserved for the terminator). After the loop, 'dest[i] = \\'\\\\0\\';' unconditionally writes a terminator at the final valid position — guaranteeing a valid C-string even if the source text was truncated.",
+      "optionExplanations": [
+        "Incorrect — this function does not call strcpy at all; it manually copies characters with an explicit bounds check.",
+        "Correct — the 'i + 1 < destsz' condition reserves room, and the unconditional terminator write after the loop guarantees termination.",
+        "Incorrect — the whole point of this function is to be safe for src of ANY length, truncating if necessary.",
+        "Incorrect — the explicit bounds check (i + 1 < destsz) prevents writing past dest's capacity; it is specifically designed to avoid overflow."
+      ],
+      "relatedConcepts": ["bounded string copy", "guaranteed termination"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-018",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "String Tables",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Compare 'char names[3][20]' with 'const char *lines[] = { \"one\", \"two\", \"three\" };' as ways to store multiple strings.",
+      "code": "char names[3][20] = { \"Alice\", \"Bob\", \"Carlos\" };\nconst char *lines[] = { \"one\", \"two\", \"three\" };",
+      "options": [
+        "names stores each string inline in a fixed-width (20-byte) row, capping length but keeping data contiguous; lines stores pointers to separately-located strings (often literals), allowing flexible lengths but no single contiguous text block",
+        "They are stored identically in memory, just with different syntax",
+        "lines always uses more total memory than names, in every case",
+        "names supports strings of any length, while lines is limited to 20 characters per string"
+      ],
+      "correctAnswer": 0,
+      "explanation": "'names' is a 2D char array: each row is a fixed-size (20-byte) buffer holding its own copy of the text, capping any name at 19 visible characters + terminator, but keeping all data in one contiguous block. 'lines' is an array of pointers: each pointer references a separately stored string (often a literal in read-only storage), so individual strings can be any length, but the overall layout is not one contiguous text block.",
+      "optionExplanations": [
+        "Correct — this captures the core difference: inline fixed-width contiguous storage (names) vs an array of pointers to separately-stored strings of flexible length (lines).",
+        "Incorrect — their memory layouts (contiguous char buffer vs array of pointers to possibly scattered text) are fundamentally different.",
+        "Incorrect — which uses more memory depends on the actual string lengths and array sizes; there's no universal rule.",
+        "Incorrect — this reverses the length constraint; it is 'names' that caps each row at 20 bytes, while 'lines' pointers can reference strings of any length."
+      ],
+      "relatedConcepts": ["2D char array vs array of pointers", "fixed-width vs flexible strings"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-019",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Safer Alternatives",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Compare strncpy(dest, src, n) with snprintf(dest, n, \"%s\", src) regarding null termination guarantees.",
+      "code": "char dest1[20];\nstrncpy(dest1, src, 20);     // may not terminate if strlen(src) >= 20\n\nchar dest2[20];\nsnprintf(dest2, sizeof dest2, \"%s\", src);  // always terminates (if size > 0)",
+      "options": [
+        "Both always guarantee a null-terminated result regardless of src's length",
+        "strncpy may leave dest without a terminator when the source is too long; snprintf always null-terminates the result when the given size is greater than 0, truncating safely if needed",
+        "snprintf never null-terminates; only strncpy does",
+        "They are functionally identical, just with different argument orders"
+      ],
+      "correctAnswer": 1,
+      "explanation": "strncpy's well-known pitfall is that it does NOT append '\\0' if strlen(src) >= n. snprintf, by contrast, is documented to always null-terminate its output (as long as the buffer size is greater than 0), truncating the formatted text if it would not otherwise fit — making it a safer bounded-copy alternative.",
+      "optionExplanations": [
+        "Incorrect — strncpy specifically does NOT guarantee termination when source length >= n; that is its most notorious pitfall.",
+        "Correct — snprintf's termination guarantee (for size > 0) makes it the safer alternative compared to strncpy's conditional behavior.",
+        "Incorrect — this reverses the actual guarantees; snprintf is the one that reliably terminates.",
+        "Incorrect — their semantics, not just argument order, differ meaningfully regarding termination guarantees."
+      ],
+      "relatedConcepts": ["strncpy pitfalls", "snprintf as safer alternative"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-020",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Initializer Sizing",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this declaration?",
+      "code": "char s[5] = \"Hello\";",
+      "options": [
+        "Nothing — this is valid and leaves no room for a terminator, which is fine",
+        "This is a compile-time error (or constraint violation): \"Hello\" requires 6 bytes (5 chars + terminator), but the array only provides 5 cells — too many initializer elements for the declared array size",
+        "This compiles fine and simply drops the last letter 'o'",
+        "This is undefined behavior, not a compile error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The string literal \"Hello\" implicitly includes a trailing '\\0', contributing 6 initializer characters total. An array declared with only 5 elements cannot hold all 6 initializer values, which both C and C++ treat as an error (too many initializers) rather than silent truncation.",
+      "optionExplanations": [
+        "Incorrect — this is a real problem: there isn't even room for the 5 letters plus a terminator in a 5-element array.",
+        "Correct — \"Hello\" needs 6 bytes including its terminator; declaring only 5 elements is a constraint violation caught at compile time.",
+        "Incorrect — the compiler does not silently drop characters to make initializers fit; it flags an error instead.",
+        "Incorrect — this specific mismatch (too many initializer elements for the array size) is detected at compile time, not deferred to runtime as undefined behavior."
+      ],
+      "relatedConcepts": ["initializer list sizing", "off-by-one with terminator"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-021",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "strncpy Deep Dive",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "After this code runs, what can you say about dest2's contents if src is exactly 19 characters long (not counting its own terminator)?",
+      "code": "char dest2[20];\nstrncpy(dest2, src, 19);  // src has strlen(src) == 19\ndest2[19] = '\\0';          // manual fix-up line",
+      "options": [
+        "The manual fix-up line is unnecessary noise; strncpy(dest2, src, 19) already guaranteed termination",
+        "dest2 holds all 19 characters of src, and the manual 'dest2[19] = \\'\\\\0\\';' is exactly what makes it safely null-terminated, since strncpy copied exactly 19 bytes with none left over for a terminator",
+        "dest2 is guaranteed to overflow because 19 characters do not fit in a 20-byte buffer",
+        "strncpy will throw an exception because the source is too long"
+      ],
+      "correctAnswer": 1,
+      "explanation": "strncpy(dest2, src, 19) copies exactly 19 bytes from src (since strlen(src) == 19, it uses up the entire count with no padding and NO terminator is appended, as the pitfall notes describe). The manual 'dest2[19] = \\'\\\\0\\';' line is what makes the result a valid C-string by writing the terminator into the 20th byte (index 19), which strncpy itself did not touch.",
+      "optionExplanations": [
+        "Incorrect — this is precisely the dangerous case (strlen(src) >= n) where strncpy does NOT append a terminator; the manual fix-up is essential.",
+        "Correct — strncpy copies exactly 19 bytes with no terminator in this case, so the explicit dest2[19] = '\\0' is what guarantees safe termination.",
+        "Incorrect — 19 characters plus 1 terminator byte (at index 19) fit exactly within the 20-byte buffer; no overflow occurs given the manual terminator write.",
+        "Incorrect — strncpy does not throw exceptions in C or C++ (C-style functions do not use C++ exception handling); it simply copies bytes per its documented (if surprising) rules."
+      ],
+      "relatedConcepts": ["strncpy exact-length edge case", "manual termination"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-022",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Buffer Overflow Classification",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "A security review flags this function. Why, and how should the resulting bug be classified?",
+      "code": "void greet(const char *name) {\n    char greeting[32];\n    strcpy(greeting, \"Hello, \");\n    strcat(greeting, name);   // name's length is attacker-controlled\n    printf(\"%s\\n\", greeting);\n}",
+      "options": [
+        "It is perfectly safe as long as 'name' is a valid C-string, regardless of length",
+        "It is a compile-time bounds-checking failure that any compiler will reject",
+        "It is a classic stack buffer overflow: if 'name' is long enough that \"Hello, \" + name + '\\0' exceeds 32 bytes, strcat writes past greeting's bounds — undefined behavior, and a well-known security vulnerability class (e.g., stack smashing) if name is attacker-controlled",
+        "It only fails if name contains non-ASCII characters"
+      ],
+      "correctAnswer": 2,
+      "explanation": "'greeting' is a fixed 32-byte stack buffer. \"Hello, \" alone takes 8 bytes (7 chars + no terminator yet, since strcat will overwrite it), and strcat appends 'name' plus a terminator with no bounds checking. If the combined length exceeds 32 bytes, this overflows the stack buffer — undefined behavior that, in security contexts with attacker-controlled input, is the textbook stack-buffer-overflow vulnerability pattern (potentially leading to stack smashing / code execution in the worst case).",
+      "optionExplanations": [
+        "Incorrect — safety here depends entirely on name's length versus the fixed 32-byte capacity, not just on it being a valid C-string.",
+        "Incorrect — C and C++ compilers generally cannot verify buffer bounds for strcpy/strcat calls like this at compile time; the error (if any) only manifests at runtime.",
+        "Correct — this is the textbook unbounded strcat buffer overflow, undefined behavior that is a well-known security vulnerability pattern when input is attacker-controlled.",
+        "Incorrect — the vulnerability depends on byte length, not character encoding; even ASCII input that is simply too long triggers the overflow."
+      ],
+      "relatedConcepts": ["stack buffer overflow", "unbounded strcat", "security vulnerability"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-023",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "char** vs 2D char Arrays",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "What is the bug in this function intended to print rows of a fixed-width 2D char buffer?",
+      "code": "void print_rows(char **rows, int count) {\n    for (int i = 0; i < count; ++i)\n        printf(\"%s\\n\", rows[i]);\n}\n\nint main(void) {\n    char names[3][20] = { \"Alice\", \"Bob\", \"Carlos\" };\n    print_rows(names, 3);   // passing the 2D array directly\n}",
+      "options": [
+        "There is no bug; names decays to char** automatically, just like a 1D array decays to a pointer",
+        "names decays to 'char (*)[20]' (pointer to a 20-char row), not 'char**'; passing it where char** is expected is a type mismatch — the layouts of 'array of row pointers' and 'contiguous 2D char block' are different and not interchangeable without conversion",
+        "The bug is only that 'count' should be 20, not 3",
+        "printf(\"%s\", ...) cannot be used on 2D arrays under any circumstances"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A 2D array like 'char names[3][20]' decays to a pointer to its row type, char (*)[20] — not char**. char** is the type for an array of independently allocated row pointers (as in dynamic jagged arrays). Treating a contiguous 2D char block as char** is a layout mismatch and a type error; this is explicitly called out in the notes as a common mistake ('Treating char** row pointers the same as char[width] 2D without conversion').",
+      "optionExplanations": [
+        "Incorrect — unlike a simple 1D array, a 2D array decays to 'pointer to row array' (char (*)[20]), not to a double pointer; this is a different type from char**.",
+        "Correct — this is the classic char** vs char[width] 2D mismatch the notes warn about; the two layouts are not interchangeable without explicit conversion (e.g., building a real array of row pointers).",
+        "Incorrect — count (3) correctly represents the number of rows; the real issue is the parameter type mismatch, not the count value.",
+        "Incorrect — printf(\"%s\", rows[i]) works fine on each individual row (a char*) once the row-pointer-vs-2D-array mismatch itself is fixed; the issue is the function signature, not %s itself."
+      ],
+      "relatedConcepts": ["char** vs 2D char array", "row-pointer type mismatch"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-024",
+      "subject": "C++",
+      "topic": "C-Style Strings",
+      "subtopic": "std::string Interop",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "What is the subtle bug in this C++ code that mixes std::string with a C API expecting const char*?",
+      "code": "std::string make_greeting(const std::string &name) {\n    return \"Hello, \" + name;\n}\n\nvoid log_c_api(const char *msg);  // some C library function\n\nvoid greet(const std::string &name) {\n    const char *p = make_greeting(name).c_str();  // store pointer from a temporary\n    log_c_api(p);  // use it afterward\n}",
+      "options": [
+        "There is no bug; c_str() pointers are valid for the lifetime of the program",
+        "make_greeting(name) returns a temporary std::string; its c_str() pointer is only valid until that temporary is destroyed (typically at the end of the full expression), so 'p' is a dangling pointer by the time log_c_api(p) runs",
+        "The bug is that '+' cannot concatenate a string literal with a std::string",
+        "c_str() always returns nullptr for temporary strings"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The std::string returned by make_greeting(name) is a temporary. c_str() returns a pointer valid 'until the next mutating call on that string object' — but here, the temporary string object itself is destroyed once the full expression finishes (since nothing extends its lifetime), making 'p' a dangling pointer before log_c_api(p) is ever called. The fix is to store the std::string in a named variable first, keeping it alive while p is used.",
+      "optionExplanations": [
+        "Incorrect — c_str()'s validity is tied to the string object's lifetime and lack of mutation, not to the program's entire lifetime; it becomes invalid once the owning string is destroyed.",
+        "Correct — the temporary std::string is destroyed after the full expression, leaving 'p' dangling before it is used in log_c_api(p).",
+        "Incorrect — std::string supports operator+ with string literals (via an overload taking const char*); this concatenation is valid C++.",
+        "Incorrect — c_str() returns a valid pointer to the string's internal buffer; the problem is the buffer's lifetime, not an automatic nullptr."
+      ],
+      "relatedConcepts": ["c_str() lifetime", "dangling pointer to temporary", "std::string interop"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-strings-025",
+      "subject": "Both",
+      "topic": "C-Style Strings",
+      "subtopic": "Unbounded strcat in a Loop",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A developer builds a comma-separated list by calling strcat repeatedly in a loop. What is the risk, and what should be tracked to avoid it?",
+      "code": "char result[64] = \"\";\nfor (int i = 0; i < count; ++i) {\n    strcat(result, items[i]);   // no length tracking\n    strcat(result, \",\");\n}",
+      "options": [
+        "There is no risk as long as 'count' is small, regardless of the total length of items",
+        "strcat always stops safely at result's declared capacity, so no tracking is needed",
+        "Each strcat call re-scans result from the start to find '\\0' (making the loop O(n^2) in total length) and performs no bounds checking, so without tracking the remaining capacity (e.g., with a running length or using snprintf-based bounded appends), the loop risks a buffer overflow once accumulated text exceeds 64 bytes",
+        "The only risk is a memory leak, not an overflow"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Two real risks compound here: (1) correctness — strcat has no bounds checking, so once the accumulated items + commas exceed result's 64-byte capacity, it silently overflows into adjacent memory (undefined behavior), and (2) performance — every strcat call must walk from the start of result to find the current '\\0' before appending, making a naive loop quadratic in the final string length. The fix is to track remaining capacity explicitly (or use a bounded function like snprintf with an offset) to append directly at the known end instead of blindly calling strcat each time.",
+      "optionExplanations": [
+        "Incorrect — the risk depends on the TOTAL accumulated length of all items and separators combined, not merely on the loop count being small; a few very long items could still overflow a small buffer.",
+        "Incorrect — strcat famously performs no bounds checking at all; it will write past result's capacity if the combined text is too long.",
+        "Correct — this combines the notes' explicit warning about strcat-in-a-loop without tracking capacity with the real risk of an uncontrolled overflow once the buffer fills.",
+        "Incorrect — result is a fixed-size stack array (no dynamic allocation involved), so the primary risk here is overflow/undefined behavior, not a memory leak."
+      ],
+      "relatedConcepts": ["strcat in a loop", "unbounded append risk", "buffer capacity tracking"],
+      "sourceTopic": "C-Style Strings",
+      "sourceFile": "3.3-C-Style-Strings.html",
+      "languageStandard": "C++17"
+    }
+  ]
+}

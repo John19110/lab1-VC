@@ -1,0 +1,691 @@
+{
+  "topicId": "t15",
+  "topic": "Memory Management",
+  "subject": "Both",
+  "sourceFile": "3.5-Memory-Management.html",
+  "questions": [
+    {
+      "id": "cpp-memory-001",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Stack vs Heap",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What is the key difference in how stack and heap memory lifetimes are managed?",
+      "code": "",
+      "options": [
+        "Stack memory is automatically created/destroyed with scope (compiler-managed); heap memory lasts until you explicitly release it (programmer-managed)",
+        "Both are automatically managed in exactly the same way",
+        "Heap memory is automatically destroyed when a function returns, just like stack memory",
+        "Stack memory must be manually freed by the programmer"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Automatic storage duration (stack locals) is created when execution enters a block and destroyed when it leaves — handled entirely by the compiler. Dynamic storage duration (heap) lasts until you explicitly release it (free/delete) or the process ends — it is the programmer's responsibility.",
+      "optionExplanations": [
+        "Correct — this is exactly the automatic-vs-dynamic storage duration distinction from the notes.",
+        "Incorrect — stack and heap have fundamentally different lifetime management models; they are not handled the same way.",
+        "Incorrect — heap memory explicitly persists after a function returns unless you free it yourself; that's precisely why it's useful for data that must outlive its creating function.",
+        "Incorrect — stack memory is automatically reclaimed when its scope ends; the programmer does not (and cannot) manually free individual stack variables."
+      ],
+      "relatedConcepts": ["automatic storage duration", "dynamic storage duration"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-002",
+      "subject": "C",
+      "topic": "Memory Management",
+      "subtopic": "malloc vs calloc",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "You need 50 integers that are all initially zero. What is the best C call?",
+      "code": "// need: int array of 50, all elements 0",
+      "options": ["malloc(50)", "calloc(50, sizeof(int))", "realloc(NULL, 50)", "new int[50] in a .c file"],
+      "correctAnswer": 1,
+      "explanation": "calloc(n, size) allocates n*size bytes and zero-fills them. malloc allocates the same number of bytes but leaves them uninitialized (garbage). calloc is the direct, correct tool when you need zeroed memory.",
+      "optionExplanations": [
+        "Incorrect — malloc(50) allocates only 50 bytes (not even sized for ints) and leaves them uninitialized; it does not zero-fill.",
+        "Correct — calloc(50, sizeof(int)) allocates exactly 50 ints' worth of memory and zero-initializes every byte.",
+        "Incorrect — realloc(NULL, 50) behaves like malloc(50) (uninitialized, and wrong byte count for ints), not like a zero-filling allocator.",
+        "Incorrect — 'new' is C++ syntax, not valid in a .c (pure C) file; it will not compile as C."
+      ],
+      "relatedConcepts": ["calloc zero-initialization", "malloc leaves memory uninitialized"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-003",
+      "subject": "C",
+      "topic": "Memory Management",
+      "subtopic": "free() Rules",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which of these calls is undefined behavior?",
+      "code": "int local_int = 5;\nint* ptr = (int*)malloc(16);\n\n// which call below is UB?",
+      "options": [
+        "free(NULL);",
+        "free(ptr); (where ptr was returned by malloc(16))",
+        "free(&local_int); (where local_int is a stack variable)",
+        "Setting ptr = NULL; after free(ptr);"
+      ],
+      "correctAnswer": 2,
+      "explanation": "free() must only be used on pointers returned by the heap allocator (malloc/calloc/realloc), or on NULL. Passing the address of a stack variable to free() is undefined behavior, since that memory was never allocated by the heap allocator.",
+      "optionExplanations": [
+        "Incorrect — free(NULL) is explicitly well-defined and does nothing (a safe no-op).",
+        "Incorrect — this is the normal, correct way to release heap memory obtained from malloc.",
+        "Correct — free() must only receive pointers from the malloc family (or NULL); passing a stack address is undefined behavior.",
+        "Incorrect — setting a pointer to NULL after freeing it is a recommended good practice, not a bug."
+      ],
+      "relatedConcepts": ["free() contract", "stack vs heap pointer confusion"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-004",
+      "subject": "C++",
+      "topic": "Memory Management",
+      "subtopic": "delete vs delete[]",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "How do you correctly release memory allocated with 'int *a = new int[100];'?",
+      "code": "int *a = new int[100];\n// correct release:",
+      "options": ["delete[] a;", "delete a;", "free(a);", "realloc(a, 0);"],
+      "correctAnswer": 0,
+      "explanation": "'delete[]' must be used for memory allocated with 'new[]'. Using plain 'delete' only runs the destructor for (and releases) a single element's worth of bookkeeping and corrupts the allocator's metadata for array allocations.",
+      "optionExplanations": [
+        "Correct — new[] must be paired with delete[]; this is the required matching release.",
+        "Incorrect — plain 'delete' is for single-object 'new', not array 'new[]'; using it here is undefined behavior.",
+        "Incorrect — free() is the C allocator's release function; mixing it with C++'s new[] on the same block is undefined behavior.",
+        "Incorrect — realloc is a C function for malloc'd memory; it is not valid for memory obtained via C++'s new[]."
+      ],
+      "relatedConcepts": ["new[] / delete[] pairing", "mismatched allocator/deallocator"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-005",
+      "subject": "C",
+      "topic": "Memory Management",
+      "subtopic": "realloc Failure Semantics",
+      "difficulty": "easy",
+      "type": "true-false",
+      "question": "True or false: when realloc(ptr, new_size) returns NULL, 'ptr' is still a valid pointer that you can keep using until you free it.",
+      "code": "int* tmp = (int*)realloc(ptr, new_size);\nif (tmp == NULL) {\n    // is ptr still usable here?\n}",
+      "options": ["True", "False"],
+      "correctAnswer": 0,
+      "explanation": "If realloc fails, the original block (pointed to by ptr) is left untouched and still valid at its old size. This is exactly why you must assign the result to a temporary variable first, rather than overwriting ptr directly — overwriting ptr on failure would lose your only reference to the still-valid original block (a leak).",
+      "optionExplanations": [
+        "Correct — on failure, the original pointer remains valid at its original size; only a new temporary pointer receives NULL.",
+        "Incorrect — the standard explicitly guarantees the original block is preserved unchanged when realloc fails."
+      ],
+      "relatedConcepts": ["realloc failure contract", "temporary pointer pattern"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-006",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Process Memory Layout",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "In the typical process memory layout, what is stored in the 'Text' (code) segment?",
+      "code": "",
+      "options": [
+        "Dynamically allocated heap blocks",
+        "Compiled machine instructions (and often string literals); this segment is not writable at runtime",
+        "Local variables for currently executing functions",
+        "Uninitialized global/static variables, zeroed at load"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Text segment holds the compiled machine code (and frequently string literals), loaded by the OS loader and generally not writable at runtime. This is distinct from Data/BSS (globals/statics), Stack (locals/call frames), and Heap (dynamic allocations).",
+      "optionExplanations": [
+        "Incorrect — dynamically allocated blocks live in the Heap region, not Text.",
+        "Correct — Text holds machine instructions (often alongside string literals) and is read-only at runtime.",
+        "Incorrect — local variables and call frames live on the Stack, not in Text.",
+        "Incorrect — uninitialized globals/statics live in BSS, a separate region from Text."
+      ],
+      "relatedConcepts": ["process memory layout", "text/code segment"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-007",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Stack vs Heap Speed",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "Compare the typical speed and failure modes of stack versus heap allocation.",
+      "code": "",
+      "options": [
+        "Stack allocation is very fast (essentially a pointer bump in the current frame); heap allocation is slower due to allocator bookkeeping. Stack failure manifests as stack overflow (e.g., from deep recursion); heap failure returns NULL (malloc) or throws std::bad_alloc (new, by default)",
+        "Heap allocation is always faster than stack allocation because it is larger",
+        "Both have identical speed characteristics and failure modes",
+        "Stack allocation can fail with std::bad_alloc, just like new"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Stack allocation is very fast (just adjusting the stack pointer within the current frame). Heap allocation is slower because the allocator must track free/used chunks (and sometimes make syscalls). On failure, stack overflows happen with deep recursion/large local data; heap allocators signal failure via NULL (malloc family) or std::bad_alloc exceptions (new, unless std::nothrow is used).",
+      "optionExplanations": [
+        "Correct — this matches the notes' comparison table exactly: stack is fast/pointer-bump, heap is slower/allocator-managed, with distinct failure modes.",
+        "Incorrect — heap size capacity being larger does not make heap allocation faster; stack allocation is actually the faster of the two for typical use.",
+        "Incorrect — their speed and failure characteristics are explicitly different per the comparison table in the notes.",
+        "Incorrect — std::bad_alloc is a heap allocation failure signal from 'new'; stack exhaustion manifests as a stack overflow, not a thrown C++ exception by default."
+      ],
+      "relatedConcepts": ["stack vs heap performance", "allocation failure modes"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-008",
+      "subject": "C++",
+      "topic": "Memory Management",
+      "subtopic": "new Failure Handling",
+      "difficulty": "easy",
+      "type": "compare-differentiate",
+      "question": "Compare how malloc and the default form of 'new' signal an allocation failure.",
+      "code": "int* a = (int*)malloc(huge_size);     // on failure?\nint* b = new int[huge_size];            // on failure (default)?",
+      "options": [
+        "Both return NULL on failure",
+        "malloc returns NULL on failure; 'new' (by default) throws std::bad_alloc instead of returning a null pointer",
+        "Both throw std::bad_alloc on failure",
+        "'new' always succeeds and never fails"
+      ],
+      "correctAnswer": 1,
+      "explanation": "C's malloc signals failure by returning NULL, which the caller must check. C++'s 'new' (in its default, non-nothrow form) throws a std::bad_alloc exception on failure instead of returning null; 'new (std::nothrow)' can be used if you want a null-returning variant instead.",
+      "optionExplanations": [
+        "Incorrect — only malloc returns NULL by default; plain 'new' does not return null, it throws.",
+        "Correct — this matches the C vs C++ comparison table: NULL for malloc, std::bad_alloc (by default) for new.",
+        "Incorrect — malloc does not throw C++ exceptions; it is a C function that signals failure via NULL return.",
+        "Incorrect — 'new' can absolutely fail (e.g., when the system is out of memory); it just reports failure differently than malloc."
+      ],
+      "relatedConcepts": ["malloc NULL failure", "new std::bad_alloc", "new (std::nothrow)"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-009",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Memory Leaks",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What defines a memory leak?",
+      "code": "void leak(void) {\n    int *p = (int *)malloc(sizeof(int));\n    *p = 1;\n    /* forgot free(p); */\n}",
+      "options": [
+        "Any heap allocation that is eventually freed, even late",
+        "A heap block that becomes unreachable (no remaining pointer references it) but was never freed/deleted, so the memory cannot be reclaimed by the program",
+        "Any use of the stack instead of the heap",
+        "An allocation request that fails due to insufficient memory"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A memory leak occurs when a heap block is no longer reachable (every pointer to it has gone out of scope or been overwritten) but was never released with free()/delete. Since nothing references it anymore, the program can never free it itself — the memory stays allocated until the process ends.",
+      "optionExplanations": [
+        "Incorrect — eventually freeing memory, even late, is not a leak; a leak specifically means the memory is NEVER freed because it's unreachable.",
+        "Correct — this is the precise definition: unreachable + never released.",
+        "Incorrect — using the stack vs heap is a design choice, not itself a leak; the stack is automatically cleaned up and cannot leak in this sense.",
+        "Incorrect — an allocation failure (e.g., malloc returning NULL) is a different problem entirely, unrelated to leaking already-successfully-allocated memory."
+      ],
+      "relatedConcepts": ["memory leak definition", "unreachable heap block"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-010",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Allocation Pairing",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What is the fundamental rule for pairing allocation and release calls?",
+      "code": "",
+      "options": [
+        "Every allocation (malloc/calloc/realloc in C, new/new[] in C++) must be paired with exactly one matching release (free in C; delete for new, delete[] for new[])",
+        "It does not matter which release function you use, as long as you call one eventually",
+        "You should call free() and delete on the same pointer for extra safety",
+        "Heap memory is automatically released when the allocating function returns"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Every heap allocation should be paired with exactly one release call, and the release call must match the allocation style: free() for the malloc family in C, delete for single-object new, and delete[] for array new[]. Mismatching or omitting the release leads to leaks or undefined behavior.",
+      "optionExplanations": [
+        "Correct — this captures the pairing rule explicitly emphasized in the notes.",
+        "Incorrect — mismatching release functions (e.g., free() on new'd memory, or delete on new[]'d memory) is undefined behavior, not an acceptable alternative.",
+        "Incorrect — calling both free() and delete on the same pointer is a double-release and undefined behavior, not an extra safety measure.",
+        "Incorrect — heap memory persists after the allocating function returns; that is precisely why it's useful, but it also means you must explicitly release it yourself."
+      ],
+      "relatedConcepts": ["allocation/deallocation pairing", "matching new/delete forms"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-011",
+      "subject": "C",
+      "topic": "Memory Management",
+      "subtopic": "realloc Safety Pattern",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is the bug in this realloc usage?",
+      "code": "int cap = 4;\nint *a = (int *)malloc(cap * sizeof(int));\n\n/* ... later, grow the array ... */\nint new_cap = 8;\na = (int *)realloc(a, new_cap * sizeof(int));   /* directly overwriting a */\nif (a == NULL) {\n    /* original block already lost! */\n}",
+      "options": [
+        "There is no bug; this is the standard, recommended realloc pattern",
+        "If realloc fails and returns NULL, assigning it directly to 'a' overwrites the only pointer to the original (still-valid) block, causing a memory leak and losing access to the original data",
+        "realloc can never fail, so this check is unnecessary",
+        "The bug is that 'cap' should have been a size_t instead of an int"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly warn: 'Assign to a temporary, then update your pointer only on success.' Here, 'a = realloc(a, ...)' immediately overwrites 'a' with whatever realloc returns. If realloc fails and returns NULL, 'a' becomes NULL — but the original block was never freed and is now unreachable (leaked), since nothing points to it anymore.",
+      "optionExplanations": [
+        "Incorrect — this directly contradicts the explicit 'never overwrite your only pointer' guidance for safe realloc usage.",
+        "Correct — overwriting 'a' directly loses the original block's address on failure, leaking it since nothing else references it.",
+        "Incorrect — realloc absolutely can fail (e.g., under memory pressure), which is exactly why the NULL check exists.",
+        "Incorrect — while using size_t for sizes is generally better practice, it is not the actual bug being demonstrated here; the real issue is the unsafe direct reassignment pattern."
+      ],
+      "relatedConcepts": ["realloc temporary pointer pattern", "leak on reassignment"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-012",
+      "subject": "C++",
+      "topic": "Memory Management",
+      "subtopic": "Mismatched Deallocation",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this code?",
+      "code": "int *arr = new int[50];\n/* ... use arr ... */\ndelete arr;   // not delete[] arr;",
+      "options": [
+        "Nothing — delete and delete[] are interchangeable in C++",
+        "Using plain 'delete' on memory from 'new[]' is undefined behavior: it typically only destructs/frees as if for a single object, corrupting the allocator's bookkeeping for the rest of the array",
+        "This fails to compile because 'arr' is a pointer, not an array",
+        "The fix is to call delete[] arr twice"
+      ],
+      "correctAnswer": 1,
+      "explanation": "C++ requires that 'new' pairs with 'delete', and 'new[]' pairs with 'delete[]'. Using plain 'delete' on an array allocated with 'new[]' is undefined behavior — for non-trivial types it would call the destructor for only one element and then likely corrupt heap metadata; even for plain int it mismatches allocator expectations stored by the runtime.",
+      "optionExplanations": [
+        "Incorrect — delete and delete[] are NOT interchangeable; mismatching them is explicitly undefined behavior per the notes ('Pairing matters').",
+        "Correct — this is exactly the new[]/delete mismatch warned about in the notes.",
+        "Incorrect — 'delete arr;' is syntactically legal on a pointer, even though it's semantically wrong for array allocations; it compiles.",
+        "Incorrect — calling delete[] twice would be a double free; the fix is to call delete[] arr exactly once, matching the original new[] allocation."
+      ],
+      "relatedConcepts": ["new[] / delete mismatch", "undefined behavior"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-013",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Allocator Mixing",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this cross-language mixing?",
+      "code": "int* p = (int*)malloc(sizeof(int) * 10);  // C allocator\n/* ... */\ndelete[] p;   // C++ deallocator on malloc'd memory",
+      "options": [
+        "This is fine — all allocators in C/C++ share the same internal bookkeeping format",
+        "Mixing malloc/free with new/delete on the same block is undefined behavior in portable code; malloc's and new's internal allocator bookkeeping are not guaranteed to be compatible",
+        "This only fails if the array contains more than 10 elements",
+        "delete[] silently calls free() internally on any pointer, so this always works"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly state: 'Mixing with malloc/free on the same block is undefined behavior in portable code.' malloc/free and new/delete may use entirely different allocator implementations and bookkeeping schemes; there is no portable guarantee that a block from one can be safely released by the other's mechanism.",
+      "optionExplanations": [
+        "Incorrect — different allocators are not guaranteed to share bookkeeping format; this is exactly the kind of assumption the notes warn against.",
+        "Correct — this matches the explicit warning: mixing malloc/free with new/delete on the same block is undefined behavior.",
+        "Incorrect — the problem is the allocator mismatch itself, not the specific element count of the array.",
+        "Incorrect — delete[] does not reliably delegate to free() internally in a portable, standard-guaranteed way; its actual behavior on non-new[]-allocated memory is undefined."
+      ],
+      "relatedConcepts": ["malloc/free vs new/delete mismatch", "portable allocator mixing UB"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-014",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Dynamic Array Resizing",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "In this dynamic array push function, why does capacity double rather than grow by a fixed amount?",
+      "code": "static int vec_push(IntVec *v, int x) {\n    if (v->size == v->cap) {\n        size_t new_cap = v->cap ? v->cap * 2 : 4;\n        int *tmp = (int *)realloc(v->data, new_cap * sizeof(int));\n        if (!tmp) return -1;\n        v->data = tmp;\n        v->cap = new_cap;\n    }\n    v->data[v->size++] = x;\n    return 0;\n}",
+      "options": [
+        "Doubling has no performance benefit over growing by a fixed small amount like +1",
+        "Doubling capacity gives amortized O(1) append performance: the number of reallocations grows only logarithmically with the total number of pushes, rather than linearly as with fixed-size growth",
+        "Doubling is required by the C standard for all dynamic arrays",
+        "Doubling prevents the need to ever call realloc again after the first resize"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Growing by a fixed increment (e.g., +1 each time) means a push that triggers a resize needs a new realloc roughly every single call once capacity is exhausted, giving O(n) total copying work across n pushes in the worst case pattern. Doubling capacity means resizes become exponentially rarer, yielding amortized O(1) time per push overall — a classic growth-strategy technique (as noted: 'double capacity when full (amortized O(1) append)').",
+      "optionExplanations": [
+        "Incorrect — doubling is specifically chosen because it gives a meaningfully better amortized performance profile than fixed-increment growth.",
+        "Correct — this matches the notes' explicit mention of amortized O(1) append via capacity doubling.",
+        "Incorrect — there is no such standard requirement; doubling is simply a well-known, efficient growth strategy choice made by this implementation.",
+        "Incorrect — doubling only delays future reallocations; a dynamic array can still trigger realloc again whenever size reaches cap once more, as more elements are pushed."
+      ],
+      "relatedConcepts": ["amortized growth strategy", "dynamic array resizing"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-015",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Double Free",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "How should this bug be classified?",
+      "code": "int *p = (int *)malloc(sizeof(int));\n*p = 1;\nfree(p);\n/* later, forgetting it was already freed */\nfree(p);",
+      "options": [
+        "This is safe; free() checks internally whether the memory was already freed",
+        "Double free: calling free() twice on the same address is undefined behavior that can corrupt the heap allocator's internal data structures",
+        "This causes a compile-time error",
+        "This is only a problem if 'p' was declared as a global variable"
+      ],
+      "correctAnswer": 1,
+      "explanation": "free() does not track whether a given pointer has already been released; calling it twice on the same address is a double free, explicitly listed among the common memory errors in the notes. It can corrupt allocator metadata, crash the program, or create security vulnerabilities.",
+      "optionExplanations": [
+        "Incorrect — free() does not perform this kind of safety check; calling it twice is explicitly undefined behavior.",
+        "Correct — this matches the notes' listed 'double free' error exactly.",
+        "Incorrect — this compiles fine; the bug is a runtime undefined-behavior issue, not a compile-time error.",
+        "Incorrect — the double-free hazard is the same regardless of whether 'p' is a local or global variable; it's about calling free() twice on the same already-freed address."
+      ],
+      "relatedConcepts": ["double free", "heap corruption"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-016",
+      "subject": "C",
+      "topic": "Memory Management",
+      "subtopic": "Use-After-Free",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is wrong with this function?",
+      "code": "int *bad(void) {\n    int *p = (int *)malloc(sizeof(int));\n    free(p);\n    return p;  /* caller must not use this */\n}",
+      "options": [
+        "Nothing — the comment already documents the risk, which makes it safe",
+        "'bad' returns a pointer to memory that has already been freed inside the function; any use by the caller is a use-after-free, which is undefined behavior regardless of the comment",
+        "This fails to compile since you cannot return a freed pointer",
+        "The bug is only that 'p' should have been declared 'static'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Documenting a hazard in a comment does not fix it. 'p' is freed before being returned, so the caller receives a dangling pointer to already-released memory. Dereferencing or otherwise using it is undefined behavior (use-after-free), no matter what the comment says.",
+      "optionExplanations": [
+        "Incorrect — a comment is not a safety mechanism; the function still returns a genuinely dangling pointer that is unsafe to use.",
+        "Correct — this is a real use-after-free hazard: the pointer is freed before being handed back to the caller.",
+        "Incorrect — this compiles fine syntactically; returning a freed pointer value is legal C, just semantically dangerous.",
+        "Incorrect — making 'p' static would not fix anything meaningful here since p still holds an address that was already freed; the underlying heap block is still invalid regardless of p's storage duration."
+      ],
+      "relatedConcepts": ["use-after-free", "returning a freed pointer"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-017",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Stack Overflow vs Heap Exhaustion",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Compare what happens when you exhaust stack space versus heap space.",
+      "code": "void recurse(int n) {\n    int big_buffer[10000];\n    recurse(n + 1);   // unbounded recursion\n}",
+      "options": [
+        "Both failures look identical and are signaled by malloc returning NULL",
+        "Exhausting the (typically MB-sized) stack via deep recursion or huge locals causes a stack overflow (often an abrupt crash); exhausting heap space is signaled more gracefully, via malloc returning NULL or new throwing std::bad_alloc, which the program can check for and handle",
+        "Stack space is effectively unlimited, so this can never overflow",
+        "Heap exhaustion always causes a stack overflow error message"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The stack is limited (MB range, configurable) and unbounded recursion (as shown, with large locals per frame) leads to a stack overflow — often an abrupt, hard-to-recover-from crash. Heap space is much larger (bounded by RAM + swap) and exhaustion is reported in a way the program can detect and handle: malloc returns NULL, or new throws std::bad_alloc by default.",
+      "optionExplanations": [
+        "Incorrect — stack overflow and heap exhaustion are different failure modes with different signaling mechanisms, not identical NULL-return situations.",
+        "Correct — this matches the notes' comparison: stack overflow for deep recursion vs. NULL/std::bad_alloc for heap allocation failure.",
+        "Incorrect — the stack has a limited size (MB range), and deep enough recursion with large frames will overflow it.",
+        "Incorrect — heap exhaustion is reported via NULL or an exception, not via a 'stack overflow' message; they are distinct memory regions with distinct failure signals."
+      ],
+      "relatedConcepts": ["stack overflow", "heap exhaustion signaling"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-018",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "When to Use the Heap",
+      "difficulty": "medium",
+      "type": "practical-scenario",
+      "question": "According to the notes' guidance, which scenario justifies choosing heap allocation over a simple stack array?",
+      "code": "// Scenario: the required buffer size is only known at runtime,\n// based on user input, and could be very large.",
+      "options": [
+        "Any time at all, since heap allocation is always strictly better than stack allocation",
+        "When the size depends on runtime/user input, the data must outlive the creating function, or the object is too large for the stack — otherwise prefer stack/static, which is simpler and automatically cleaned up",
+        "Never — the heap should be avoided in all cases in favor of fixed-size stack buffers",
+        "Only when writing multi-threaded code"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes give explicit guidance: use the heap when size depends on runtime input, when the data needs a lifetime beyond the creating function, or when the object is too large for the stack. Otherwise, stack or static storage is preferred for its simplicity and automatic cleanup.",
+      "optionExplanations": [
+        "Incorrect — heap allocation carries real costs (manual management, slower allocation, fragmentation risk); it is not universally 'always better'.",
+        "Correct — this matches the notes' explicit decision guidance for when the heap is warranted.",
+        "Incorrect — the heap is specifically useful (and sometimes necessary) for runtime-sized or long-lived data; avoiding it entirely isn't practical general advice.",
+        "Incorrect — this decision is about data lifetime and size requirements, not about threading considerations."
+      ],
+      "relatedConcepts": ["stack vs heap decision guidance", "runtime-sized allocation"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-019",
+      "subject": "C++",
+      "topic": "Memory Management",
+      "subtopic": "RAII and Smart Pointers",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "What problem does RAII (via types like std::unique_ptr) solve compared to manual new/delete?",
+      "code": "std::unique_ptr<int> p = std::make_unique<int>(42);\n// no manual delete needed; freed automatically when p goes out of scope",
+      "options": [
+        "RAII eliminates the need to ever allocate memory at all",
+        "RAII ties resource lifetime to object lifetime (acquire in constructor, release in destructor), so the resource is automatically released when the owning object goes out of scope — reducing forgotten frees, double frees, and leaks from manual bookkeeping",
+        "RAII makes heap allocation as fast as stack allocation",
+        "RAII is a C language feature available since C89"
+      ],
+      "correctAnswer": 1,
+      "explanation": "RAII (Resource Acquisition Is Initialization) binds a resource's lifetime to an object's lifetime: the constructor acquires it, and the destructor releases it automatically. std::unique_ptr wraps single-object heap memory so that when the unique_ptr goes out of scope, its destructor calls delete for you — removing most of the manual bookkeeping risk (forgotten frees, double frees) that comes with raw new/delete.",
+      "optionExplanations": [
+        "Incorrect — RAII still performs real allocation internally (e.g., inside make_unique); it just automates the matching release.",
+        "Correct — this is the core benefit of RAII as described: deterministic, automatic release tied to scope, reducing manual memory-management bugs.",
+        "Incorrect — RAII does not change the underlying speed of heap allocation; it automates correctness/bookkeeping, not performance.",
+        "Incorrect — RAII and smart pointers like std::unique_ptr are C++-only features; C has no equivalent constructor/destructor mechanism."
+      ],
+      "relatedConcepts": ["RAII", "std::unique_ptr", "automatic resource release"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-020",
+      "subject": "C++",
+      "topic": "Memory Management",
+      "subtopic": "Manual Dynamic Array Class",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "In this C++ IntVec::push implementation, what is the purpose of copying elements into 'n' before calling 'delete[] data_;'?",
+      "code": "bool push(int x) {\n    if (size_ == cap_) {\n        size_t ncap = cap_ ? cap_ * 2 : 4;\n        int *n = new (std::nothrow) int[ncap];\n        if (!n) return false;\n        for (size_t i = 0; i < size_; ++i) n[i] = data_[i];\n        delete[] data_;\n        data_ = n;\n        cap_ = ncap;\n    }\n    data_[size_++] = x;\n    return true;\n}",
+      "options": [
+        "The copy is unnecessary; delete[] data_ would preserve the old values automatically",
+        "Because 'new[]' does not initialize elements from the old block, the old data must be manually copied into the new, larger block BEFORE the old block is deleted — otherwise the existing elements would be lost when data_ is deleted",
+        "The copy exists only to satisfy the compiler's type checker, with no runtime effect",
+        "'new (std::nothrow)' automatically copies the old array's contents for you"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'new[]' allocates a fresh, unrelated block — it has no connection to the old data_ block and does not carry over any values. To grow the array without losing existing elements, the code must manually copy each old element into the new block first, and only then release the old block with delete[]. Deleting data_ before copying (or skipping the copy) would permanently lose the existing elements.",
+      "optionExplanations": [
+        "Incorrect — delete[] simply releases memory; it has no mechanism to preserve or transfer values anywhere.",
+        "Correct — the manual copy loop is exactly what transfers the old elements into the new, larger block before the old one is released.",
+        "Incorrect — the copy loop has a very real runtime effect: it is what actually preserves the existing data_ values.",
+        "Incorrect — 'new (std::nothrow)' only controls failure signaling (returning nullptr instead of throwing); it has no special data-copying behavior."
+      ],
+      "relatedConcepts": ["manual array growth", "copy before free", "new (std::nothrow)"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-021",
+      "subject": "C",
+      "topic": "Memory Management",
+      "subtopic": "realloc Failure Bug",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "This 'improved' realloc wrapper still has a subtle bug. What is it?",
+      "code": "int grow(int **a, size_t *cap, size_t new_cap) {\n    int *tmp = (int *)realloc(*a, new_cap * sizeof(int));\n    *a = tmp;                 /* always overwritten, even on failure */\n    if (tmp == NULL) {\n        *cap = 0;               /* original block's size info is lost */\n        return -1;              /* but the original (still-valid) block was never freed */\n    }\n    *cap = new_cap;\n    return 0;\n}",
+      "options": [
+        "There is no bug; checking 'tmp == NULL' after the assignment is sufficient",
+        "The line '*a = tmp;' executes before the NULL check, so on failure *a becomes NULL, losing the only reference to the original (still valid, unfreed) block — a memory leak, compounding the fact that the original block is never explicitly freed before returning failure",
+        "The bug is that 'new_cap' should be multiplied by sizeof(int*) instead of sizeof(int)",
+        "realloc never fails for small allocations, so this code path is unreachable in practice"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The assignment '*a = tmp;' happens unconditionally, before checking whether tmp is NULL. If realloc fails, tmp is NULL, and *a is overwritten with NULL — but the ORIGINAL block (still valid per realloc's failure contract) is never freed and is now unreachable through *a, leaking it. The correct pattern checks tmp for NULL first, and only assigns *a = tmp on success (optionally freeing the original block explicitly if the caller wants to give up on it during an unrecoverable failure path).",
+      "optionExplanations": [
+        "Incorrect — checking tmp AFTER already overwriting *a with it is exactly the bug; the order of operations loses the original pointer.",
+        "Correct — this identifies the exact ordering bug: unconditional overwrite before the NULL check leaks the original block on failure.",
+        "Incorrect — sizeof(int) is correct here since the array stores ints, not int pointers; this is not the actual bug.",
+        "Incorrect — realloc absolutely can fail in practice (e.g., low memory conditions, fragmentation, or very large new_cap values), which is exactly why defensive, correctly-ordered failure handling matters."
+      ],
+      "relatedConcepts": ["realloc failure ordering bug", "leak via premature overwrite"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-022",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Full Lifetime Trace",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "Trace what happens to the stack and heap across these four steps, and identify what is still allocated after the function returns.",
+      "code": "void foo(void) {\n    int local = 5;                         /* Step 1 */\n    int *p = (int *)malloc(sizeof(int));  /* Step 2 */\n    *p = 5;                                 /* Step 3 */\n}                                             /* Step 4: foo() returns, no free(p) called */",
+      "options": [
+        "Everything is cleaned up automatically; nothing remains allocated after foo() returns",
+        "Step 1 reserves stack space for 'local' (no runtime call). Step 2's heap block is allocated on the heap, with its address stored in the stack variable 'p'. Step 3 writes through that pointer into the heap block. Step 4: when foo() returns, both 'local' and the pointer variable 'p' are destroyed (stack frame popped), but the heap block itself is NOT freed — it leaks, since free(p) was never called",
+        "The heap block is automatically freed because 'p' (which pointed to it) was destroyed",
+        "Step 2 fails because you cannot call malloc from inside a function with local variables"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This traces the exact tracer sequence from the notes: 'local' and the pointer variable 'p' are both on the stack, automatically reclaimed when foo()'s frame is popped at Step 4. However, the heap block that 'p' pointed to is a separate piece of memory that is 'still allocated unless you called free(p) first' — since free was never called, that block leaks: it's now unreachable (no pointer references it anymore) but never released.",
+      "optionExplanations": [
+        "Incorrect — only the stack-resident items (local, and the pointer variable p itself) are automatically cleaned up; the heap block p pointed to is not automatically freed.",
+        "Correct — this precisely matches the notes' tracer: stack items (local, p) are destroyed automatically, but the heap block persists, now leaked since nothing references it and free() was never called.",
+        "Incorrect — destroying the pointer VARIABLE does not free the memory it pointed to; that would require an explicit free() call before the pointer is lost.",
+        "Incorrect — malloc works perfectly normally inside functions that also have local variables; there's no such restriction."
+      ],
+      "relatedConcepts": ["stack/heap lifetime trace", "memory leak from unreachable heap block"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-023",
+      "subject": "C++",
+      "topic": "Memory Management",
+      "subtopic": "Partial Failure in Growth Path",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "In the IntVec::push implementation below, what happens to the EXISTING data_ block if the 'new (std::nothrow)' allocation for growth fails?",
+      "code": "bool push(int x) {\n    if (size_ == cap_) {\n        size_t ncap = cap_ ? cap_ * 2 : 4;\n        int *n = new (std::nothrow) int[ncap];\n        if (!n) return false;    /* what happens to data_ here? */\n        for (size_t i = 0; i < size_; ++i) n[i] = data_[i];\n        delete[] data_;\n        data_ = n;\n        cap_ = ncap;\n    }\n    data_[size_++] = x;\n    return true;\n}",
+      "options": [
+        "data_ is lost/leaked whenever growth fails, since the function returns without touching it",
+        "data_ is untouched and remains fully valid: the function only reaches 'delete[] data_;' AFTER a successful new allocation, so on failure (the 'if (!n) return false;' branch), the old data_ is never freed and the object remains usable with its existing elements intact",
+        "data_ is automatically freed by the 'new (std::nothrow)' call itself upon failure",
+        "The program crashes immediately if new (std::nothrow) fails"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The failure path ('if (!n) return false;') returns immediately, well before reaching 'delete[] data_;'. This means on allocation failure, the object's existing data_ block is left completely untouched and still valid — the push simply fails gracefully (returning false) without corrupting or losing any previously stored elements. This is actually a well-designed, exception-safe-style failure path (sometimes called the strong exception/failure guarantee).",
+      "optionExplanations": [
+        "Incorrect — data_ is not released or lost here; the function returns before reaching the delete[] line, leaving the old block intact.",
+        "Correct — the old data_ remains valid and untouched because the deletion only happens after a successful allocation of the replacement block.",
+        "Incorrect — 'new (std::nothrow)' failing simply returns nullptr for the attempted new allocation; it has no effect on the unrelated, previously-existing data_ pointer.",
+        "Incorrect — using the std::nothrow form specifically avoids throwing/crashing on failure; it gracefully returns nullptr, which the code checks via 'if (!n)'."
+      ],
+      "relatedConcepts": ["failure-safe growth pattern", "allocate-before-free ordering"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    },
+    {
+      "id": "cpp-memory-024",
+      "subject": "Both",
+      "topic": "Memory Management",
+      "subtopic": "Multiple Combined Bugs",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Identify every memory-management problem in this function.",
+      "code": "int* make_buffer(size_t n) {\n    int *a = (int *)malloc(n * sizeof(int));\n    int *b = (int *)malloc(n * sizeof(int));\n    for (size_t i = 0; i < n; ++i) a[i] = (int)i;\n    free(a);\n    /* 'b' is never used or freed */\n    return a;    /* returning a freed pointer */\n}",
+      "options": [
+        "There is only one problem: returning 'a' after freeing it",
+        "Two distinct problems: (1) 'b' is allocated but never freed or returned — a memory leak; (2) 'a' is freed and then returned to the caller, so the caller receives a dangling pointer — a use-after-free waiting to happen",
+        "There is no problem; freeing 'a' before returning it is a common, safe optimization",
+        "The only problem is that both allocations should have been combined into one malloc call"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This function has two independent memory-management bugs: 'b' is allocated with malloc but never freed and never returned to the caller — it becomes unreachable once the function returns, a memory leak. Separately, 'a' is freed with free(a) and then its (now dangling) value is returned via 'return a;' — any use by the caller is undefined behavior (use-after-free).",
+      "optionExplanations": [
+        "Incorrect — the leaked 'b' allocation is a second, independent bug beyond the freed-and-returned 'a'.",
+        "Correct — both the leak (unused, unfreed 'b') and the use-after-free (returning freed 'a') are real, distinct bugs here.",
+        "Incorrect — freeing a pointer and then returning it to the caller is never a safe optimization; it hands the caller a dangling pointer.",
+        "Incorrect — combining allocations into one malloc call is a style/efficiency choice, not what fixes the actual bugs (the leak and the use-after-free) present in this code."
+      ],
+      "relatedConcepts": ["memory leak", "use-after-free", "combined bug analysis"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C11"
+    },
+    {
+      "id": "cpp-memory-025",
+      "subject": "C++",
+      "topic": "Memory Management",
+      "subtopic": "new vs new (std::nothrow)",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "Compare error handling when using plain 'new' versus 'new (std::nothrow)' for a large allocation that might fail.",
+      "code": "try {\n    int* a = new int[huge_n];     // option A\n} catch (const std::bad_alloc& e) {\n    // handle failure\n}\n\nint* b = new (std::nothrow) int[huge_n];  // option B\nif (!b) {\n    // handle failure\n}",
+      "options": [
+        "Both options behave identically; try/catch is unnecessary for new (std::nothrow)",
+        "Plain 'new' (option A) signals failure by throwing std::bad_alloc, requiring exception handling (try/catch) to recover; 'new (std::nothrow)' (option B) signals failure by returning a null pointer instead, letting you use a simple NULL check, more like malloc's convention",
+        "'new (std::nothrow)' always succeeds and never needs failure handling",
+        "Plain 'new' returns NULL on failure, just like malloc"
+      ],
+      "correctAnswer": 1,
+      "explanation": "By default, 'new' signals an out-of-memory condition by throwing a std::bad_alloc exception, which must be caught with try/catch to handle gracefully (uncaught, it terminates the program). 'new (std::nothrow)' changes this contract: on failure it returns a null pointer instead of throwing, letting code use a familiar 'if (!ptr)' check — closer to C's malloc convention — at the cost of needing to explicitly request this behavior via the std::nothrow tag.",
+      "optionExplanations": [
+        "Incorrect — their failure-signaling mechanisms are fundamentally different (exception vs. null return), so the handling code must differ accordingly.",
+        "Correct — this matches the documented distinction: default 'new' throws std::bad_alloc; 'new (std::nothrow)' returns nullptr instead.",
+        "Incorrect — 'new (std::nothrow)' can still fail under memory pressure; it just reports that failure differently (nullptr) rather than guaranteeing success.",
+        "Incorrect — this reverses the actual behavior; by default, plain 'new' throws std::bad_alloc rather than returning NULL like malloc does."
+      ],
+      "relatedConcepts": ["std::bad_alloc", "new (std::nothrow)", "exception vs null-check error handling"],
+      "sourceTopic": "Memory Management",
+      "sourceFile": "3.5-Memory-Management.html",
+      "languageStandard": "C++17"
+    }
+  ]
+}

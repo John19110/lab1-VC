@@ -1,0 +1,848 @@
+{
+  "topicId": "t18",
+  "topic": "OOP Encapsulation",
+  "subject": "C++",
+  "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+  "questions": [
+    {
+      "id": "cpp-encapsulation-001",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Global state and side effects (procedural problem)",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What problem do the notes illustrate with this procedural 'globalCounter' example?",
+      "code": "int globalCounter = 0;\n\nvoid increment() {\n    globalCounter++;\n}\n\nvoid printCounter() {\n    printf(\"%d\\n\", globalCounter);\n}",
+      "options": [
+        "That global variables are always faster than local variables",
+        "That functions often rely on and modify global state, creating hidden dependencies and making debugging difficult, since 'any function can modify the data' with no protection",
+        "That C does not support global variables",
+        "That 'increment' and 'printCounter' must always be called in alternating order or the program crashes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Functions often rely on and modify global variables, creating hidden dependencies and making debugging difficult... Any function can modify the data → causing bugs,' using exactly this globalCounter/increment/printCounter example.",
+      "optionExplanations": [
+        "The notes make no claim about performance; the concern is about hidden dependencies and uncontrolled modification.",
+        "Correct — this matches the notes' explicit framing of this example as illustrating uncontrolled, hidden-dependency access to global state.",
+        "This is valid, standard C code; global variables are fully supported in C.",
+        "The example shows no such ordering requirement; the point is that ANY function can freely modify globalCounter without restriction, which is the actual danger."
+      ],
+      "relatedConcepts": ["global state", "side effects", "procedural programming"],
+      "sourceTopic": "1. Global State Shared and Side Effects",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-002",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Free functions and lack of data protection (procedural problem)",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What security/design problem does this C-style 'car' struct with free functions illustrate?",
+      "code": "typedef struct car { // Just data\n    int speed;\n} car;\n\nvoid moveBack(car * c) {\n    c->speed -= 10; // No protection against negative speed\n    std::cout << \"moveBack: speed=\" << c->speed << \"\\n\";\n}",
+      "options": [
+        "Nothing is wrong; this is the standard, safe way to write C++",
+        "Since the struct is open (all fields public, free functions), there is no data protection: any part of the code can set 'c.speed = -999' directly, and 'moveBack' itself applies no validation, allowing speed to go negative freely",
+        "The '->' operator is invalid syntax here",
+        "'car' should have been declared as a class instead of a typedef'd struct, which would fix the problem automatically just by renaming it"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Security Risk: Since the struct is open, any part of the code can set c.speed = -999 without the function knowing' and mark the decrement line '// No protection against negative speed' — illustrating the lack of data protection in the free-function/open-struct style.",
+      "optionExplanations": [
+        "The notes explicitly frame this pattern as a problem (poor encapsulation), not a recommended safe approach.",
+        "Correct — this matches the notes' exact explanation of the security risk and lack of validation in this free-function/open-struct pattern.",
+        "'c->speed' is valid, standard arrow-operator syntax for accessing a member through a pointer.",
+        "Merely renaming 'struct car' to 'class car' does nothing by itself — the actual fix requires adding access modifiers (private) and validating setters, as shown later in the notes' encapsulated version."
+      ],
+      "relatedConcepts": ["free functions", "data protection", "procedural programming"],
+      "sourceTopic": "2. Free functions (C-style)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-003",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Tight coupling (procedural problem)",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "The notes describe 'Tight Coupling' using a 'Point' struct and a 'printPoint' function. What is the specific maintenance problem this illustrates?",
+      "code": "struct Point {\n    int x, y;\n};\n\nvoid printPoint(Point *p) {\n    printf(\"Point(%d, %d)\\n\", p->x, p->y);\n}",
+      "options": [
+        "The function 'printPoint' is too short to be useful",
+        "If you add a new property to Point (e.g., 'z' for 3D), you must find and modify every single function that uses Point, since the data structure and the functions operating on it are separate and tightly interdependent",
+        "'Point' should have been named differently to avoid naming conflicts",
+        "Pointers cannot be used with structs in C"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Problem: Changing a data structure requires updating all related functions. If you add a new property (e.g., z), you must modify every function that uses Point.'",
+      "optionExplanations": [
+        "Function length is not the concern here; the notes focus on the maintenance burden of coupling data and behavior.",
+        "Correct — this matches the notes' exact explanation of the tight-coupling problem.",
+        "The struct's name has nothing to do with the coupling problem being illustrated.",
+        "Pointers to structs are used throughout the notes (e.g., 'Point *p') and are perfectly valid in C."
+      ],
+      "relatedConcepts": ["tight coupling", "maintainability", "procedural programming"],
+      "sourceTopic": "3. Tight Coupling",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-004",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Data hiding via OOP",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "How do the notes describe the 'Data Hiding' solution that OOP provides over procedural programming?",
+      "code": null,
+      "options": [
+        "By physically encrypting all variables in memory",
+        "You can make variables private so they cannot be accessed or changed directly from outside the object — they can only be changed via public methods (like getters and setters), ensuring the data is always valid",
+        "By storing all data in a separate, hidden file on disk",
+        "By making every variable a compile-time constant"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Data Hiding: You can make variables private. They cannot be accessed or changed directly from outside the object... They can only be changed via public methods (like getters and setters), ensuring the data is always valid.'",
+      "optionExplanations": [
+        "This is not about literal memory encryption; 'hiding' here refers to access control via the private keyword, not cryptography.",
+        "Correct — this matches the notes' exact explanation of data hiding.",
+        "Nothing in the notes involves storing data in external files for this purpose; this is purely an in-memory, language-level access-control mechanism.",
+        "Private data in OOP is still modifiable (via validated setters); it is not made immutable/constant."
+      ],
+      "relatedConcepts": ["data hiding", "encapsulation", "private access"],
+      "sourceTopic": "OOP Solutions Encpsulation",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-005",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Access modifiers overview",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "The notes use analogies for the three access modifiers: 'The Vault', 'The Counter/Interface', and a third one used for inheritance. Match each analogy to its access modifier.",
+      "code": null,
+      "options": [
+        "private = 'The Vault' (hidden internal state); public = 'The Counter/Interface' (accessible to anyone); protected = used in inheritance, similar to private but allows child classes to access the data",
+        "public = 'The Vault'; private = 'The Counter/Interface'; protected = used only for static members",
+        "private, public, and protected are all functionally identical in C++",
+        "protected = 'The Vault'; private = used only in inheritance; public = never used for data"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'private (The Vault): Variables or functions marked private cannot be accessed from outside the class... public (The Counter/Interface): Variables or functions marked public can be accessed by anyone... protected: (Used in Inheritance) Similar to private, but allows Child classes to access the data.'",
+      "optionExplanations": [
+        "Correct — this matches the notes' exact analogies and definitions for all three access modifiers.",
+        "This swaps the private/public analogies and misattributes protected to static members, none of which matches the notes.",
+        "The notes draw clear, distinct behavioral differences between all three modifiers (who can access what), so they are not identical.",
+        "This misattributes 'The Vault' to protected and private to inheritance-only use, reversing the notes' actual mapping."
+      ],
+      "relatedConcepts": ["access modifiers", "private", "public", "protected"],
+      "sourceTopic": "2. Access Modifiers (The Security Guards)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-006",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "What is a getter",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "According to the notes, what is a 'Getter (Accessor)' and what benefit does it offer beyond simply exposing a public field?",
+      "code": null,
+      "options": [
+        "A function that both reads and writes a private variable with no checks",
+        "A function that allows 'Read-Only' access to a value, with the added benefit that you can format the data before sending it out (e.g., returning \"$100\" instead of just the integer 100)",
+        "A function used only to delete objects",
+        "A keyword that automatically makes all class members public"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Getters (Accessors): Allow \"Read-Only\" access... Benefit: You can format the data before sending it out (e.g., returning \"$100\" instead of just integer 100).'",
+      "optionExplanations": [
+        "A getter specifically allows READ-ONLY access; write access is the role of a setter, not a getter.",
+        "Correct — this matches the notes' exact definition and stated benefit of a getter.",
+        "Getters have nothing to do with object destruction/deletion.",
+        "'Getter' is not a C++ keyword and does not affect member access levels; it's simply a conventional public method name for reading a private member."
+      ],
+      "relatedConcepts": ["getter", "accessor", "encapsulation"],
+      "sourceTopic": "3. Setters and Getters (The Controlled Gates)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-007",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "What is a setter",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "According to the notes, what is the defining purpose of a 'Setter (Mutator) with Validation'?",
+      "code": null,
+      "options": [
+        "To allow writes with absolutely no restrictions, just like a public field would",
+        "To allow 'Write' access only if certain rules are met, preventing the object from entering an invalid state (like a negative age or a speed of 5,000 mph) — described as 'the most practical reason for Encapsulation—Protection'",
+        "To permanently lock a value after the object's constructor runs",
+        "To automatically log every read of a private variable"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Setters (Mutators) with Validation: Allow \"Write\" access, but only if the rules are met. This prevents the object from entering an invalid state... Benefit: This is the most practical reason for Encapsulation—Protection.'",
+      "optionExplanations": [
+        "A setter's entire point is to add validation rules that a plain public field lacks; unrestricted writes defeat its purpose.",
+        "Correct — this matches the notes' exact definition and framing of setters as the primary practical protection benefit of encapsulation.",
+        "Setters allow modification throughout the object's lifetime (subject to validation); they don't inherently lock a value after construction.",
+        "Logging is mentioned elsewhere as a possible extra 'Flexibility' benefit of getters/setters in general, not the defining purpose of a setter specifically."
+      ],
+      "relatedConcepts": ["setter", "mutator", "validation", "encapsulation"],
+      "sourceTopic": "3. Setters and Getters (The Controlled Gates)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-008",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Public attribute with no validation",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "What does this program print, and why is this considered a design flaw?",
+      "code": "class BankAccount {\npublic:\n    double balance; // Public attribute (NOT recommended)\n};\nint main() {\n    BankAccount account;\n    account.balance = -500; // No validation --> No check, breaks business rules\n    cout << \"Balance: \" << account.balance << endl;\n    return 0;\n}",
+      "options": [
+        "'Balance: -500' is printed — the direct public assignment succeeds with no validation, allowing an invalid negative balance, which 'breaks business rules'",
+        "This is a compile error because negative numbers cannot be assigned to a double",
+        "'Balance: 0' is printed, since C++ automatically rejects invalid assignments to public members",
+        "'Balance: 500' is printed, since C++ automatically converts negative values to positive for balance fields"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes mark this exact line '// No validation --> No check, breaks business rules' — since 'balance' is a plain public double with no setter, the assignment 'account.balance = -500;' succeeds unconditionally and prints 'Balance: -500'.",
+      "optionExplanations": [
+        "Correct — this matches the notes' exact comment: the assignment succeeds with no validation, directly setting balance to -500.",
+        "Assigning a negative literal to a 'double' is perfectly valid C++; there is no such restriction.",
+        "C++ has no automatic validation for public member assignments — that is precisely the problem this example illustrates.",
+        "There is no implicit sign-flipping conversion in C++ for assignments like this; the value is stored exactly as assigned."
+      ],
+      "relatedConcepts": ["public attribute", "no validation", "encapsulation violation"],
+      "sourceTopic": "Disadvantages of Direct Attribute Access — Example",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-009",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Validated setter rejects invalid speed",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "In the encapsulated 'car' class, what happens when 'myCar.setSpeed(500);' is called?",
+      "code": "void setSpeed(int newSpeed) {\n    if (newSpeed < 0) {\n        std::cout << \"Error: Speed cannot be negative!\\n\";\n    } \n    else if (newSpeed > 200) {\n        std::cout << \"Error: Speed cannot exceed 200!\\n\";\n    } \n    else {\n        speed = newSpeed; // Only assign if checks pass\n    }\n}\n\nmyCar.setSpeed(500); // ???",
+      "options": [
+        "It silently sets speed to 500 with no message",
+        "It prints 'Error: Speed cannot exceed 200!' and leaves 'speed' unchanged",
+        "It prints 'Error: Speed cannot be negative!' incorrectly",
+        "It throws an uncatchable runtime exception"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact call '// Prints Error: Speed cannot exceed 200!' — since 500 > 200, the 'else if (newSpeed > 200)' branch executes and 'speed' is never reassigned.",
+      "optionExplanations": [
+        "The validation logic explicitly rejects values above 200 (and below 0); 500 fails the upper-bound check, so it is never assigned.",
+        "Correct — this matches the notes' exact documented output for this call.",
+        "500 is positive, so the 'newSpeed < 0' branch is false; the actual branch taken is the upper-bound check ('newSpeed > 200').",
+        "The notes show this as a clean, handled validation message printed via 'std::cout', not an unhandled exception."
+      ],
+      "relatedConcepts": ["setter validation", "boundary checking"],
+      "sourceTopic": "Encapsulated car example — setSpeed",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-010",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Write-only attribute via setter without getter",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "In the 'UserAccount' password example, what access pattern is implemented, and why?",
+      "code": "class UserAccount {\nprivate:\n    std::string password; // Private: Totally hidden\npublic:\n    void setPassword(std::string newPass) {\n        if (newPass.length() < 6) { /* error */ }\n        else { password = newPass; }\n    }\n    // NO GETTER HERE!\n    bool login(std::string inputPass) {\n        return (inputPass == password);\n    }\n};",
+      "options": [
+        "Read-Write access, since both setPassword and login can be called",
+        "Write-Only access (a Setter with no Getter) — used for security-sensitive data like passwords, where you want to SET the value but never want other code to read it back in plain text; verification is done indirectly via 'login()' instead of exposing the raw value",
+        "Read-Only access, since 'login' returns a boolean, not the password itself",
+        "Hidden State, since neither method is public"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly label this 'Write-Only attribute by providing a Setter but no Getter' with the use case 'Security (Passwords/PINs): You want to set a user's password, but you never want other parts of the program to read the password in plain text,' and note 'We can only ask the object to verify if a login attempt is correct' via login().",
+      "optionExplanations": [
+        "'login' never returns or exposes the raw password value; it only confirms a match, so there is no direct read access to the password itself — making this Write-Only, not Read-Write.",
+        "Correct — this matches the notes' exact label and security use case for this exact example.",
+        "'login' doesn't read/expose the stored password value to the caller; it only compares internally and returns true/false, which is why this is categorized as Write-Only rather than Read-Only.",
+        "Both 'setPassword' and 'login' are declared 'public:' in this example, so this is not 'Hidden State' (which the notes reserve for 'Internal logic variables strictly for the class's own calculations' with neither a getter nor setter)."
+      ],
+      "relatedConcepts": ["write-only attribute", "security", "encapsulation"],
+      "sourceTopic": "Write-Only attribute by providing a Setter but no Getter",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-011",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Summary of access combinations",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "According to the notes' 'Summary of Access Combinations' table, what access pattern does 'Getter Only' represent, and what is a given example use case?",
+      "code": null,
+      "options": [
+        "Write-Only — used for sensitive data like user.password",
+        "Read-Only — used for immutable data such as math.PI or user.id",
+        "Hidden State — used for internal logic variables",
+        "Read-Write — used for standard data such as user.name"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' table states: 'Getter Only | Read-Only | Immutable data (e.g., math.PI, user.id).'",
+      "optionExplanations": [
+        "The table assigns 'Write-Only' to the 'Setter Only' combination (e.g., user.password), not to 'Getter Only'.",
+        "Correct — this matches the notes' table exactly: Getter Only -> Read-Only -> immutable data like math.PI/user.id.",
+        "The table assigns 'Hidden State' to the 'Neither' combination (no getter, no setter), not to 'Getter Only'.",
+        "The table assigns 'Read-Write' to the 'Getter + Setter' combination (e.g., user.name), not to 'Getter Only'."
+      ],
+      "relatedConcepts": ["getter", "access combinations", "summary table"],
+      "sourceTopic": "Summary of Access Combinations",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-012",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Class vs Object",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "How do the notes distinguish 'The Class' from 'The Object'?",
+      "code": null,
+      "options": [
+        "A Class and an Object are exactly the same thing, just different names",
+        "The Class (The Blueprint) defines what data belongs together with what functions, creating a 'boundary' around the logic; The Object (The Instance) is what the Class becomes when the program runs, holding the actual data (state) — and encapsulation ensures one Object cannot accidentally mess up the data inside another Object",
+        "A Class only contains functions; an Object only contains data",
+        "An Object is created before the Class is defined"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'The Class (The Blueprint): This is the definition of the capsule... The Object (The Instance): When the program runs, the Class becomes an Object. The Object holds the actual data (state). Encapsulation ensures that one Object cannot accidentally mess up the data inside another Object.'",
+      "optionExplanations": [
+        "The notes draw an explicit distinction (blueprint vs. instance) between the two, so they are not interchangeable terms.",
+        "Correct — this matches the notes' exact Class/Object distinction and the stated encapsulation guarantee between objects.",
+        "A Class defines BOTH data layout and functions together (that's the whole point of bundling); it's not split so that only one contains data and the other only functions.",
+        "A Class must be defined first; an Object is an instance created FROM a Class definition, not the other way around."
+      ],
+      "relatedConcepts": ["class", "object", "blueprint vs instance"],
+      "sourceTopic": "1. Class vs. Object (The Container)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-013",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Validated BankAccount setBalance example",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Using the validated BankAccount class, what does this program print?",
+      "code": "class BankAccount {\nprivate:\n    double balance;\npublic:\n    void setBalance(double amount) {\n        if (amount >= 0) {\n            balance = amount;\n        } else {\n            cout << \"Invalid balance!\" << endl;\n        }\n    }\n    double getBalance() { return balance; }\n};\n\nint main() {\n    BankAccount account;\n    account.setBalance(1000);\n    account.setBalance(-500); // Invalid balance!\n    cout << \"Balance: \" << account.getBalance() << endl;\n}",
+      "options": [
+        "Invalid balance!\nBalance: -500",
+        "Invalid balance!\nBalance: 1000",
+        "Balance: 1000\nInvalid balance!",
+        "No output at all; the program crashes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark the '-500' call with '// Invalid balance!' — the validation rejects the negative value (balance stays at 1000 from the prior successful call), and the subsequent getBalance() returns 1000. The program prints the rejection message first (as the second call executes before the final cout), then 'Balance: 1000'.",
+      "optionExplanations": [
+        "Since 'amount >= 0' fails for -500, 'balance' is never overwritten with -500; it remains at the previously set value of 1000.",
+        "Correct — this matches the notes' exact flow: setBalance(1000) succeeds silently, setBalance(-500) prints 'Invalid balance!' and leaves balance at 1000, then the final cout prints 'Balance: 1000'.",
+        "The order of output follows the code's execution order: 'Invalid balance!' is printed during the setBalance(-500) call, which happens BEFORE the final 'cout << \"Balance: ...\"' line runs.",
+        "This code runs cleanly with no undefined behavior or crash — it's a standard, valid validated-setter pattern."
+      ],
+      "relatedConcepts": ["validated setter", "encapsulation", "BankAccount"],
+      "sourceTopic": "Using Getters and Setters — BankAccount Example",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-014",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Why internal functions should also call the validated setter",
+      "difficulty": "medium",
+      "type": "code-analysis",
+      "question": "The notes refactor 'moveBack()' to call 'setSpeed(speed - 10);' instead of directly doing 'speed -= 10;'. Why is this change described as a 'best practice'?",
+      "code": "// Refactored to use setSpeed (so validation applies here too)\nvoid moveBack() {\n    std::cout << \"Attempting to slow down... \" << std::endl;\n    //speed -= 10;//Change Speed Without Validation\n    setSpeed(speed - 10);  //use setSpeed (so validation applies here too)\n    std::cout << \"moveBack: speed=\" << speed << \"\\n\";\n}",
+      "options": [
+        "It makes the code run faster by skipping the validation checks",
+        "It ensures that even the class's OWN internal functions respect the same safety limits as external callers — preventing cases like calling moveBack() while already stopped (speed=0) from silently driving speed negative, since 'setSpeed' always re-validates the new value",
+        "It is purely a stylistic preference with no functional difference from the direct assignment",
+        "It changes 'speed' from a private member to a public one"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Notice I changed moveForward to call setSpeed(speed + 10). This is a best practice. It ensures that even the internal functions respect the safety limits (preventing the speed from going to -10 if you call moveBack while stopped).'",
+      "optionExplanations": [
+        "The refactor adds a validation call rather than removing one; it does not optimize for speed, and no claim about performance is made.",
+        "Correct — this matches the notes' exact explanation of why routing internal mutations through the validated setter prevents the class's own methods from bypassing its own invariants.",
+        "This has a real functional effect: the commented-out direct assignment ('speed -= 10;') bypasses validation, while 'setSpeed(speed - 10);' enforces it — they are not equivalent.",
+        "'speed' remains private throughout; the refactor changes how it's modified internally, not its access level."
+      ],
+      "relatedConcepts": ["internal validation", "encapsulation best practice"],
+      "sourceTopic": "Reuse in moveForward/Back",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-015",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Boundary check prevents negative speed via moveBack",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Given the encapsulated 'car' struct, what is printed by this sequence of calls?",
+      "code": "myCar.setSpeed(0);      // Stop the car\nmyCar.moveBack();       // calls setSpeed(speed - 10) internally = setSpeed(-10)",
+      "options": [
+        "'moveBack: speed=-10' — the speed successfully goes negative",
+        "'Attempting to slow down... ' followed by 'Error: Speed cannot be negative!' — because moveBack() calls setSpeed(0 - 10) = setSpeed(-10), which is rejected by the validation, so 'speed' stays at 0",
+        "A runtime crash due to integer underflow",
+        "'moveBack: speed=0' with no error message"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact sequence: 'myCar.setSpeed(0); // Stop the car' then 'myCar.moveBack(); // Prints Error: Speed cannot be negative!' — because moveBack's refactored body calls 'setSpeed(speed - 10)' = 'setSpeed(-10)', which the validation in setSpeed rejects ('if (newSpeed < 0) { ... Error: Speed cannot be negative! }'), leaving speed unchanged at 0.",
+      "optionExplanations": [
+        "The validated setSpeed rejects negative values, so speed never actually reaches -10; this is exactly the scenario the refactor to use setSpeed was designed to prevent.",
+        "Correct — this matches the notes' exact documented output and reasoning for this call sequence.",
+        "This is a plain 'int' with normal arithmetic bounds for this small range; there's no integer underflow or crash — the validation logic simply rejects the resulting negative value before assignment.",
+        "moveBack() does print its 'Attempting to slow down...' message before calling setSpeed, and setSpeed itself prints the negative-value error — the notes show both messages appearing, not just a plain, error-free speed line."
+      ],
+      "relatedConcepts": ["validated setter", "boundary enforcement", "internal calls"],
+      "sourceTopic": "Encapsulated car example — Boundary check",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-016",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Private member blocks direct external assignment",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "Why is this line marked as a compiler error in the notes?",
+      "code": "struct car {\nprivate:\n    int speed = 0;\npublic:\n    int getSpeed() const { return speed; }\n    void setSpeed(int newSpeed) { /* ... */ }\n};\n\nint main() {\n    car myCar;\n    // myCar.speed = -100;  // COMPILER ERROR!\n}",
+      "options": [
+        "Because 'speed' was declared with a default member initializer ('= 0'), which forbids any future assignment",
+        "Because 'speed' is declared 'private:', so code outside the 'car' struct (like 'main') cannot access it directly — it can only be modified through the public 'setSpeed' method, which enforces validation",
+        "Because '-100' is not a valid int literal",
+        "Because 'struct' types can never have private members in C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact line '// COMPILER ERROR!' and explain: 'In a C++ struct, members are public by default. Adding private: ensures that main() cannot write myCar.speed = -50' (the same principle applies to -100 here) — 'speed' is private, so only members of 'car' itself (like setSpeed) can touch it directly.",
+      "optionExplanations": [
+        "A default member initializer ('= 0') only supplies an initial value; it does not forbid later assignment — the real barrier here is the 'private:' access specifier.",
+        "Correct — this matches the notes' exact explanation: private access, not the initializer, is what blocks this external assignment, forcing all modification through the validated setSpeed.",
+        "'-100' is a perfectly ordinary, valid int literal in C++.",
+        "C++ structs CAN have private members (as shown directly in this code with 'private:'); the notes explicitly state struct only differs from class in its DEFAULT access, not in whether private is allowed."
+      ],
+      "relatedConcepts": ["private access", "encapsulation", "compiler error"],
+      "sourceTopic": "Key Changes Explained — private: int speed",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-017",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Disadvantages of direct attribute access",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes list four specific disadvantages of allowing direct attribute access (e.g., 'object.balance = -100'). Which set below correctly lists all four?",
+      "code": null,
+      "options": [
+        "No Validation; Breaks Encapsulation; Hard to Debug and Maintain; Security Risks",
+        "Slower Performance; Larger Binary Size; Harder to Compile; Non-Portable Code",
+        "No Validation; Faster Debugging; Better Security; Easier Maintenance",
+        "Only one disadvantage is listed: No Validation"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes list exactly these four headings under 'Disadvantages of Direct Attribute Access': 'No Validation', 'Breaks Encapsulation', 'Hard to Debug and Maintain', and 'Security Risks'.",
+      "optionExplanations": [
+        "Correct — this matches the notes' exact four listed disadvantages.",
+        "None of these (performance, binary size, compilation difficulty, portability) are mentioned by the notes in this section; the focus is entirely on validation, encapsulation, debuggability, and security.",
+        "The notes list these as genuine DISADVANTAGES of direct access (problems), not benefits — direct access makes debugging HARDER and security WORSE, not easier/better.",
+        "The notes list four distinct disadvantages, not just one."
+      ],
+      "relatedConcepts": ["direct attribute access", "disadvantages", "encapsulation"],
+      "sourceTopic": "Disadvantages of Direct Attribute Access",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-018",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Procedural vs OOP car implementation",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "Comparing the procedural 'car' struct with free functions ('moveBack(car *c)') to the OOP 'car' struct with member functions ('c.moveBack()'), what specific advantages does the notes attribute to the OOP (member-function) version?",
+      "code": null,
+      "options": [
+        "No advantages — the notes state they are functionally and structurally identical",
+        "Encapsulation (data and behavior are in one unit), Maintainability (if the structure changes, only the class needs updating), and Data Security (attributes can be private, accessed via getters/setters)",
+        "Only that the syntax is shorter to type",
+        "Only that member functions run faster at the CPU level"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes list under 'Member Functions (C++-style)' advantages: 'Encapsulation: Data and behavior are in one unit. Maintainability: If the structure changes, only the class needs updating. Data Security: Attributes can be private, accessed via getters/setters.'",
+      "optionExplanations": [
+        "The notes explicitly list multiple concrete advantages of the member-function style, contradicting the claim that they're identical.",
+        "Correct — this matches the notes' exact three listed advantages for the member-function (C++-style, OOP) approach.",
+        "While the call syntax is shorter ('c.moveBack()' vs 'moveBack(&c)'), the notes emphasize structural/design advantages (encapsulation, maintainability, security), not just typing convenience.",
+        "The notes make no claims about CPU-level execution speed differences between these two styles."
+      ],
+      "relatedConcepts": ["member functions", "encapsulation", "maintainability"],
+      "sourceTopic": "Member Functions (C++-style)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-019",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "No clear mapping to real-world concepts (procedural problem)",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes model 'Student' procedurally (struct + printStudent + updateAge) versus as an OOP class. What specific problem does the procedural version illustrate?",
+      "code": "struct Student {\n    char name[30];\n    int age;\n};\n\nvoid printStudent(struct Student s) {\n    printf(\"%s %d\", s.name, s.age);\n}\n\nvoid updateAge(struct Student* s, int age) {\n    s->age = age;\n}",
+      "options": [
+        "There is 'No connection between Student data and Student functions' — the struct and the functions that operate on it are entirely separate entities with no enforced relationship, unlike a real-world Student which naturally has both attributes and behaviors together",
+        "This code cannot compile because C does not support structs with char arrays",
+        "The problem is that 'updateAge' is more efficient than 'printStudent'",
+        "The problem is that the struct uses a fixed-size char array instead of a dynamically sized one"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes present this exact code under 'No connection between Student data and Student functions,' illustrated with a diagram showing 'struct Student' and 'printStudent()/updateAge()' as two disconnected boxes, to motivate the OOP Student class that bundles name/age with print()/updateAge() as member functions.",
+      "optionExplanations": [
+        "Correct — this matches the notes' exact labeling of the disconnect between the struct and its related functions as the specific problem being illustrated.",
+        "Fixed-size char arrays in structs are valid, standard C; this code compiles fine.",
+        "The notes make no efficiency comparison between these two functions; the issue is conceptual/structural (lack of real-world mapping), not performance.",
+        "The array sizing choice is incidental to the point being made, which is about the structural disconnect between data and behavior, not the char array's sizing strategy."
+      ],
+      "relatedConcepts": ["real-world modeling", "procedural vs OOP", "data-behavior disconnect"],
+      "sourceTopic": "Problem: Hard to Model Real-World Things in Procedural Code",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C99"
+    },
+    {
+      "id": "cpp-encapsulation-020",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Spaghetti code to OOP modularity",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "The notes describe how OOP solves the 'Spaghetti Code' problem via modularity, using Car/Engine/Driver as an example. What is the key principle that makes this an improvement?",
+      "code": null,
+      "options": [
+        "All logic should be combined into a single giant class to minimize the number of files",
+        "OOP organizes code into classes (logical units) where each class handles ONE responsibility (e.g., Car, Engine, Driver) — so changes are isolated, which improves maintainability compared to procedural code with 'Many functions, Global variables, Difficult to track dependencies'",
+        "OOP eliminates the need for functions entirely",
+        "Spaghetti code and modular OOP code are functionally identical; this is purely a naming convention"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'OOP organizes code into classes (logical units). Each class handles one responsibility: Car, Engine, Driver... Changes are isolated → maintainability improves,' directly contrasted with procedural code's 'Many functions, Global variables, Difficult to track dependencies.'",
+      "optionExplanations": [
+        "This is the OPPOSITE of the notes' guidance — the whole point is SEPARATING responsibilities into distinct classes (Car, Engine, Driver), not combining everything into one.",
+        "Correct — this matches the notes' exact explanation of how one-responsibility-per-class isolates changes and improves maintainability.",
+        "Classes still contain member functions; OOP doesn't eliminate functions, it organizes them alongside their related data.",
+        "The notes explicitly frame these as different ('Problem: Spaghetti Code → OOP Modularity'), with isolation of responsibilities being the real, substantive improvement, not just a naming change."
+      ],
+      "relatedConcepts": ["modularity", "single responsibility", "spaghetti code"],
+      "sourceTopic": "Problem: Spaghetti Code → OOP Modularity",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-021",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Office Whiteboard analogy for team collaboration",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "The notes use an 'Office Whiteboard' analogy to compare procedural vs OOP team collaboration. How does the analogy map onto each style?",
+      "code": null,
+      "options": [
+        "Procedural = Team A and B share locked offices; OOP = everyone shares one giant whiteboard",
+        "Procedural (Shared Global State) = one giant shared whiteboard in the hallway where Team B erasing Team A's section causes Team A's data to be lost ('Result: Team A comes back, finds the phone numbers gone, and the system crashes'); OOP (Clear Boundaries) = Team A and Team B each have their own locked offices (private class data), and must ask via a method call to get information from the other team",
+        "Both analogies describe the exact same collaboration model; there is no meaningful difference",
+        "The whiteboard analogy only applies to single-developer projects, not teams"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'The Procedural Way (Shared Global State): Imagine an office with one giant whiteboard... Team B needs space... they erase the bottom left corner... Result: Team A comes back, finds the phone numbers gone, and the system crashes.' and 'The OOP Way (Clear Boundaries): Imagine Team A and Team B have their own locked offices... If Team B needs a user's phone number, they walk to Team A's door and ask (Method Call).'",
+      "optionExplanations": [
+        "This reverses the mapping — locked offices represent the OOP approach, and the shared whiteboard represents the procedural approach, not the other way around.",
+        "Correct — this matches the notes' exact analogy mapping for both the procedural and OOP collaboration styles.",
+        "The notes explicitly contrast these as two DIFFERENT collaboration models with different outcomes (data loss/crash vs. controlled interaction), not the same thing.",
+        "The notes explicitly frame this as a 'Procedural Problem: Difficult Team Collaboration' scenario, i.e., specifically about multiple teams (Team A, Team B, Team C) working together."
+      ],
+      "relatedConcepts": ["team collaboration", "office whiteboard analogy", "encapsulation"],
+      "sourceTopic": "The Real-World Analogy: The Office Whiteboard",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-022",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "The Wild West: shared global struct breaking between teams",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What is the root cause of the bug in this 'Wild West' example, where Team A's change breaks Team B's code?",
+      "code": "struct GlobalUserData {\n    int id;\n    std::string full_name; // Team B relies on this specific field name\n    double balance;\n};\nGlobalUserData db_user = {1, \"John Doe\", 100.00};\n\n// Team A\nvoid update_user_structure() {\n    db_user.full_name = \"\"; // Clearing it to simulate a schema change\n}\n\n// Team B\nvoid process_order() {\n    if (db_user.full_name.empty()) {\n        std::cout << \"[Team B] ERROR: User has no name! Cannot print label.\\n\";\n    }\n    db_user.balance -= 50.00; // Team B modifies balance directly (dangerous!)\n}",
+      "options": [
+        "There is no bug; this is standard, recommended C++ design",
+        "Both teams access the same raw, public, global struct fields directly with no abstraction layer — Team A's internal change to 'full_name' (clearing it) immediately and silently breaks Team B's code, which directly depended on that exact field, since there is no interface insulating one team's changes from the other",
+        "The bug is that 'db_user' should have been declared 'const'",
+        "The bug only occurs because 'std::string' cannot be cleared with an empty string literal"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly label this section 'The Procedural Way: \"The Wild West\"' and conclude: 'The Conflict: Team B relied on full_name. Team A removed/changed it. The build breaks, or runtime errors occur,' with the root problem stated as: 'In procedural C++, data is often held in global structs. Both Team A and Team B access the raw data directly. If Team A changes the data structure, Team B's code breaks immediately.'",
+      "optionExplanations": [
+        "The notes explicitly title this 'The Wild West' and frame it as the problematic approach that the later 'Gated Communities' OOP example is meant to fix.",
+        "Correct — this matches the notes' exact diagnosis: shared, unabstracted global struct access means one team's internal changes directly and immediately break the other team's code.",
+        "Making 'db_user' const would prevent ANY modification (including Team A's legitimate updates and Team B's balance deduction), which isn't the fix shown in the notes — the fix shown is encapsulation via classes/methods, not constness.",
+        "'full_name = \"\";' is perfectly valid std::string assignment; the actual issue is the design (direct shared field access across team boundaries), not this specific line of code failing to compile or run."
+      ],
+      "relatedConcepts": ["shared global state", "team collaboration", "procedural design flaw"],
+      "sourceTopic": "The Procedural Way: \"The Wild West\"",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-023",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Gated Communities: why interfaces reduce conflict",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "In the 'Gated Communities' OOP refactor, Team B's 'Order::process()' interacts with 'User' only via 'user.try_deduct_funds(amount)' and 'user.get_printable_name()'. Why does this design reduce team conflicts compared to the Wild West version?",
+      "code": null,
+      "options": [
+        "Because the User and Order classes are stored in different programming languages",
+        "Because Team B never directly touches User's private data (first_name, last_name, balance) — they only call Team A's public, stable interface methods; Team A is therefore free to change the INTERNAL representation of User without breaking Team B's code, as long as the public methods keep behaving consistently",
+        "Because Team A and Team B are no longer allowed to communicate with each other at all",
+        "Because 'try_deduct_funds' and 'get_printable_name' are always inlined by the compiler, removing any coupling"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explain: '1. Refactoring Safety (Team A): Team A can decide tomorrow to store the name in a std::vector<string> or a char[]. As long as they update the implementation of get_printable_name(), Team B's code in main or Order does not need to change... 3. Conflict Reduction: Team A works inside User.cpp. Team B works inside Order.cpp. They rarely edit the same lines of code.'",
+      "optionExplanations": [
+        "Both classes are written in the same C++ codebase; nothing in the notes involves multiple programming languages.",
+        "Correct — this matches the notes' exact explanation: the public interface insulates Team B from Team A's internal implementation changes, which is the core benefit of encapsulation for collaboration.",
+        "The notes show Team B DOES communicate with User — but only through its public method interface (try_deduct_funds, get_printable_name), not by direct field access; communication still happens, just in a controlled way.",
+        "Inlining is a compiler optimization detail unrelated to why this design reduces team conflicts; the benefit comes from the abstraction boundary itself, regardless of how the compiler generates code."
+      ],
+      "relatedConcepts": ["interface stability", "encapsulation", "team collaboration"],
+      "sourceTopic": "Why this is better for Teams",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-024",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Tracing the Wild West bug's runtime output",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Given the full 'Wild West' example, what does calling 'update_user_structure(); process_order();' in sequence print?",
+      "code": "GlobalUserData db_user = {1, \"John Doe\", 100.00};\n\nvoid update_user_structure() {\n    db_user.full_name = \"\"; // Clearing it to simulate a schema change or data wipe\n    std::cout << \"[Team A] User data structure updated internally.\\n\";\n}\n\nvoid process_order() {\n    if (db_user.full_name.empty()) {\n        std::cout << \"[Team B] ERROR: User has no name! Cannot print label.\\n\";\n    } else {\n        std::cout << \"[Team B] Shipping to: \" << db_user.full_name << \"\\n\";\n    }\n    db_user.balance -= 50.00;\n}\n\nint main() {\n    update_user_structure();\n    process_order();\n}",
+      "options": [
+        "[Team A] User data structure updated internally.\n[Team B] Shipping to: John Doe",
+        "[Team A] User data structure updated internally.\n[Team B] ERROR: User has no name! Cannot print label.",
+        "[Team B] ERROR: User has no name! Cannot print label.\n[Team A] User data structure updated internally.",
+        "No output; the program fails to compile"
+      ],
+      "correctAnswer": 1,
+      "explanation": "'update_user_structure()' sets 'db_user.full_name' to an empty string and prints its own message. Then 'process_order()' checks 'db_user.full_name.empty()', which is now true, so it takes the error branch and prints '[Team B] ERROR: User has no name! Cannot print label.' — demonstrating the exact conflict the notes describe: 'The Conflict: Team B relied on full_name. Team A removed/changed it.'",
+      "optionExplanations": [
+        "Since Team A's function already cleared 'full_name' to an empty string before process_order() runs, the 'else' (Shipping to...) branch is never taken — 'full_name.empty()' is true.",
+        "Correct — this traces the exact sequence: Team A's message prints first (since it's called first), then Team B's check finds the now-empty full_name and prints the error message, exactly matching the notes' described conflict.",
+        "'update_user_structure()' is called BEFORE 'process_order()' in 'main()', so its output line appears first, not second.",
+        "This is entirely valid, compilable C++ code (as presented in the notes); it compiles and runs, just with the problematic behavior being demonstrated."
+      ],
+      "relatedConcepts": ["global state conflict", "team collaboration bug", "tracing execution"],
+      "sourceTopic": "The Procedural Way: \"The Wild West\"",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-025",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Encapsulated try_deduct_funds prevents invalid balance states",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "Compare how balance is modified in the 'Wild West' version ('db_user.balance -= 50.00;') versus the 'Gated Communities' version ('user.try_deduct_funds(amount)'). What specific safety guarantee does the second approach add?",
+      "code": "// Gated Communities version\nbool try_deduct_funds(double amount) {\n    if (balance >= amount) {\n        balance -= amount;\n        return true;\n    }\n    return false;\n}",
+      "options": [
+        "No real difference; both approaches modify balance identically",
+        "'try_deduct_funds' checks 'balance >= amount' BEFORE deducting, and returns false (refusing the deduction) if there isn't enough balance — preventing balance from ever going negative through this path, unlike the Wild West version's unconditional 'balance -= 50.00;' which has no such check (and which the notes separately warn could let Team B write 'db_user.balance = -500;' with no validation at all)",
+        "'try_deduct_funds' is slower because it performs an extra comparison",
+        "'try_deduct_funds' can only be called once per program execution"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The code shown explicitly checks 'if (balance >= amount)' before performing 'balance -= amount;', returning 'false' otherwise — directly matching the notes' statement: 'Logic Protection (Team A): In the procedural example, Team B could accidentally write db_user.balance = -500;... In the OOP example, balance is private. Team B must go through try_deduct_funds(), which prevents invalid states.'",
+      "optionExplanations": [
+        "The Wild West version performs an unconditional subtraction with no check at all; try_deduct_funds explicitly validates sufficient balance first — this is a meaningful behavioral difference, not merely cosmetic.",
+        "Correct — this matches the notes' exact 'Logic Protection' explanation: the validated method prevents the invalid (negative) balance states that direct, unchecked field access would allow.",
+        "The notes make no performance claims here; the point is about correctness/safety (preventing invalid states), not execution speed.",
+        "Nothing in the code or the notes restricts try_deduct_funds to a single call; it can be called repeatedly, each time re-validating the balance."
+      ],
+      "relatedConcepts": ["logic protection", "validated methods", "encapsulation"],
+      "sourceTopic": "Why this is better for Teams — Logic Protection",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-026",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Tracing the full Gated Communities Order.process flow",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Given this full setup, what does 'myOrder.process(myUser);' print?",
+      "code": "class User {\nprivate:\n    std::string first_name, last_name;\n    double balance;\npublic:\n    User(std::string f, std::string l, double b) : first_name(f), last_name(l), balance(b) {}\n    std::string get_printable_name() const { return last_name + \", \" + first_name; }\n    bool try_deduct_funds(double amount) {\n        if (balance >= amount) { balance -= amount; return true; }\n        return false;\n    }\n};\nclass Order {\nprivate:\n    int order_id; double amount;\npublic:\n    Order(int id, double cost) : order_id(id), amount(cost) {}\n    void process(User& user) {\n        if (user.try_deduct_funds(amount)) {\n            std::cout << \"[Team B] Order #\" << order_id << \" approved for \" << user.get_printable_name() << \"\\n\";\n        } else {\n            std::cout << \"[Team B] Payment failed for Order #\" << order_id << \"\\n\";\n        }\n    }\n};\n\nUser myUser(\"John\", \"Doe\", 100.00);\nOrder myOrder(505, 40.00);\nmyOrder.process(myUser);",
+      "options": [
+        "[Team B] Payment failed for Order #505",
+        "[Team B] Order #505 approved for Doe, John",
+        "[Team B] Order #505 approved for John, Doe",
+        "Compile error: Order cannot access User's private members"
+      ],
+      "correctAnswer": 1,
+      "explanation": "myUser has balance 100.00 and order amount is 40.00, so 'try_deduct_funds(40.00)' succeeds (100 >= 40), triggering the approved branch. 'get_printable_name()' returns 'last_name + \", \" + first_name' = 'Doe, John'. So the full line is '[Team B] Order #505 approved for Doe, John'.",
+      "optionExplanations": [
+        "Since balance (100.00) >= amount (40.00), 'try_deduct_funds' returns true, so the 'approved' branch (not the 'failed' branch) executes.",
+        "Correct — the deduction succeeds (100 >= 40), and get_printable_name() correctly formats as 'last_name, first_name' = 'Doe, John', matching order_id 505.",
+        "'get_printable_name()' explicitly returns 'last_name + \", \" + first_name', which is 'Doe, John', not 'John, Doe' — the order the fields were passed to the constructor (first, then last) is not the display order used by get_printable_name().",
+        "'Order' never accesses User's private members directly — it only calls User's PUBLIC methods ('try_deduct_funds', 'get_printable_name'), which is exactly the encapsulated design the notes describe; this compiles and runs fine."
+      ],
+      "relatedConcepts": ["encapsulated interaction", "public interface", "tracing execution"],
+      "sourceTopic": "The OOP Way: \"Gated Communities\"",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-027",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "The three roles in the encapsulation summary table working together",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "The notes' 'Summary' table lists three concepts and their 'Role in Encapsulation': Class/Object, Access Modifiers, and Setters/Getters. Apply all three roles to explain how the encapsulated 'car' example achieves full encapsulation.",
+      "code": null,
+      "options": [
+        "Only Access Modifiers matter; Class/Object and Setters/Getters play no real role in encapsulation",
+        "Class/Object is 'The wrapper that bundles data and logic together' (the 'car' struct bundles 'speed' with 'moveBack'/'moveForward'/'setSpeed'/'getSpeed'); Access Modifiers are 'The locks that hide sensitive data (private) and expose safe methods (public)' (making 'speed' private, methods public); Setters/Getters are 'The security checkpoint that validates input before allowing changes to the data' (setSpeed's range check) — together these three layers combine to fully encapsulate 'speed'",
+        "The three concepts are redundant with each other; only one is needed at a time",
+        "Class/Object is about performance optimization, Access Modifiers are about naming conventions, and Setters/Getters are about code formatting"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' Summary table states: 'Class/Object | The wrapper that bundles data and logic together.' / 'Access Modifiers | The locks that hide sensitive data (private) and expose safe methods (public).' / 'Setters/Getters | The security checkpoint that validates input before allowing changes to the data.' Combining all three against the car example (bundling speed+methods in the struct, making speed private with public methods, and validating via setSpeed) illustrates full encapsulation.",
+      "optionExplanations": [
+        "The notes' table explicitly attributes a distinct, necessary role to EACH of the three concepts, not just access modifiers alone.",
+        "Correct — this correctly maps all three summary-table roles onto the concrete car example, showing how they work together (bundling, access control, and validation) to achieve full encapsulation.",
+        "Each plays a distinct role as described in the table (wrapper, locks, checkpoint); they complement rather than duplicate each other — removing any one would weaken the car example's encapsulation.",
+        "None of these concepts are described in the notes as being about performance, naming, or formatting; the table frames all three strictly in terms of their role in encapsulation (bundling, access control, validation)."
+      ],
+      "relatedConcepts": ["class/object", "access modifiers", "setters/getters", "encapsulation summary"],
+      "sourceTopic": "Summary (Encapsulation roles table)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-028",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "An unvalidated setter provides a false sense of security",
+      "difficulty": "hard",
+      "type": "find-error",
+      "question": "A student 'fixes' the public-balance BankAccount problem like this. Does this actually solve the design flaw the notes warn about?",
+      "code": "class BankAccount {\nprivate:\n    double balance;\npublic:\n    double getBalance() { return balance; }\n    void setBalance(double amount) {\n        balance = amount;  // No validation at all!\n    }\n};\n\nBankAccount account;\naccount.setBalance(-500); // still succeeds, no error",
+      "options": [
+        "Yes — simply having a private field with a getter and setter is always sufficient encapsulation, regardless of what the setter actually does",
+        "No — merely moving 'balance' behind a private field with a getter/setter does NOT by itself prevent invalid states; the setter here performs no validation at all ('balance = amount;' unconditionally), so 'setBalance(-500)' still succeeds just as freely as the original public-field version — the real protection described in the notes comes specifically from the VALIDATION LOGIC inside the setter (the 'Setters (Mutators) with Validation' and 'Logic Protection' benefits), not merely from the presence of a setter",
+        "This code fails to compile because 'balance' is private",
+        "This is actually worse than the public version because getters/setters always have runtime overhead that outweighs any benefit"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly tie the protective benefit of setters to their VALIDATION logic: 'Setters (Mutators) with Validation: Allow \"Write\" access, but only if the rules are met. This prevents the object from entering an invalid state... Benefit: This is the most practical reason for Encapsulation—Protection.' A setter that performs no checks (as shown here) provides no more protection than a public field — it merely adds an extra layer of indirection without the actual safeguard.",
+      "optionExplanations": [
+        "Encapsulation's PROTECTIVE value specifically comes from validation inside the setter; a setter with no checks reproduces the exact same vulnerability as a public field, just through an extra function call.",
+        "Correct — this correctly identifies that the structural pattern (private field + getter/setter) is necessary but not sufficient; the notes attribute the actual protection to the validation logic itself, which is missing here.",
+        "'balance' is private, but it's accessed only via the public 'getBalance'/'setBalance' methods shown — this compiles perfectly fine; private members are freely accessible from within the class's own methods.",
+        "The notes make no claim that getter/setter overhead outweighs their benefits; the critique here is about missing validation logic, not performance."
+      ],
+      "relatedConcepts": ["unvalidated setter", "false encapsulation", "validation logic"],
+      "sourceTopic": "Setters (Mutators) with Validation",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-029",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Choosing write-only access for security-sensitive fields",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "You're designing a 'UserAccount' class with a 'password' field. Should it have both a getter and a setter (Read-Write), or only a setter (Write-Only)? Justify using the notes' guidance.",
+      "code": null,
+      "options": [
+        "Both getter and setter, since all private fields should symmetrically expose both for consistency",
+        "Setter only (Write-Only) — the notes explicitly list 'Security (Passwords/PINs)' as a use case for Setter-Only access: 'You want to set a user's password, but you never want other parts of the program to read the password in plain text,' with verification instead handled by a separate 'login()' method that compares internally without exposing the stored value",
+        "Getter only (Read-Only), since passwords should never be changed once set",
+        "Neither getter nor setter (Hidden State), since passwords shouldn't be touched by any code at all, including the class's own methods"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes' 'Summary of Access Combinations' table explicitly lists: 'Setter Only | Write-Only | Sensitive data (e.g., user.password).' and the worked 'UserAccount' example demonstrates exactly this pattern with setPassword() and no getPassword(), using login() for verification instead.",
+      "optionExplanations": [
+        "The notes explicitly reject blanket symmetry for ALL fields; they document distinct access patterns (Read-Write, Read-Only, Write-Only, Hidden State) chosen based on the nature of the data, with password specifically called out as the Write-Only example.",
+        "Correct — this matches the notes' explicit table entry ('Setter Only | Write-Only | ... user.password') and the detailed UserAccount/password worked example and its stated security rationale.",
+        "The notes' password example explicitly DOES allow changing the password via 'setPassword' (with its own validation); the restriction is on READING it back, not on ever changing it.",
+        "The notes' own UserAccount example clearly uses the password field internally within 'login()' (comparing 'inputPass == password') — 'Hidden State' (neither getter nor setter) would make verification impossible, which contradicts the documented example."
+      ],
+      "relatedConcepts": ["write-only access", "security design", "password handling"],
+      "sourceTopic": "Write-Only attribute by providing a Setter but no Getter",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-encapsulation-030",
+      "subject": "C++",
+      "topic": "OOP Encapsulation",
+      "subtopic": "Synthesizing the full encapsulation argument across procedural problems",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "Across the full set of procedural problems the notes identify (Global State/Side Effects, Free Functions/lack of protection, Tight Coupling, No Real-World Mapping, Spaghetti Code, Difficult Team Collaboration), what is the SINGLE underlying theme that OOP encapsulation addresses in every case?",
+      "code": null,
+      "options": [
+        "Each problem is unrelated to the others and has a completely different, unrelated OOP fix",
+        "In every case, procedural code exposes data too broadly (globally, via free functions, via direct field access) with no controlled boundary, letting unrelated code accidentally depend on or corrupt internal state; OOP's encapsulation consistently fixes this by bundling data with its behavior inside an object and exposing only a controlled, validated public interface (private fields + public methods), regardless of whether the specific symptom is a bug, a maintenance burden, or a team conflict",
+        "OOP only fixes the 'Spaghetti Code' problem; the other five problems are unrelated to encapsulation",
+        "The real fix for all six problems is always to make every single variable 'const' throughout the program"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Across all six sections, the notes repeatedly use the same underlying fix: bundle data + behavior into a class/object (Class vs Object), restrict direct access (Access Modifiers), and mediate all changes through validated methods (Setters/Getters) — whether the symptom is uncontrolled global mutation, unsafe free-function access, tight coupling to a changing structure, a poor fit to real-world entities, unmanageable spaghetti code, or team conflicts over shared data. The notes' own 'Summary' table frames this generally: Class/Object = 'wrapper', Access Modifiers = 'locks', Setters/Getters = 'checkpoint'.",
+      "optionExplanations": [
+        "All six problem sections are explicitly framed by the notes as symptoms that lead into the same overarching 'OOP Solutions Encpsulation' section, using the same core mechanisms (classes, access modifiers, getters/setters) to resolve each.",
+        "Correct — this identifies the unifying theme: uncontrolled, overly broad data exposure is the common root cause, and encapsulation's bundling + access control + validation pattern is the consistent fix across every symptom described in the notes.",
+        "The notes explicitly connect encapsulation to ALL six problem categories (global state, free functions, tight coupling, real-world mapping, spaghetti code, team collaboration), not just the spaghetti-code one.",
+        "'const' is never proposed anywhere in these notes as a general-purpose fix for these problems; the consistently proposed fix is classes with private data and validated public methods, not blanket immutability."
+      ],
+      "relatedConcepts": ["encapsulation", "synthesis", "procedural problems vs OOP solutions"],
+      "sourceTopic": "OOP Solutions Encpsulation (synthesis)",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    }
+  ]
+}

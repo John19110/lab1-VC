@@ -1,0 +1,848 @@
+{
+  "topicId": "t10",
+  "topic": "Default Arguments & Overloading",
+  "subject": "C++",
+  "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+  "questions": [
+    {
+      "id": "cpp-defaults-001",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Default arguments placement rule",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "Which of these function declarations is INVALID due to default argument placement rules?",
+      "code": "void fun(int x = 10, int y);",
+      "options": [
+        "void fun(int x, int y = 10); — valid",
+        "void fun(int x = 10, int y); — invalid, shown above",
+        "void fun(int x = 10, int y = 10); — valid",
+        "void fun(int x, int y, int z = 10); — valid"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state default arguments must be at the end only: 'void fun(int x = 10, int y); //Wrong — Because x (left parameter) does not have a default, but y does.' Once a parameter to the right lacks a default, this is illegal.",
+      "optionExplanations": [
+        "This is marked '//Correct' in the notes — the default starts at the rightmost parameter y.",
+        "Correct — this is marked '//Wrong' in the notes because the parameter to the right of a defaulted one (y) has no default.",
+        "This is marked '//Correct' in the notes — all parameters have defaults.",
+        "This is marked '//Correct' in the notes — default starts at the rightmost parameter z only."
+      ],
+      "relatedConcepts": ["default arguments", "parameter order"],
+      "sourceTopic": "1. Default Arguments Must Be at the End Only",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-002",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Default arguments placement rule",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "Which declaration below is INVALID according to the 'defaults must be right-aligned' rule?",
+      "code": "void fun(int x, int y = 10, int z);",
+      "options": [
+        "void fun(int x = 10, int y = 10, int z = 10); — valid",
+        "void fun(int x, int y, int z = 10); — valid",
+        "void fun(int x, int y = 10, int z); — invalid, shown above",
+        "void fun(int x = 10, int y = 10, int z); — this is actually valid"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes mark this exact pattern '//Wrong — y is between defaults, not allowed' / 'z is on the right without a default' — a defaulted parameter (y) cannot be followed by a non-defaulted one (z).",
+      "optionExplanations": [
+        "This is marked '//Correct' — all parameters have defaults, which is valid.",
+        "This is marked '//Correct' — default starts only at the rightmost parameter z.",
+        "Correct — this is explicitly marked '//Wrong' in the notes because z (rightmost) has no default while y (middle) does.",
+        "This pattern is also invalid in the notes — z (rightmost) lacks a default while x has one; this option mischaracterizes it as valid."
+      ],
+      "relatedConcepts": ["default arguments", "parameter order"],
+      "sourceTopic": "1. Default Arguments Must Be at the End Only",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-003",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Default arguments only apply at declaration, not at call",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What is wrong with the following call site?",
+      "code": "void fun(int x, int y = 20);\n\nint main() {\n    fun(10, =20);  // attempting to 'skip' and re-specify the default\n}",
+      "options": [
+        "Nothing is wrong; this correctly uses the default for y",
+        "This is invalid syntax — default arguments only apply when an argument is omitted entirely; you cannot write '=20' at a call site",
+        "This is valid but deprecated since C++17",
+        "This calls a different overload of fun"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'fun(10, =20); // invalid syntax' and 'Only function prototype provides defaults.' Default arguments work only in function declarations, not in calls — to use the default for y you simply write fun(10);.",
+      "optionExplanations": [
+        "This is explicitly marked invalid syntax in the notes.",
+        "Correct — this matches the notes' explicit statement that this is invalid syntax; defaults work only in declarations.",
+        "This was never valid syntax in any C++ standard; it is simply invalid.",
+        "This is a syntax error, not an overload resolution choice."
+      ],
+      "relatedConcepts": ["default arguments", "call syntax"],
+      "sourceTopic": "Default Arguments Work Only in Function Declarations, Not in Calls",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-004",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Default arguments must appear only once",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What is wrong with the following header/source pair?",
+      "code": "// header file\nvoid fun(int a = 10);\n\n// source file\nvoid fun(int a = 10) {   // ERROR\n    cout << a;\n}",
+      "options": [
+        "Nothing is wrong; repeating the same default value is allowed",
+        "This is a compile error: the default argument is specified twice (in both declaration and definition); it must appear only once",
+        "The source file is missing a semicolon",
+        "'a' should have been declared as a reference"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explicitly label this '// ERROR' and explain: 'Default Arguments Are Not Allowed in Both Declaration & Definition (Repeated)... Default arguments must appear only once,' because 'C++ injects the default argument into the call, not the function.'",
+      "optionExplanations": [
+        "The notes explicitly mark this exact code as an error, even though the value (10) is identical in both places.",
+        "Correct — this matches the notes' explicit labeling of this pattern as an ERROR, with the explanation that defaults must appear exactly once.",
+        "The code shown has correct syntax; the issue is specifically the duplicated default argument, not a missing semicolon.",
+        "Changing the parameter type to a reference is unrelated to this specific default-argument duplication error."
+      ],
+      "relatedConcepts": ["default arguments", "declaration vs definition"],
+      "sourceTopic": "Default Arguments Are \"Copied\" into Every Call Site",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-005",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Correct declaration/definition split",
+      "difficulty": "easy",
+      "type": "multiple-choice",
+      "question": "Which of the following is the CORRECT way to split a default argument between declaration and definition?",
+      "code": null,
+      "options": [
+        "Declaration: void func(int x = 10); Definition: void func(int x) { ... }",
+        "Declaration: void func(int x); Definition: void func(int x = 10) { ... }",
+        "Declaration: void func(int x = 10); Definition: void func(int x = 20) { ... }",
+        "Both declaration and definition must always repeat void func(int x = 10)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes show the correct pattern: 'Declaration with default argument: void func(int x = 10); // Definition without default argument: void func(int x) { cout << ... }' — the default is written exactly once, in the declaration.",
+      "optionExplanations": [
+        "Correct — this matches the notes' shown correct pattern exactly: default only in the declaration, none in the definition.",
+        "The notes show the opposite convention (default in declaration, not definition) as the standard and correct example.",
+        "Having different default values (10 vs 20) in declaration and definition is explicitly flagged as an error in the notes ('Default Arguments Cannot Be Modified').",
+        "Repeating the exact same default in both places is explicitly marked as an ERROR in the notes, even if values match."
+      ],
+      "relatedConcepts": ["default arguments", "declaration vs definition"],
+      "sourceTopic": "Default Arguments Are \"Copied\" into Every Call Site",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-006",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Forward reference restriction",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "What is wrong with this code?",
+      "code": "void show(int x = value);  // value not declared yet\nint value = 10;",
+      "options": [
+        "Nothing; C++ allows forward references for default argument expressions",
+        "'value' is used as a default argument expression before it is declared, which is invalid — 'value' must be declared before this point",
+        "The function 'show' has too many parameters",
+        "Default arguments can never be variables, only literals"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact code '// Wrong' with the comment 'value not declared yet,' and the correct version declares 'int value = 10;' BEFORE 'void show(int x = value);'.",
+      "optionExplanations": [
+        "The notes explicitly label this pattern as Wrong — the entity used in a default expression must already be declared/visible at that point.",
+        "Correct — this matches the notes' explicit 'Wrong' example and its corrected version (declare value first, then the function).",
+        "The function has exactly one parameter; the issue is about declaration order, not parameter count.",
+        "The notes' correct example uses a variable (value) as a default argument, proving variables ARE allowed as long as they're already declared."
+      ],
+      "relatedConcepts": ["default arguments", "declaration order"],
+      "sourceTopic": "Cannot Use Default Arguments Before They Are Declared",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-007",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Overloading basics",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What does 'function overloading' mean in C++, according to the notes?",
+      "code": null,
+      "options": [
+        "Running the same function on multiple threads simultaneously",
+        "Defining multiple functions with the same name but different parameter lists, performing the 'same action with different input'",
+        "Writing a function that calls itself recursively",
+        "Replacing a base class's virtual function in a derived class"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes define overloading simply as: 'Same Action with different Input' — multiple functions sharing a name but differing in parameter types/count, like add(int,int) and add(float,float).",
+      "optionExplanations": [
+        "Threading has nothing to do with the term 'overloading' as used here.",
+        "Correct — this is the exact one-line definition given in the notes.",
+        "Recursion is a function calling itself; it's unrelated to having multiple same-named functions.",
+        "That describes 'overriding' (seen later with virtual functions), a different concept from overloading."
+      ],
+      "relatedConcepts": ["function overloading"],
+      "sourceTopic": "Overloading",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-008",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Exact match overload resolution",
+      "difficulty": "easy",
+      "type": "predict-output",
+      "question": "Given the two overloads below, what does add(10, 20) print?",
+      "code": "void add( int x=10 , int y=10){cout<<\"Int : \"<<x+y<<endl;}\nvoid add( float x=10 , float y=10){cout<<\"Float : \"<<x+y<<endl;}\n\nadd(10, 20);",
+      "options": [
+        "Float : 30",
+        "Int : 30",
+        "Ambiguous call — compile error",
+        "Int : 10"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show exactly this: 'add(10,20); // Int : 30' — integer literals 10 and 20 are an exact match for the int overload, so no ambiguity arises and the int version is chosen.",
+      "optionExplanations": [
+        "Integer literals exactly match the int overload, not the float one.",
+        "Correct — this matches the notes' documented output exactly.",
+        "Exact-match arguments (both int) are unambiguous; ambiguity only arises with non-exact types like doubles here.",
+        "This ignores the actual values passed (10 and 20), giving an incorrect sum."
+      ],
+      "relatedConcepts": ["overload resolution", "exact match"],
+      "sourceTopic": "Overloading",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-009",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Default arguments and function pointers",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "Given this code, which call is INVALID and why?",
+      "code": "void fun(int a = 10) { cout << a; }\nvoid (*ptr)(int) = fun;\n\nptr();      // (A)\nptr(5);     // (B)",
+      "options": [
+        "(A) is invalid — default arguments belong to the function declaration, not the function pointer type, so calling through a pointer requires an explicit argument",
+        "(B) is invalid — pointers to functions can never be called with arguments",
+        "Both are invalid; function pointers cannot be initialized this way",
+        "Both are valid; function pointers automatically know about default arguments"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes state: 'ptr(); // ERROR: you must pass an argument' and 'ptr(5); // OK' — because 'Default is inserted at call site, not inside the function pointer.' Defaults are a feature of the declared function signature, not carried by the function pointer type.",
+      "optionExplanations": [
+        "Correct — this matches the notes' exact labeling: ptr() is an ERROR requiring an explicit argument, while ptr(5) is OK.",
+        "The notes show ptr(5) works perfectly fine — function pointers CAN be called with explicit arguments.",
+        "The notes show 'void (*ptr)(int) = fun;' as valid initialization syntax.",
+        "The notes explicitly show ptr() failing — function pointers do NOT carry default argument information."
+      ],
+      "relatedConcepts": ["default arguments", "function pointers"],
+      "sourceTopic": "Default Arguments + Function Pointers",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-010",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Overloading creates ambiguity with default args",
+      "difficulty": "easy",
+      "type": "find-error",
+      "question": "Why does the call fun(10) below fail to compile?",
+      "code": "void fun(int x, int y = 20);\nvoid fun(int x);\n\nfun(10);   // which one should be used?",
+      "options": [
+        "It does not fail; the compiler always picks the overload with fewer parameters",
+        "It fails with an ambiguous call error: both fun(int) and fun(int, int=20) match a single-argument call equally well",
+        "It fails because fun(10) is invalid syntax",
+        "It fails only in C, not in C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes mark this exact example: 'fun(10); // ambiguous — Which one should be used?' Both the single-parameter overload and the two-parameter overload (with y defaulted) are equally valid matches for a one-argument call, so the compiler cannot choose.",
+      "optionExplanations": [
+        "The notes explicitly label this call as ambiguous — it is a compile error, not an automatic resolution.",
+        "Correct — this matches the notes' explicit 'ambiguous' labeling of exactly this scenario.",
+        "The call syntax 'fun(10)' is perfectly valid syntax; the problem is which overload it should resolve to.",
+        "This is a general C++ overload-resolution rule, not something that only applies outside of C (which has no overloading at all)."
+      ],
+      "relatedConcepts": ["overloading ambiguity", "default arguments"],
+      "sourceTopic": "Overloading vs Default Arguments Ambiguity",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-011",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Default argument evaluation basics",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "The notes split default argument handling into two separate moments. Which pairing correctly matches 'what happens' to 'when it happens'?",
+      "code": null,
+      "options": [
+        "Choosing WHICH default argument applies happens at run-time; evaluating the default expression happens at compile-time",
+        "Choosing WHICH default argument applies happens at compile-time (based on the visible declaration); evaluating the default expression happens at run-time (each time the function is called)",
+        "Both choosing and evaluating happen only once, at program startup",
+        "Both choosing and evaluating happen only at compile-time, never at run-time"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Binding (which default to use) happens at compile time... Evaluation of the default argument expression happens at run time... that expression is evaluated each time the function is called.'",
+      "optionExplanations": [
+        "This reverses the two phases described in the notes.",
+        "Correct — this matches the notes' explicit two-phase explanation exactly.",
+        "The notes explicitly state the expression is evaluated 'each time the function is called,' not once at startup.",
+        "The notes explicitly state evaluation of a dynamic default expression (like a function call) happens at run-time, not compile-time."
+      ],
+      "relatedConcepts": ["default arguments", "compile-time binding", "run-time evaluation"],
+      "sourceTopic": "How Default Arguments Work in C++: Compile-Time Binding vs Run-Time Evaluation",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-012",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Virtual functions with default args — basic trap",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "The notes introduce a trap involving virtual functions and default arguments. What is the one-sentence summary of the danger?",
+      "code": null,
+      "options": [
+        "Virtual functions cannot have default arguments at all; this is a compiler error",
+        "Default arguments in virtual functions are bound at compile time (based on the static/pointer type), but which override actually runs is decided at run time (dynamic dispatch) — a dangerous combination that can mix a derived function body with a base class's default value",
+        "Overriding a virtual function always forces the same default argument as the base class",
+        "This combination has no practical effect; defaults and virtual dispatch never interact"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'Default arguments in virtual functions are bound at compile time, but virtual dispatch (overriding) happens at run-time — dangerous combo!' This mismatch is exactly what the worked example demonstrates.",
+      "optionExplanations": [
+        "Virtual functions CAN have default arguments; the notes' example compiles and runs fine — the danger is behavioral, not a compile error.",
+        "Correct — this is the exact one-sentence danger summary given in the notes before the worked example.",
+        "The example explicitly shows Derived using a different default (20) than Base (10) — overriding does not force matching defaults.",
+        "The notes show this combination produces a concrete, often surprising behavioral effect in the worked example that follows."
+      ],
+      "relatedConcepts": ["virtual functions", "default arguments", "static vs dynamic binding"],
+      "sourceTopic": "Virtual Functions and Default Arguments",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-013",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Implicit narrowing with single overload",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Given only this single overload, what does f(10.5, 20.5) print?",
+      "code": "void f(int a, int b) { cout << \"add int :\" << a+b << endl; }\n\nf(10.5, 20.5);",
+      "options": [
+        "add int :31 (rounded)",
+        "add int :30 (both doubles truncated toward zero before adding)",
+        "Compile error: no matching overload",
+        "add int :10.5"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show this exact call commented: 'Both 10.5 and 20.5 (doubles) are truncated to ints. 10.5 -> 10, 20.5 -> 20. Evaluates to 10 + 20.' producing 'add int :30' (with a compiler warning about narrowing).",
+      "optionExplanations": [
+        "C++ truncates (toward zero) during this narrowing conversion, not rounds — the notes confirm 10.5 -> 10 and 20.5 -> 20, giving 30, not 31.",
+        "Correct — this matches the notes' annotated output exactly: truncation to int gives 10 + 20 = 30.",
+        "This compiles (with warnings) because double-to-int is a standard (if narrowing) implicit conversion; there is only one overload so no ambiguity exists.",
+        "The output format in the notes prints the computed integer sum, not the raw literal."
+      ],
+      "relatedConcepts": ["implicit narrowing conversion", "overload resolution"],
+      "sourceTopic": "Example1",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-014",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Integer promotion with single double overload",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Given only this single overload, what does f(10.5, 20) print?",
+      "code": "void f(double a, double b) { cout << \"add double :\" << a+b << endl; }\n\nf(10.5, 20);",
+      "options": [
+        "add double :30.5",
+        "add double :31",
+        "add double :30",
+        "Compile error due to mixed types"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes show exactly this call: '10.5 is an exact double match. 20 (int) is implicitly promoted to a double (20.0). f(10.5, 20); // Output: \"add double :30.5\"'.",
+      "optionExplanations": [
+        "Correct — this matches the notes' documented output exactly (10.5 + 20.0 = 30.5).",
+        "31 would result from 10.5+20.5, not 10.5+20.",
+        "30 would be the truncated-to-int result, but here both arguments are used as doubles, giving 30.5.",
+        "Mixing an int literal with a double parameter is a safe, non-narrowing promotion (int -> double), so this compiles cleanly with no warning."
+      ],
+      "relatedConcepts": ["integer promotion", "implicit conversion"],
+      "sourceTopic": "Example2",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-015",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Ambiguity between int and double overloads",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "With BOTH overloads below present, what happens when you call f(10.5, 20)?",
+      "code": "void f(double a, double b) { cout << \"add double :\" << a+b << endl; }\nvoid f(int a, int b)    { cout << \"add int :\" << a+b << endl; }\n\nf(10.5, 20);   // ???",
+      "options": [
+        "It prints 'add double :30.5' automatically",
+        "It prints 'add int :30' automatically",
+        "Compile error: ambiguous call — the compiler can't decide whether to convert 20 to double or truncate 10.5 to int, since neither overload is a strictly better match",
+        "It calls both overloads and prints both results"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes state: 'Compilation FAILS. 10.5 is a double and 20 is an int. The compiler cannot decide whether to convert 20 to a double, or convert 10.5 to an int. Neither overload is strictly a better match than the other.'",
+      "optionExplanations": [
+        "The notes explicitly state this call fails to compile due to ambiguity — it does not silently pick the double overload.",
+        "The notes explicitly state this call fails to compile due to ambiguity — it does not silently pick the int overload.",
+        "Correct — this matches the notes' explicit explanation that this exact mixed call is a compile-time ambiguity error.",
+        "C++ overload resolution selects exactly one function to call; it never calls multiple overloads for a single call expression."
+      ],
+      "relatedConcepts": ["overload resolution", "ambiguous call"],
+      "sourceTopic": "Example3",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-016",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Three-way overload with defaults",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Given int/float/double overloads of 'add' with defaults, what does add(10.5, 20.4) print?",
+      "code": "void add( int x=10 , int y=10)   { cout<<\"Int : \"<<x+y<<endl; }\nvoid add( float x=10 , float y=10){ cout<<\"Float : \"<<x+y<<endl; }\nvoid add( double x=10, double y=10){ cout<<\"double : \"<<x+y<<endl; }\n\nadd(10.5, 20.4);",
+      "options": [
+        "Int : 30",
+        "Float : 30.9",
+        "double : 30.9",
+        "Ambiguous call — compile error"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes show: 'add(10.5,20.4); //double : 30.9' — unsuffixed floating-point literals like 10.5 and 20.4 are of type double by default, giving an exact match to the double overload.",
+      "optionExplanations": [
+        "This would require truncation to int, but a double overload is an exact match here, so it is preferred.",
+        "Floating literals without an 'f' suffix are double, not float, so the float overload is not the exact match chosen here.",
+        "Correct — this matches the notes' documented output exactly, since plain decimal literals default to type double.",
+        "This call is explicitly resolved (not ambiguous) in the notes because double is an exact match for unsuffixed floating literals."
+      ],
+      "relatedConcepts": ["floating-point literal types", "overload resolution"],
+      "sourceTopic": "Example4",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-017",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Float suffix literal resolution",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Using the same int/float/double overloads from the previous question, what does add(10.5f, 20.4f) print?",
+      "code": "void add( int x=10 , int y=10)   { cout<<\"Int : \"<<x+y<<endl; }\nvoid add( float x=10 , float y=10){ cout<<\"Float : \"<<x+y<<endl; }\nvoid add( double x=10, double y=10){ cout<<\"double : \"<<x+y<<endl; }\n\nadd(10.5f, 20.4f);",
+      "options": [
+        "double : 30.9",
+        "Float : 30.9",
+        "Int : 30",
+        "Ambiguous call — compile error"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show: 'add(10.5f,20.4f); //add((float)10.5,(float)20.4); Float : 30.9' — the 'f' suffix makes both literals exact-match floats, so the float overload is chosen.",
+      "optionExplanations": [
+        "double would require a promotion from float, whereas float is an exact match here with the 'f' suffix literals.",
+        "Correct — this matches the notes' documented output: the 'f' suffix gives an exact match to the float overload.",
+        "This would require truncating both float literals to int, which is not preferred over the exact float match.",
+        "This call is unambiguous: both arguments are exact-match floats via the 'f' suffix."
+      ],
+      "relatedConcepts": ["float literal suffix", "overload resolution"],
+      "sourceTopic": "Example4",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-018",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Mixed int/double ambiguity with three overloads",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "Using the same int/float/double 'add' overloads, why does add(10, 20.5) fail to compile?",
+      "code": "void add( int x=10 , int y=10)   { cout<<\"Int : \"<<x+y<<endl; }\nvoid add( float x=10 , float y=10){ cout<<\"Float : \"<<x+y<<endl; }\nvoid add( double x=10, double y=10){ cout<<\"double : \"<<x+y<<endl; }\n\nadd(10, 20.5);   // ???",
+      "options": [
+        "It compiles fine and calls the double overload",
+        "It compiles fine and calls the int overload",
+        "It is ambiguous: 'call of overloaded add(int, double) is ambiguous' — the compiler can't decide between converting 10 to float/double or 20.5 down, among the three overloads",
+        "It always picks the float overload because float is in the middle"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes mark this exact call: 'add(10, 20.5); //Error::call of overloaded 'add(int, double)' is ambiguous' — with three numeric overloads (int/float/double) available, mixed argument types create ambiguity about which conversions to apply.",
+      "optionExplanations": [
+        "The notes explicitly mark this call as an ambiguous error, not a clean resolution to the double overload.",
+        "The notes explicitly mark this call as an ambiguous error, not a clean resolution to the int overload.",
+        "Correct — this matches the notes' explicit error message and ambiguity explanation for this exact call.",
+        "There's no rule that the 'middle' overload wins; the notes show this call fails to compile entirely."
+      ],
+      "relatedConcepts": ["overload resolution", "ambiguous call"],
+      "sourceTopic": "Example4",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-019",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Mixed-parameter overloads",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Given the full Example5 overload set (double/double, float/float, int/int, float/int, int/float, double/int, int/double), what does f(10.5f, 20) print?",
+      "code": "void f(double a, double b){...}\nvoid f(float a, float b){...}\nvoid f(int a, int b){...}\nvoid f(float a, int b)  { cout<<\"add float int :\" <<a+b<<endl; }\nvoid f(int a, float b){...}\nvoid f(double a, int b){...}\nvoid f(int a, double b){...}\n\nf(10.5f, 20);",
+      "options": [
+        "add float int :30.5",
+        "add double :31",
+        "add int :30",
+        "Ambiguous call — compile error"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The notes show: '// 4. Exact Match for (float, int) f(10.5f, 20); // Output: \"add float int :30.5\"' — since an exact f(float, int) overload exists, it is chosen directly with no conversions needed.",
+      "optionExplanations": [
+        "f(double,double) would require converting both arguments; an exact f(float,int) overload exists and is preferred.",
+        "This output corresponds to f(double,double) with two double arguments, not this mixed float/int call.",
+        "This output corresponds to f(int,int), but this call isn't truncated here because an exact f(float,int) match exists.",
+        "This call is explicitly resolved, not ambiguous — f(float, int) is an exact, unambiguous match for these argument types."
+      ],
+      "relatedConcepts": ["overload resolution", "exact match with mixed types"],
+      "sourceTopic": "Example5",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-020",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Promotion when no exact overload exists",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Still using the Example5 overload set (which has NO f(double, float) or f(float, double) overload), what does f(10.5, 20.5f) resolve to?",
+      "code": "void f(double a, double b){ cout<<\"add double :\" <<a+b<<endl; }\nvoid f(float a, float b){...}\nvoid f(int a, int b){...}\nvoid f(float a, int b){...}\nvoid f(int a, float b){...}\nvoid f(double a, int b){...}\nvoid f(int a, double b){...}\n\nf(10.5, 20.5f);",
+      "options": [
+        "Compile error: no such overload f(double, float) exists",
+        "add double :31 — the float argument (20.5f) is promoted to double to match f(double, double), since no exact f(double, float) exists",
+        "add float :31 — the double argument is demoted to float",
+        "It silently picks a random matching overload"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes explain: 'f(10.5, 20.5f); // We don't have (double, float)! The compiler promotes the second argument from float to double to match f(double, double). // Output: \"add double :31\"'.",
+      "optionExplanations": [
+        "The absence of an exact f(double,float) overload does not cause a compile error here; the compiler finds the best viable match via promotion instead.",
+        "Correct — this matches the notes' explicit explanation: float is promoted to double since no exact overload exists, calling f(double,double).",
+        "Demoting double to float would lose precision and is not the direction C++ implicit promotion takes (float promotes up to double, not the reverse, for this standard conversion).",
+        "C++ overload resolution is deterministic, following defined conversion ranking rules — it does not pick randomly."
+      ],
+      "relatedConcepts": ["implicit promotion", "overload resolution", "best viable function"],
+      "sourceTopic": "Example5",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-021",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Python vs C++ default argument timing",
+      "difficulty": "medium",
+      "type": "compare-differentiate",
+      "question": "The notes compare default argument evaluation timing in Python versus C++ for a function like show(x = get_value()) where get_value() returns a random number. What is the key behavioral difference?",
+      "code": "# Python\ndef get_value():\n    return random.randint(0, 9)\ndef show(x=get_value()):\n    print(x)\nshow()  # prints one number\nshow()  # prints THE SAME number again\n\n// C++\nint getValue() { return rand() % 10; }\nvoid show(int x = getValue()) { std::cout << x << std::endl; }\nshow(); // prints a random number\nshow(); // prints ANOTHER random number",
+      "options": [
+        "Both languages evaluate the default expression once at definition time, so both print the same value on every call",
+        "Python evaluates the default expression ONCE at function-definition time (so repeated calls reuse that same cached value); C++ re-evaluates the default expression at EACH call site where the argument is omitted (so repeated calls can yield different values)",
+        "C++ evaluates the default expression once at definition time; Python re-evaluates it on every call",
+        "Neither language ever evaluates default expressions more than once per program run"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'In Python, default argument expressions are evaluated once—at function definition time... Python: Default expressions are evaluated once at function definition.' vs 'C++: Default arguments are substituted at call sites during compilation, and the expression is evaluated at runtime for each call where the argument is omitted.'",
+      "optionExplanations": [
+        "This describes only Python's behavior; C++ explicitly re-evaluates the expression on each omitted-argument call.",
+        "Correct — this matches the notes' side-by-side comparison exactly, explaining why Python's two show() calls print the same number while C++'s two calls can differ.",
+        "This reverses the two languages' actual behaviors as described in the notes.",
+        "The notes explicitly describe multiple evaluations occurring across multiple calls, at least in the C++ case."
+      ],
+      "relatedConcepts": ["default argument evaluation", "Python vs C++"],
+      "sourceTopic": "Default argument evaluation timing Python vs C++",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-022",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Overload resolution with a sole int overload and float args",
+      "difficulty": "medium",
+      "type": "predict-output",
+      "question": "Given only one overload, f(int a, int b), what does f(10.5f, 20.5f) print (with -Wconversion warnings suppressed for this question)?",
+      "code": "void f(int a, int b) { cout << \"add int :\" << a+b << endl; }\n\nf(10.5f, 20.5f);",
+      "options": [
+        "add int :31",
+        "add int :30",
+        "Compile error — floats cannot convert to int",
+        "add float :30"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show this call commented: 'Both 10.5f and 20.5f (floats) are truncated to ints. 10.5f -> 10, 20.5f -> 20. Evaluates to 10 + 20.' resulting in 'add int :30'.",
+      "optionExplanations": [
+        "31 would require rounding (10.5->11 or similar); C++ truncates toward zero during float-to-int conversion, giving 10 and 20, summing to 30.",
+        "Correct — this matches the notes' documented truncation behavior and resulting output exactly.",
+        "Float-to-int is a standard (narrowing) implicit conversion in C++; it compiles, typically with a warning, not an error.",
+        "There is no f(float, float) overload in this example, and the output format used is 'add int :', matching the single int overload that is actually called."
+      ],
+      "relatedConcepts": ["implicit narrowing conversion", "truncation"],
+      "sourceTopic": "Example1",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-023",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Virtual + default argument: calling through derived object directly",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Given this Base/Derived hierarchy, what does 'd.show();' print?",
+      "code": "class Base {\npublic:\n    virtual void show(int x = 10) { cout << \"Base: \" << x << endl; }\n};\nclass Derived : public Base {\npublic:\n    void show(int x = 20) override { cout << \"Derived: \" << x << endl; }\n};\n\nDerived d;\nd.show();",
+      "options": [
+        "Base: 10",
+        "Derived: 10",
+        "Derived: 20",
+        "Base: 20"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes state: 'd.show(); // static type: Derived -> default is 20; dynamic call: Derived::show -> prints \"Derived: 20\"' — because 'd' is declared as type Derived, the compiler uses Derived's default (20), and dynamic dispatch also calls Derived::show.",
+      "optionExplanations": [
+        "Base's default (10) is only used when the static type of the calling expression is Base (e.g., through a Base* or Base&), not here.",
+        "Since d's static type is Derived, the compiler selects Derived's default argument (20), not Base's.",
+        "Correct — this matches the notes' documented output exactly: static type Derived means default 20 is used, and dynamic dispatch calls Derived::show.",
+        "Base::show is never invoked here because Derived::show overrides it, and the default used is Derived's (20), not Base's."
+      ],
+      "relatedConcepts": ["virtual functions", "default arguments", "static type"],
+      "sourceTopic": "Virtual Functions and Default Arguments",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-024",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Virtual + default argument: the classic trap through a base pointer",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Using the same Base/Derived classes, what does 'pb->show();' print, where pb is a Base* pointing to a Derived object?",
+      "code": "class Base {\npublic:\n    virtual void show(int x = 10) { cout << \"Base: \" << x << endl; }\n};\nclass Derived : public Base {\npublic:\n    void show(int x = 20) override { cout << \"Derived: \" << x << endl; }\n};\n\nDerived d;\nBase* pb = &d;\npb->show();",
+      "options": [
+        "Base: 10 (the call fully resolves to Base's version)",
+        "Derived: 20 (default argument follows the override)",
+        "Derived: 10 — virtual dispatch calls Derived::show (the actual object's override), but the default argument value is taken from Base's declaration because 'pb' has static type Base*",
+        "This is undefined behavior and could print anything"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The notes state exactly this: 'pb->show(); // static type: Base* -> default is 10; dynamic call: Derived::show -> prints \"Derived: 10\" // Virtual dispatch to Derived::show, BUT default chosen as Base's (static binding). This confuses many programmers!'",
+      "optionExplanations": [
+        "Virtual dispatch means Derived::show's body actually runs (printing 'Derived:'), not Base's — only the default VALUE comes from Base.",
+        "The default argument is resolved based on the static type (Base*), which uses Base's default (10), not Derived's (20).",
+        "Correct — this is exactly the documented, non-UB trap: dynamic dispatch picks Derived::show's body, but the default argument value is statically bound to Base's declaration, producing 'Derived: 10'.",
+        "This is well-defined (if confusing) behavior per the C++ standard, not undefined behavior — the notes give a precise, deterministic output."
+      ],
+      "relatedConcepts": ["virtual dispatch", "static binding", "default arguments trap"],
+      "sourceTopic": "Virtual Functions and Default Arguments",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-025",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Virtual + default argument: heap-allocated object through base pointer",
+      "difficulty": "hard",
+      "type": "predict-output",
+      "question": "Given the same classes, what do these two calls print?",
+      "code": "class Base {\npublic:\n    virtual void show(int x = 10) { cout << \"Base: \" << x << endl; }\n};\nclass Derived : public Base {\npublic:\n    void show(int x = 20) override { cout << \"Derived: \" << x << endl; }\n};\n\nBase* ptr = new Derived();\nptr->show();     // (A)\nptr->show(20);   // (B)",
+      "options": [
+        "(A) Base: 10, (B) Base: 20",
+        "(A) Derived: 10, (B) Derived: 20",
+        "(A) Derived: 20, (B) Derived: 10",
+        "(A) Base: 20, (B) Derived: 20"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes show this exact code: 'ptr->show(); // Derived: 10' and 'ptr->show(20); // Derived: 20' — dynamic dispatch always calls Derived::show's body regardless; when no argument is given, the default comes from ptr's static type (Base*, default 10); when 20 is explicitly passed, it overrides any default entirely.",
+      "optionExplanations": [
+        "Dynamic dispatch always calls the overridden Derived::show body (since ptr points to an actual Derived object), not Base::show's body, in either call.",
+        "Correct — this matches the notes' documented output exactly for both the no-argument call (uses Base's default via static type) and the explicit-argument call.",
+        "This swaps the two outputs; the no-argument call uses Base's default (10), and the explicit call uses the passed value (20).",
+        "Dynamic dispatch never calls Base::show's body here, since Derived::show overrides it and the object is actually a Derived."
+      ],
+      "relatedConcepts": ["virtual dispatch", "default arguments trap", "explicit arguments"],
+      "sourceTopic": "Virtual Functions and Default Arguments",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-026",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Character promotion in overload resolution",
+      "difficulty": "hard",
+      "type": "code-analysis",
+      "question": "Given the Example5 overload set (including f(int,int) and f(int,double)), which overload does f('a', 20.5) resolve to, and why?",
+      "code": "void f(double a, double b){...}\nvoid f(float a, float b){...}\nvoid f(int a, int b){...}\nvoid f(float a, int b){...}\nvoid f(int a, float b){...}\nvoid f(double a, int b){...}\nvoid f(int a, double b){ cout<<\"add int double:\" <<a+b<<endl; }\n\nf('a', 20.5);",
+      "options": [
+        "f(double, double), because 'a' is converted directly to a double",
+        "f(int, double), because 'a' undergoes standard integer promotion to int (its most natural conversion), exactly matching the (int, double) overload",
+        "f(float, float), because char is closer to float than to int",
+        "It is ambiguous and fails to compile"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes state: 'f('a', 20.5); // Matches f(int, double) because 'a' -> int is a standard promotion!' — char's standard promotion path goes to int (not directly to double or float), and since an exact f(int, double) overload exists, that is unambiguously preferred.",
+      "optionExplanations": [
+        "char's standard promotion target is int, not double directly; a direct char-to-double conversion is a lower-priority conversion than integral promotion when a matching overload exists.",
+        "Correct — this matches the notes' explicit explanation that char's standard promotion to int gives an exact match with f(int, double).",
+        "char does not promote to float in standard C++ overload resolution rules; its standard promotion target is int.",
+        "The notes explicitly state this call matches a specific overload (int, double) rather than failing with ambiguity."
+      ],
+      "relatedConcepts": ["integral promotion", "overload resolution", "char conversions"],
+      "sourceTopic": "Example5",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-027",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Debugging an ambiguous overload call",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A developer writes two overloads, void f(double a, double b) and void f(int a, int b), then calls f(10.5, 20) and is confused why it won't compile, since 'it worked for f(10.5, 20.5)'. Using the notes' explanations, what is the correct diagnosis and fix?",
+      "code": "void f(double a, double b){...}\nvoid f(int a, int b){...}\n\nf(10.5, 20.5); // compiles fine -> calls f(double,double)\nf(10.5, 20);   // fails to compile",
+      "options": [
+        "This is a compiler bug; both calls should behave identically",
+        "f(10.5, 20.5) works because BOTH arguments are doubles (an exact match for f(double,double)); f(10.5, 20) fails because the arguments are mixed types (double and int) and neither overload is a strictly better match — the fix is to add an explicit cast, e.g., f(10.5, 20.0) or f(10.5, static_cast<double>(20))",
+        "f(10.5, 20) should be rewritten as f(10, 20) to fix it, discarding the fractional part intentionally",
+        "The fix is to delete the f(int,int) overload entirely; overloading on numeric types is never safe"
+      ],
+      "correctAnswer": 1,
+      "explanation": "This directly follows the notes' Example3 explanation: an exact match (both double) resolves cleanly, while a mixed-type call (double + int) is ambiguous because the compiler cannot decide whether to promote the int to double or truncate the double to int. Explicitly converting removes the ambiguity by making one overload an exact match.",
+      "optionExplanations": [
+        "This is standard, well-defined C++ overload resolution behavior — not a compiler bug; the notes document this exact distinction.",
+        "Correct — this matches the notes' exact explanation of why the all-double call succeeds while the mixed call is ambiguous, plus a standard, non-destructive fix (explicit cast).",
+        "Truncating 10.5 to 10 changes the actual value/intent of the call rather than fixing the ambiguity cleanly; an explicit cast preserves intended precision where needed.",
+        "Removing an overload is a valid but heavy-handed option that changes the API; the notes' examples show overloading on numeric types works fine as long as ambiguous call sites are avoided or resolved with casts."
+      ],
+      "relatedConcepts": ["overload resolution", "ambiguous call", "explicit cast"],
+      "sourceTopic": "Example3",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-028",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Designing safer virtual interfaces with defaults",
+      "difficulty": "hard",
+      "type": "practical-scenario",
+      "question": "A senior reviewer flags this exact Base/Derived design as risky because of the default-argument trap. Which refactor best eliminates the confusing behavior while preserving the ability to call show() with no explicit argument?",
+      "code": "class Base {\npublic:\n    virtual void show(int x = 10) { cout << \"Base: \" << x << endl; }\n};\nclass Derived : public Base {\npublic:\n    void show(int x = 20) override { cout << \"Derived: \" << x << endl; }\n};",
+      "options": [
+        "Leave the code as-is; the trap is only theoretical and never affects real programs",
+        "Remove the default argument from the virtual function entirely, and instead provide a single default value only once (e.g., in Base), or avoid giving Derived a different default — keeping any default consistent across the hierarchy so static-type binding can't silently diverge from the intended behavior",
+        "Make 'show' non-virtual so it can have different defaults freely",
+        "Mark both defaults as 'constexpr' to force them to be identical automatically"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Since the root cause is that default arguments are statically bound while virtual dispatch is dynamic, the safest fix is to keep the default consistent across the whole hierarchy (declare it once, typically in the base, and don't redeclare a different default in overrides) — or avoid default arguments on virtual functions altogether, using a non-default overload or a separate non-virtual wrapper instead.",
+      "optionExplanations": [
+        "The notes explicitly call this out as a real, demonstrated behavioral trap ('This confuses many programmers!'), not a purely theoretical concern.",
+        "Correct — eliminating the mismatch between Base's and Derived's defaults (or removing defaults from the virtual signature) directly removes the root cause of the static/dynamic binding mismatch.",
+        "Making 'show' non-virtual would remove polymorphic behavior entirely, which is usually not the intended fix when the real goal is to use polymorphism safely alongside defaults.",
+        "'constexpr' controls compile-time evaluability, not whether two separate default-argument declarations are kept consistent with each other."
+      ],
+      "relatedConcepts": ["virtual functions", "default arguments", "API design", "static vs dynamic binding"],
+      "sourceTopic": "Virtual Functions and Default Arguments",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-029",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Idiomatic sentinel pattern for dynamic defaults",
+      "difficulty": "hard",
+      "type": "compare-differentiate",
+      "question": "The notes show two ways to give a function a 'random default': directly using 'int x = getValue()' versus a sentinel pattern 'int x = -1; if (x < 0) x = getValue();'. Why might teams prefer the sentinel pattern even though both produce a fresh random value on each call?",
+      "code": "// Direct\nvoid show(int x = getValue()) {\n    std::cout << x << std::endl;\n}\n\n// Sentinel pattern\nvoid show(int x = -1) {\n    if (x < 0) x = getValue();\n    std::cout << x << std::endl;\n}",
+      "options": [
+        "The sentinel pattern is not actually different; both are discouraged and neither is ever used in real codebases",
+        "The sentinel pattern makes the 'what counts as not provided' logic explicit and visible inside the function body (easier to read, debug, and extend with additional validation), rather than hiding a function call inside the parameter list's default-argument position, and it avoids accidentally calling getValue() when some other overload resolution path is involved",
+        "The sentinel pattern is slower because it always evaluates getValue(), while the direct version never does",
+        "The sentinel pattern changes the parameter's type from int to a separate sentinel type"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes present the sentinel version as a common preference for clarity: 'many teams prefer the sentinel pattern for clarity' — the intent (what value means 'use the default') and the logic for computing a dynamic fallback are both visible as ordinary code inside the function body, rather than being implicitly triggered by parameter omission in a way that's less obvious when reading just the signature.",
+      "optionExplanations": [
+        "The notes explicitly present the sentinel pattern as a real, commonly preferred alternative for clarity, not something unused.",
+        "Correct — this matches the notes' framing: the sentinel pattern is clearer because the fallback logic is explicit in the function body rather than hidden in the default-argument expression.",
+        "In the sentinel pattern, getValue() is only called conditionally (inside the if), not always — it can actually avoid unnecessary evaluation when x is provided.",
+        "Both versions use 'int x' as the parameter type; the sentinel pattern just reinterprets a specific value (-1) as a 'not provided' marker, without introducing a new type."
+      ],
+      "relatedConcepts": ["default arguments", "sentinel pattern", "code clarity"],
+      "sourceTopic": "How Default Arguments Actually Work",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    },
+    {
+      "id": "cpp-defaults-030",
+      "subject": "C++",
+      "topic": "Default Arguments & Overloading",
+      "subtopic": "Repeated default argument redefinition error",
+      "difficulty": "medium",
+      "type": "find-error",
+      "question": "What specific rule does this code violate?",
+      "code": "// Declaration\nvoid f(int a = 10);\n\n// This definition will throw an error\nvoid f(int a = 222) {\n    // statements\n}",
+      "options": [
+        "Nothing is wrong; redefining a default to a new value is allowed as an 'update'",
+        "Default arguments cannot be modified or re-specified in the definition once given in the declaration — C++ injects the default into the call site based on the declaration, so a conflicting redeclaration is an error",
+        "The parameter name 'a' cannot be reused between declaration and definition",
+        "This is only an error in C, not in C++"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The notes label this exact code as throwing an error and explain: 'Default Arguments Cannot Be Modified... Reason: C++ injects the default argument into the call, not the function.' Since the default was already fixed at 10 in the declaration, redeclaring it as 222 conflicts and is rejected.",
+      "optionExplanations": [
+        "The notes explicitly state this code 'will throw an error' — defaults cannot be silently updated this way.",
+        "Correct — this matches the notes' explicit explanation of why this specific redefinition is rejected.",
+        "Parameter names can be reused or even omitted in definitions; the issue here is specifically the conflicting default values (10 vs 222).",
+        "This is a C++-specific rule about default arguments; C does not have default arguments or function overloading at all, so the comparison doesn't apply."
+      ],
+      "relatedConcepts": ["default arguments", "declaration vs definition"],
+      "sourceTopic": "Default Arguments Are \"Copied\" into Every Call Site",
+      "sourceFile": "1-Introduction to C++ OOP-Encapsulation.html",
+      "languageStandard": "C++11"
+    }
+  ]
+}
