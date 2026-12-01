@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C++ Inheritance &amp; Pointers Quiz</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="nav-back"><a href="../index.html">← Course index</a> · <a href="../question-bank.html">Question bank</a></p>
+      <p class="eyebrow">ITI Fundamentals · Lab 4</p>
+      <h1>C++ Inheritance &amp; Pointers</h1>
+      <p class="tagline">50 questions across five levels — from IS-A relationships to polymorphic design.</p>
+    </div>
+  </header>
+
+  <main id="main" class="app">
+    <!-- Start screen -->
+    <section id="start-screen" class="panel start-panel" aria-labelledby="start-heading">
+      <h2 id="start-heading">Interactive Quiz</h2>
+      <p>
+        Cover classes and inheritance, base pointers, runtime polymorphism,
+        advanced casts and memory, then practical UML-style design.
+      </p>
+      <ul class="level-list" aria-label="Quiz levels">
+        <li><span>1</span> Fundamentals</li>
+        <li><span>2</span> Base Pointers &amp; Derived Objects</li>
+        <li><span>3</span> Polymorphism</li>
+        <li><span>4</span> Advanced Pointers &amp; Memory</li>
+        <li><span>5</span> Practical Engineering &amp; UML</li>
+      </ul>
+      <p class="hint-note">Hints are optional and never reveal the answer. You can change answers until you submit.</p>
+      <button type="button" id="start-btn" class="btn btn-primary">Start Quiz</button>
+    </section>
+
+    <!-- Quiz screen -->
+    <section id="quiz-screen" class="panel quiz-panel hidden" aria-labelledby="question-heading" hidden>
+      <div class="quiz-meta">
+        <div class="meta-row">
+          <p id="level-badge" class="level-badge" aria-live="polite">Level 1</p>
+          <p id="question-counter" class="question-counter" aria-live="polite">Question 1 of 50</p>
+        </div>
+        <div
+          class="progress"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-label="Quiz progress"
+        >
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="answered-status" class="answered-status">0 of 50 answered</p>
+      </div>
+
+      <article class="question-card">
+        <h2 id="question-heading" class="question-title"></h2>
+        <p id="question-type" class="question-type"></p>
+        <pre id="question-code" class="code-block hidden" hidden></pre>
+        <p id="question-prompt" class="question-prompt"></p>
+
+        <fieldset id="options-fieldset" class="options">
+          <legend class="visually-hidden">Answer options</legend>
+        </fieldset>
+
+        <details id="hint-box" class="hint-box hidden" hidden>
+          <summary>Show hint</summary>
+          <p id="hint-text"></p>
+        </details>
+      </article>
+
+      <nav class="quiz-nav" aria-label="Question navigation">
+        <button type="button" id="prev-btn" class="btn btn-secondary">Previous</button>
+        <button type="button" id="next-btn" class="btn btn-secondary">Next</button>
+        <button type="button" id="submit-btn" class="btn btn-primary">Submit Quiz</button>
+      </nav>
+    </section>
+
+    <!-- Results screen -->
+    <section id="results-screen" class="panel results-panel hidden" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Quiz Results</h2>
+      <div class="score-summary" aria-live="polite">
+        <p id="score-percent" class="score-percent">0%</p>
+        <p id="score-detail" class="score-detail">0 of 50 correct</p>
+      </div>
+      <div id="level-breakdown" class="level-breakdown"></div>
+      <div class="results-actions">
+        <button type="button" id="review-btn" class="btn btn-primary">Review Answers</button>
+        <button type="button" id="retry-btn" class="btn btn-secondary">Retake Quiz</button>
+      </div>
+    </section>
+
+    <!-- Review screen -->
+    <section id="review-screen" class="panel review-panel hidden" aria-labelledby="review-heading" hidden>
+      <div class="review-header">
+        <h2 id="review-heading">Answer Review</h2>
+        <button type="button" id="back-results-btn" class="btn btn-secondary">Back to Score</button>
+      </div>
+      <div id="review-list" class="review-list"></div>
+      <button type="button" id="retry-from-review-btn" class="btn btn-primary">Retake Quiz</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Standard C++17 · Educational quiz — vptr/vtable discussed as common implementations, not ISO mandates.</p>
+  </footer>
+
+  <script src="js/questions.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
