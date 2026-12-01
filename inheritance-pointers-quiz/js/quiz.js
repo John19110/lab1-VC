@@ -1,5 +1,5 @@
 /**
- * Interactive quiz engine — navigation, answer tracking, scoring, review.
+ * Interactive quiz engine — navigation, per-question check, scoring, review.
  * Depends on QUIZ_QUESTIONS from questions.js
  */
 (function () {
@@ -18,6 +18,7 @@
   const state = {
     index: 0,
     answers: Object.create(null), // id -> string[] of option ids
+    checked: Object.create(null), // id -> true once Check Answer used
     submitted: false,
     score: null
   };
@@ -36,6 +37,7 @@
     els.startBtn = $("start-btn");
     els.prevBtn = $("prev-btn");
     els.nextBtn = $("next-btn");
+    els.checkBtn = $("check-btn");
     els.submitBtn = $("submit-btn");
     els.reviewBtn = $("review-btn");
     els.retryBtn = $("retry-btn");
@@ -53,6 +55,7 @@
     els.optionsFieldset = $("options-fieldset");
     els.hintBox = $("hint-box");
     els.hintText = $("hint-text");
+    els.answerFeedback = $("answer-feedback");
     els.scorePercent = $("score-percent");
     els.scoreDetail = $("score-detail");
     els.levelBreakdown = $("level-breakdown");
@@ -86,6 +89,110 @@
   function normalizeType(q) {
     if (TYPE_LABELS[q.type]) return q.type;
     return "single";
+  }
+
+  function optionText(q, id) {
+    const opt = q.options.find((o) => o.id === id);
+    return opt ? opt.text : id;
+  }
+
+  function arraysEqualAsSets(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    const sa = [...a].sort().join("\0");
+    const sb = [...b].sort().join("\0");
+    return sa === sb;
+  }
+
+  function isCorrect(q) {
+    const given = state.answers[q.id] || [];
+    return arraysEqualAsSets(given, q.correct);
+  }
+
+  function hasAnswer(q) {
+    const given = state.answers[q.id] || [];
+    return given.length > 0;
+  }
+
+  function hideFeedback() {
+    els.answerFeedback.className = "answer-feedback hidden";
+    els.answerFeedback.hidden = true;
+    els.answerFeedback.innerHTML = "";
+  }
+
+  function clearOptionReveal() {
+    els.optionsFieldset.querySelectorAll(".option").forEach((label) => {
+      label.classList.remove("reveal-correct", "reveal-wrong-choice");
+    });
+  }
+
+  function updateCheckButton(q) {
+    const answered = hasAnswer(q);
+    const alreadyChecked = !!state.checked[q.id];
+    els.checkBtn.disabled = !answered;
+    els.checkBtn.textContent = alreadyChecked ? "Show Answer Again" : "Check Answer";
+  }
+
+  function revealOptionStyles(q) {
+    const given = state.answers[q.id] || [];
+    els.optionsFieldset.querySelectorAll(".option").forEach((label) => {
+      const input = label.querySelector("input");
+      if (!input) return;
+      const id = input.value;
+      label.classList.remove("reveal-correct", "reveal-wrong-choice");
+      if (q.correct.includes(id)) {
+        label.classList.add("reveal-correct");
+      } else if (given.includes(id)) {
+        label.classList.add("reveal-wrong-choice");
+      }
+    });
+  }
+
+  function renderFeedback(q) {
+    const given = state.answers[q.id] || [];
+    const ok = isCorrect(q);
+    const correctLabels = q.correct
+      .map((id) => `${id.toUpperCase()}. ${optionText(q, id)}`)
+      .join("; ");
+
+    els.answerFeedback.hidden = false;
+    els.answerFeedback.className =
+      "answer-feedback " + (ok ? "is-correct" : "is-incorrect");
+
+    let html = `<p class="feedback-title">${ok ? "Correct" : "Incorrect"}</p>`;
+    html += `<p class="feedback-correct"><strong>Correct answer:</strong> ${correctLabels}</p>`;
+    html += `<p class="feedback-concept">Concept: ${q.concept}</p>`;
+    html += `<p class="feedback-explanation">${q.explanation}</p>`;
+
+    const wrongIds = q.options
+      .map((o) => o.id)
+      .filter((id) => !q.correct.includes(id) && q.whyWrong && q.whyWrong[id]);
+
+    // Prefer explaining the learner's wrong picks; fall back to all wrong options.
+    const focusIds = wrongIds.filter((id) => given.includes(id));
+    const explainIds = focusIds.length ? focusIds : wrongIds;
+
+    if (!ok && explainIds.length) {
+      html += '<ul class="why-wrong">';
+      explainIds.forEach((id) => {
+        html += `<li><strong>${id.toUpperCase()}:</strong> ${q.whyWrong[id]}</li>`;
+      });
+      html += "</ul>";
+    }
+
+    els.answerFeedback.innerHTML = html;
+    revealOptionStyles(q);
+    updateCheckButton(q);
+  }
+
+  function checkCurrentAnswer() {
+    const q = currentQuestion();
+    if (!hasAnswer(q)) {
+      window.alert("Select an answer first, then click Check Answer.");
+      return;
+    }
+    state.checked[q.id] = true;
+    renderFeedback(q);
+    els.answerFeedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function renderQuestion() {
@@ -159,6 +266,14 @@
     els.prevBtn.disabled = state.index === 0;
     els.nextBtn.disabled = state.index === TOTAL - 1;
     els.submitBtn.disabled = false;
+
+    if (state.checked[q.id] && hasAnswer(q)) {
+      renderFeedback(q);
+    } else {
+      hideFeedback();
+      clearOptionReveal();
+      updateCheckButton(q);
+    }
   }
 
   function onOptionChange(q, input) {
@@ -172,19 +287,16 @@
     } else {
       state.answers[q.id] = [input.value];
     }
+
+    // Changing the answer after a check clears the reveal so they can re-check.
+    if (state.checked[q.id]) {
+      delete state.checked[q.id];
+      hideFeedback();
+      clearOptionReveal();
+    }
+
     els.answeredStatus.textContent = `${answeredCount()} of ${TOTAL} answered`;
-  }
-
-  function arraysEqualAsSets(a, b) {
-    if (!a || !b || a.length !== b.length) return false;
-    const sa = [...a].sort().join("\0");
-    const sb = [...b].sort().join("\0");
-    return sa === sb;
-  }
-
-  function isCorrect(q) {
-    const given = state.answers[q.id] || [];
-    return arraysEqualAsSets(given, q.correct);
+    updateCheckButton(q);
   }
 
   function computeScore() {
@@ -246,11 +358,6 @@
         div.innerHTML = `<span>Level ${level}: ${row.name}</span><strong>${row.correct}/${row.total}</strong>`;
         els.levelBreakdown.appendChild(div);
       });
-  }
-
-  function optionText(q, id) {
-    const opt = q.options.find((o) => o.id === id);
-    return opt ? opt.text : id;
   }
 
   function renderReview() {
@@ -340,9 +447,6 @@
         item.appendChild(whyList);
       }
 
-      // Also explain correct options that appear in whyWrong? skip.
-      // Explain why user's wrong picks specifically if useful — already covered.
-
       els.reviewList.appendChild(item);
     });
   }
@@ -350,6 +454,7 @@
   function startQuiz() {
     state.index = 0;
     state.answers = Object.create(null);
+    state.checked = Object.create(null);
     state.submitted = false;
     state.score = null;
     showScreen(els.quizScreen);
@@ -377,6 +482,7 @@
     els.startBtn.addEventListener("click", startQuiz);
     els.prevBtn.addEventListener("click", goPrev);
     els.nextBtn.addEventListener("click", goNext);
+    els.checkBtn.addEventListener("click", checkCurrentAnswer);
     els.submitBtn.addEventListener("click", confirmSubmit);
     els.reviewBtn.addEventListener("click", () => {
       renderReview();

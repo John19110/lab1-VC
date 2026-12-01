@@ -33,7 +33,10 @@
         <li><span>4</span> Advanced Pointers &amp; Memory</li>
         <li><span>5</span> Practical Engineering &amp; UML</li>
       </ul>
-      <p class="hint-note">Hints are optional and never reveal the answer. You can change answers until you submit.</p>
+      <p class="hint-note">
+        Solve question by question with <strong>Check Answer</strong>, or finish the whole set and
+        use <strong>Submit Quiz</strong> for a final score. Hints never reveal the solution.
+      </p>
       <button type="button" id="start-btn" class="btn btn-primary">Start Quiz</button>
     </section>
 
@@ -71,11 +74,14 @@
           <summary>Show hint</summary>
           <p id="hint-text"></p>
         </details>
+
+        <div id="answer-feedback" class="answer-feedback hidden" hidden aria-live="polite"></div>
       </article>
 
       <nav class="quiz-nav" aria-label="Question navigation">
         <button type="button" id="prev-btn" class="btn btn-secondary">Previous</button>
         <button type="button" id="next-btn" class="btn btn-secondary">Next</button>
+        <button type="button" id="check-btn" class="btn btn-check">Check Answer</button>
         <button type="button" id="submit-btn" class="btn btn-primary">Submit Quiz</button>
       </nav>
     </section>

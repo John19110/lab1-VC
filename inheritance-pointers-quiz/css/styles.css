@@ -367,6 +367,79 @@ body {
   color: var(--text-muted);
 }
 
+.answer-feedback {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.answer-feedback.is-correct {
+  background: var(--correct-bg);
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.answer-feedback.is-incorrect {
+  background: var(--wrong-bg);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.answer-feedback .feedback-title {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.answer-feedback.is-correct .feedback-title {
+  color: var(--correct);
+}
+
+.answer-feedback.is-incorrect .feedback-title {
+  color: var(--wrong);
+}
+
+.answer-feedback .feedback-correct,
+.answer-feedback .feedback-concept,
+.answer-feedback .feedback-explanation {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+}
+
+.answer-feedback .feedback-concept {
+  color: var(--accent);
+}
+
+.answer-feedback .feedback-explanation {
+  color: var(--text-muted);
+}
+
+.answer-feedback .why-wrong {
+  margin: 0.55rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.option.reveal-correct {
+  border-color: rgba(34, 197, 94, 0.65);
+  background: var(--correct-bg);
+}
+
+.option.reveal-wrong-choice {
+  border-color: rgba(248, 113, 113, 0.65);
+  background: var(--wrong-bg);
+}
+
+.btn-check {
+  background: rgba(251, 191, 36, 0.16);
+  color: var(--warn);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.btn-check:hover:not(:disabled) {
+  background: rgba(251, 191, 36, 0.28);
+}
+
 .quiz-nav {
   display: flex;
   flex-wrap: wrap;
